@@ -15,14 +15,14 @@ Folder `apps/landing/` adalah situs statis siap deploy. Tidak perlu build step d
 
 ## Form waitlist
 
-Form mengirim data langsung ke Supabase project `asym-platform`, tabel `public.waitlist` (migrasi: `apps/platform/supabase/migrations/20261130190000_waitlist.sql`).
+Form mengirim data langsung ke Supabase project `movhrdkdpdxrqhhcdjen`, tabel `public.waitlist` (migrasi: `apps/platform/supabase/migrations/20261130190000_waitlist.sql`).
 
 - Pengunjung hanya bisa **menambah** baris. Tidak ada yang bisa membaca daftar lewat API publik.
 - Kunci di `index.html` adalah *publishable key* yang memang dibuat untuk dipakai di browser. Aman karena aksesnya dibatasi oleh RLS.
 - Email yang sama tidak bisa daftar dua kali; pengunjung melihat pesan "Email ini sudah ada di waitlist."
 - Field yang tersimpan: nama, email, level pengalaman, persetujuan disclaimer, sumber (`utm_source` atau `landing-web`), referrer, waktu daftar.
 
-**Melihat pendaftar:** Supabase Dashboard → project `asym-platform` → Table Editor → `waitlist`. Bisa diekspor ke CSV dari sana.
+**Melihat pendaftar:** Supabase Dashboard → project `movhrdkdpdxrqhhcdjen` → Table Editor → `waitlist`. Bisa diekspor ke CSV dari sana.
 
 ## Deploy (Cloudflare)
 

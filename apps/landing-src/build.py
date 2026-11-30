@@ -6,8 +6,8 @@ LIBS=os.environ.get('LIBS_DIR','')  # folder with npm-packed gsap-3.12.5/ and le
 ROOT=os.path.abspath(os.path.join(HERE,'..','..'))
 OUT=os.environ.get('OUT_DIR',os.path.join(ROOT,'apps','landing'))
 LOGO=os.path.join(ROOT,'brand','logo')
-SUPA_URL='https://tkkcvccqwbrjekpwbpgo.supabase.co'
-SUPA_KEY='sb_publishable_i3ELA8HGKY6v9jTyJS3OTQ_QKSm3Vvl'
+SUPA_URL='https://movhrdkdpdxrqhhcdjen.supabase.co'
+SUPA_KEY='sb_publishable_qKuSfK1D7dMVZ8vr8iPNaw_wfAPQaC5'
 
 def clean_svg(path):
     s=open(path).read()
@@ -149,7 +149,7 @@ head=f"""<!doctype html>
 <meta name="twitter:title" content="{TITLE}">
 <meta name="twitter:description" content="{DESC}">
 <meta name="twitter:image" content="{og}">
-<link rel="preconnect" href="https://tkkcvccqwbrjekpwbpgo.supabase.co" crossorigin>
+<link rel="preconnect" href="https://movhrdkdpdxrqhhcdjen.supabase.co" crossorigin>
 """
 # move Google Fonts links into head
 fonts=re.search(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\s*<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^>]*>\s*',body)
