@@ -10,7 +10,7 @@ Monorepo untuk semua kerja ASYM: platform member, landing page, identitas brand,
 | Folder | Isi |
 |---|---|
 | [`apps/platform`](apps/platform) | Platform member (Next.js + Supabase): Academy, Lab, Circle, Agent, tugas, jadwal, sertifikat. Migrasi database ada di `apps/platform/supabase/migrations`. |
-| [`apps/landing`](apps/landing) | Landing page statis siap deploy (Vercel / GitHub Pages), dengan form waitlist ke Supabase. |
+| [`apps/landing`](apps/landing) | Landing page statis, di-deploy ke Cloudflare (Workers Static Assets, Worker `asym-landing`), dengan form waitlist ke Supabase. |
 | [`apps/landing-src`](apps/landing-src) | Sumber dan skrip build landing page (`build.py`). Hasil build ditulis ke `apps/landing`. |
 | [`brand/logo`](brand/logo) | File SVG resmi logo Fulcrum A: simbol, lockup, wordmark, ikon aplikasi, favicon. |
 | [`brand/design-system`](brand/design-system) | Design system: `tokens.json`, brand book (`README.md`), dan komponen `asym-*` (`components/bundle.css`). |
@@ -34,12 +34,14 @@ Detail setup Supabase dan deploy ada di [`apps/platform/README.md`](apps/platfor
 
 **Landing page**
 
-Folder `apps/landing` sudah jadi, tinggal di-deploy apa adanya (Vercel: Root Directory = `apps/landing`, framework "Other", tanpa build command). Untuk build ulang:
+Folder `apps/landing` sudah jadi dan di-deploy apa adanya oleh Cloudflare Workers Builds (Root directory `apps/landing`, tanpa build command, deploy `npx wrangler deploy`). Setiap push ke `main` yang mengubah folder itu otomatis ter-deploy. Untuk build ulang dari sumbernya:
 
 ```bash
 cd apps/landing-src
-SITE_URL=https://domainmu.com python3 build.py
+SITE_URL=https://asym-landing.zhafrantsanyy.workers.dev python3 build.py
 ```
+
+Ganti `SITE_URL` dengan domain final kalau sudah ada (dipakai untuk `og:image`, `canonical`, dan `sitemap.xml`).
 
 ## Catatan
 
