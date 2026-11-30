@@ -74,14 +74,40 @@ Sudah diuji dengan 42 skenario (anon, free, circle, academy, private, mentor): s
 
 ---
 
-## 3. Deploy (Vercel)
+## 3. Deploy (Cloudflare Workers)
 
-1. Push folder ini ke repo GitHub (private).
-2. Vercel → **Add New Project** → pilih repo. Framework terdeteksi otomatis (Next.js).
-3. Isi environment variables dari tabel di atas (Production + Preview).
-4. Deploy. Pasang domain (mis. `app.asym.id`) di Vercel → Domains.
+App ini jalan di Cloudflare Workers lewat adapter [OpenNext](https://opennext.js.org/cloudflare). Cloudflare Pages biasa hanya untuk situs statis; app Next.js dengan login dan server actions dipasang sebagai Worker (menu yang sama: **Workers & Pages**). Konfigurasinya sudah ada di repo: `wrangler.jsonc` dan `open-next.config.ts`.
 
-Hosting lain (Netlify, Railway, VPS dengan `npm run build && npm start`) juga bisa.
+**Sekali saja, di dashboard Cloudflare:**
+
+1. **Workers & Pages → Create → Import a repository** → hubungkan GitHub → pilih repo `asymid`.
+2. Isi:
+   - Project name: `asym-platform` (harus sama dengan `name` di `wrangler.jsonc`)
+   - Root directory (Advanced): `apps/platform`
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx opennextjs-cloudflare deploy`
+   - Non-production branch deploy command: `npx opennextjs-cloudflare upload`
+3. **Deploy.** URL awal: `https://asym-platform.<akun-kamu>.workers.dev`.
+4. Masukkan URL itu ke Supabase (bagian 4), lalu isi `NEXT_PUBLIC_SITE_URL` di `wrangler.jsonc`.
+5. Domain sendiri (mis. `app.asym.id`): Worker → **Settings → Domains & Routes → Add → Custom domain**. Domain harus sudah memakai DNS Cloudflare.
+
+Setelah itu, setiap merge ke `main` otomatis ter-deploy. Branch lain dapat URL preview.
+
+**Konfigurasi:** nilai publik (URL Supabase, publishable key, site URL, upgrade URL) ada di `vars` pada `wrangler.jsonc` dan dibaca saat request. Ubah di file itu lalu merge, atau di dashboard Worker → Settings → Variables (perubahan dashboard tertimpa oleh deploy berikutnya). **Secret** (kalau nanti ada, mis. kunci webhook pembayaran) jangan ditulis di file: pakai `npx wrangler secret put NAMA` atau Settings → Variables → Secret.
+
+**Plan:** Workers Free cukup untuk uji coba (100rb request/hari, batas CPU 10 ms per request). Untuk member berbayar pakai **Workers Paid** (USD 5/bulan): batas CPU jauh lebih longgar, jadi halaman tidak gagal saat ramai. Ukuran bundle saat ini sekitar 1,3 MB (gzip), di bawah batas 3 MB plan Free.
+
+**Coba versi Cloudflare di komputer sendiri** (runtime yang sama dengan production):
+
+```bash
+npm run preview      # build OpenNext + jalankan di http://localhost:8787
+```
+
+Untuk mengganti variabel saat preview lokal, buat file `.dev.vars` (tidak ikut di-commit).
+
+**Deploy manual dari komputer** (tanpa Git): `npx wrangler login` lalu `npm run deploy`.
+
+Hosting lain tetap bisa: Vercel (Root Directory `apps/platform`, isi env dari tabel di atas) atau Node (`npm run build && npm start`).
 
 ---
 
@@ -95,7 +121,9 @@ Dashboard Supabase → project `asym-platform`:
   - `https://app.asym.id/auth/callback`
   - `https://app.asym.id/auth/confirm`
   - `http://localhost:3000/**` (untuk development)
-  - `https://*-<tim-vercel>.vercel.app/**` (kalau mau preview deploy bisa login)
+  - `https://asym-platform.<akun-kamu>.workers.dev/**` (URL Worker sebelum pakai domain sendiri)
+  - `http://localhost:8787/**` (preview Cloudflare lokal)
+  - `https://*-asym-platform.<akun-kamu>.workers.dev/**` (kalau URL preview branch juga perlu bisa login)
 
 **Authentication → Emails → SMTP Settings**
 Email bawaan Supabase hanya untuk testing (kuotanya sangat kecil per jam). Sebelum launch, pasang SMTP sendiri (Resend, Postmark, Brevo, atau SES) dengan domain pengirim `asym.id` yang sudah diverifikasi (SPF/DKIM).
@@ -170,9 +198,9 @@ Sudah siap:
 - [x] Header keamanan, `noindex`, halaman error dan 404
 
 Harus diisi sebelum launch:
-- [ ] Domain + deploy (bagian 3)
+- [ ] Hubungkan repo di Cloudflare + domain (bagian 3)
 - [ ] Site URL, redirect URL, SMTP, template email (bagian 4)
-- [ ] Upgrade Supabase ke Pro
+- [ ] Upgrade Supabase ke Pro dan Cloudflare ke Workers Paid
 - [ ] Akun admin pertama
 - [ ] Video, ringkasan, dan resource tiap materi
 - [ ] Link Zoom/rekaman jadwal, alamat pool Agent

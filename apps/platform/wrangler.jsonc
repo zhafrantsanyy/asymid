@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard (Workers & Pages).
+  "name": "asym-platform",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  // Public config only (the Supabase publishable key is safe to expose; data is protected by RLS).
+  // Never put a Supabase secret / service_role key here: use `wrangler secret put` for secrets.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://tkkcvccqwbrjekpwbpgo.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_i3ELA8HGKY6v9jTyJS3OTQ_QKSm3Vvl",
+    // Set to the production URL once known, e.g. https://app.asym.id
+    "NEXT_PUBLIC_SITE_URL": "",
+    // Checkout page; empty shows "Hubungi tim ASYM untuk upgrade."
+    "NEXT_PUBLIC_UPGRADE_URL": ""
+  }
+}
