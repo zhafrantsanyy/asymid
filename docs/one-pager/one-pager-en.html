@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ASYM One-Pager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink:#0D1014; --paper:#F2F0E9; --lime:#C8F04A; --olive:#4D6B00; --surface:#FBFAF5;
+          --line:#D6D2C6; --muted:#4A525C; --dmuted:#A8B0BA; --risk:#A8321E; --s2:#1E242D; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:210mm; height:297mm; }
+  body { background:var(--paper); color:var(--ink); font:400 8.4pt/1.4 Inter, sans-serif;
+         -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page { width:210mm; height:297mm; display:flex; flex-direction:column; overflow:hidden; }
+  .sg { font-family:"Space Grotesk", sans-serif; }
+  svg text { font-family:Inter, sans-serif; }
+
+  .hero { background:var(--ink); color:var(--paper); padding:9mm 14mm 8mm; display:grid; grid-template-columns:1fr 52mm; gap:6mm; align-items:end; }
+  .hero-top { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; }
+  .hero-top img { height:10mm; }
+  .tag { font:500 7pt/1 Inter; letter-spacing:.16em; text-transform:uppercase; color:var(--dmuted); }
+  .hero h1 { font:600 26pt/1.05 "Space Grotesk"; letter-spacing:-.02em; margin-top:5mm; }
+  .hero h1 em { font-style:normal; color:var(--lime); }
+  .hero p { color:var(--dmuted); font-size:9.6pt; margin-top:3mm; max-width:118mm; }
+  .kpis { display:grid; gap:2.2mm; }
+  .kpi { border-left:1.4pt solid var(--lime); padding-left:3mm; }
+  .kpi b { font:600 15pt/1 "Space Grotesk"; color:var(--paper); display:block; }
+  .kpi span { font-size:7pt; color:var(--dmuted); }
+
+  main { flex:1; padding:6.5mm 14mm 4mm; display:flex; flex-direction:column; gap:4.5mm; }
+  .label { font:600 6.8pt/1 Inter; letter-spacing:.16em; text-transform:uppercase; color:var(--olive); margin-bottom:2.2mm; display:flex; gap:2mm; align-items:center; }
+  .label i { font-style:normal; color:var(--muted); }
+  h2 { font:600 11.5pt/1.2 "Space Grotesk"; letter-spacing:-.01em; margin-bottom:2.5mm; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8mm; }
+  .panel { background:var(--surface); border:.75pt solid var(--line); border-radius:2.5mm; padding:3.5mm 4mm; }
+  .panel.dark { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .cap { font-size:7.4pt; color:var(--muted); margin-top:2mm; }
+  .dark .cap { color:var(--dmuted); }
+  svg { display:block; width:100%; height:auto; }
+
+  .why { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+  .why div { display:flex; gap:2.5mm; align-items:center; font:600 8.4pt/1.2 "Space Grotesk"; }
+  .why svg { width:9mm; flex:none; }
+
+  footer { margin-top:auto; padding:3.5mm 14mm 5.5mm; display:flex; justify-content:space-between; align-items:center;
+           border-top:.75pt solid var(--line); font-size:6.9pt; color:var(--muted); }
+  footer img { height:5mm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="hero">
+    <div class="hero-top">
+      <img src="../../brand/logo/asym-lockup-horizontal-dark.svg" alt="ASYM">
+      <span class="tag">Partner brief · 2026</span>
+    </div>
+    <div>
+      <h1>Small Input.<br><em>Exponential Potential.</em></h1>
+      <p>We turn stuck retail investors into skilled liquidity providers, with AI as their leverage.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>12 weeks</b><span>Flagship LP Mastery cohort</span></div>
+      <div class="kpi"><b>20–30</b><span>Members per cohort</span></div>
+      <div class="kpi"><b>24/7</b><span>Non-custodial AI Agent</span></div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Problem / Solution -->
+    <div class="row">
+      <div>
+        <div class="label">01 <i>·</i> Problem</div>
+        <h2>Capital stuck, waiting for prices to recover.</h2>
+        <div class="panel">
+          <svg viewBox="0 0 300 100">
+            <line x1="10" y1="90" x2="292" y2="90" stroke="#D6D2C6"/>
+            <polyline points="10,14 40,20 62,17 86,30 110,27 136,40 162,37 188,46 214,43 240,50 280,48" fill="none" stroke="#A8321E" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="280" cy="48" r="3" fill="#A8321E"/>
+            <text x="292" y="10" font-size="8" fill="#A8321E" font-weight="600" text-anchor="end">Stuck stock position</text>
+            <g fill="#4D6B00">
+              <rect x="20" y="86" width="12" height="4" rx="1"/><rect x="58" y="83" width="12" height="7" rx="1"/>
+              <rect x="96" y="80" width="12" height="10" rx="1"/><rect x="134" y="76" width="12" height="14" rx="1"/>
+              <rect x="172" y="72" width="12" height="18" rx="1"/><rect x="210" y="67" width="12" height="23" rx="1"/>
+              <rect x="248" y="61" width="12" height="29" rx="1"/>
+            </g>
+            <text x="10" y="74" font-size="8" fill="#4D6B00" font-weight="600">LP fees accumulate</text>
+            <text x="292" y="99" font-size="6.5" fill="#4A525C" text-anchor="end">Illustrative only</text>
+          </svg>
+        </div>
+        
+      </div>
+      <div>
+        <div class="label">02 <i>·</i> Solution</div>
+        <h2>Learn. Leverage. Earn.</h2>
+        <div class="panel dark">
+          <svg viewBox="0 0 300 112" style="max-height:30mm">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C8F04A"/></marker></defs>
+            <!-- ramp -->
+            <line x1="22" y1="96" x2="282" y2="96" stroke="#2A313B"/>
+            <g font-size="11" font-weight="600" fill="#F2F0E9" text-anchor="middle">
+              <circle cx="50" cy="66" r="22" fill="#1E242D" stroke="#4A525C"/>
+              <circle cx="150" cy="52" r="26" fill="#1E242D" stroke="#A8B0BA"/>
+              <circle cx="252" cy="36" r="30" fill="#C8F04A"/>
+              <!-- icons -->
+              <path d="M40 60 h20 v12 h-20z M50 60 v12" fill="none" stroke="#F2F0E9" stroke-width="1.6"/>
+              <path d="M136 60 L164 48 M146 64 l4 -10 l4 8" fill="none" stroke="#F2F0E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M238 44 l8 -8 l6 6 l12 -12 M256 30 h8 v8" fill="none" stroke="#0D1014" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <line x1="76" y1="62" x2="118" y2="56" stroke="#C8F04A" stroke-width="1.6" marker-end="url(#ar)"/>
+            <line x1="180" y1="48" x2="216" y2="42" stroke="#C8F04A" stroke-width="1.6" marker-end="url(#ar)"/>
+            <g font-size="9.5" font-weight="600" text-anchor="middle" fill="#F2F0E9">
+              <text x="50" y="108">Learn</text><text x="150" y="108">Leverage</text><text x="252" y="108" fill="#C8F04A">Earn</text>
+            </g>
+            <g font-size="7" text-anchor="middle" fill="#A8B0BA">
+              <text x="50" y="18">Structured</text><text x="50" y="27">curriculum</text>
+              <text x="150" y="10">AI tools for</text><text x="150" y="19">research &amp; sims</text>
+            </g>
+          </svg>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div>
+      <div class="label">03 <i>·</i> Product</div>
+      <div class="row" style="grid-template-columns:1.35fr 1fr">
+        <div class="panel" style="display:flex;flex-direction:column;justify-content:center">
+          <h2 style="margin-bottom:1.5mm">LP Mastery <span style="color:var(--muted);font-weight:500;font-size:9pt">· flagship cohort</span></h2>
+          <svg viewBox="0 0 360 92">
+            <!-- 12 weeks bar -->
+            <g font-size="7" fill="#4A525C" text-anchor="middle">
+              <text x="15" y="10">W1</text><text x="345" y="10">W12</text>
+            </g>
+            <g>
+              <rect x="0"   y="16" width="58"  height="30" rx="3" fill="#E9E6DC"/>
+              <rect x="60"  y="16" width="58"  height="30" rx="3" fill="#D6D2C6"/>
+              <rect x="120" y="16" width="88"  height="30" rx="3" fill="#A8B87A"/>
+              <rect x="210" y="16" width="88"  height="30" rx="3" fill="#4D6B00"/>
+              <rect x="300" y="16" width="60"  height="30" rx="3" fill="#0D1014"/>
+            </g>
+            <g font-size="12" font-weight="700" text-anchor="middle" font-family="Space Grotesk">
+              <text x="29" y="36" fill="#0D1014">L0</text><text x="89" y="36" fill="#0D1014">L1</text>
+              <text x="164" y="36" fill="#0D1014">L2</text><text x="254" y="36" fill="#F2F0E9">L3</text>
+              <text x="330" y="36" fill="#C8F04A">L4</text>
+            </g>
+            <g font-size="7.2" fill="#0D1014" text-anchor="middle">
+              <text x="29" y="60">Investing</text><text x="29" y="69">basics</text>
+              <text x="89" y="60">Crypto</text><text x="89" y="69">&amp; DeFi</text>
+              <text x="164" y="60">AMM &amp;</text><text x="164" y="69">first LP</text>
+              <text x="254" y="60">Concentrated</text><text x="254" y="69">liquidity</text>
+              <text x="330" y="60">Advanced &amp;</text><text x="330" y="69">automation</text>
+            </g>
+            <text x="0" y="88" font-size="7" fill="#4A525C">Live sessions weekly · position reviews · final project: real LP portfolio + journal</text>
+          </svg>
+        </div>
+        <div class="panel dark">
+          <h2 style="margin-bottom:1.5mm">ASYM Agent <span style="color:var(--dmuted);font-weight:500;font-size:9pt">· AI keeps LP positions 24/7</span></h2>
+          <svg viewBox="0 0 240 92">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C8F04A"/></marker></defs>
+            <circle cx="120" cy="46" r="34" fill="none" stroke="#2A313B" stroke-width="1.2"/>
+            <path d="M96 22 A34 34 0 0 1 144 22" fill="none" stroke="#C8F04A" stroke-width="1.6" marker-end="url(#ar2)"/>
+            <path d="M154 34 A34 34 0 0 1 152 60" fill="none" stroke="#C8F04A" stroke-width="1.6" marker-end="url(#ar2)"/>
+            <path d="M144 70 A34 34 0 0 1 96 70" fill="none" stroke="#C8F04A" stroke-width="1.6" marker-end="url(#ar2)"/>
+            <path d="M86 58 A34 34 0 0 1 88 32" fill="none" stroke="#C8F04A" stroke-width="1.6" marker-end="url(#ar2)"/>
+            <g font-size="8" font-weight="600" fill="#F2F0E9">
+              <text x="120" y="8" text-anchor="middle">Set rules</text>
+              <text x="162" y="49">Monitor</text>
+              <text x="120" y="91" text-anchor="middle">Execute</text>
+              <text x="78" y="49" text-anchor="end">Report</text>
+            </g>
+            <!-- shield -->
+            <path d="M120 33 l11 4 v8 c0 7 -5 11 -11 13 c-6 -2 -11 -6 -11 -13 v-8z" fill="#C8F04A"/>
+            <path d="M115 45 l4 4 l7 -8" fill="none" stroke="#0D1014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="cap" style="margin-top:1mm"><b style="color:var(--lime)">Non-custodial.</b> Funds stay in the user's wallet. Subscription, no performance fee.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business -->
+    <div class="row">
+      <div>
+        <div class="label">04 <i>·</i> Pricing ladder</div>
+        <svg viewBox="0 0 300 120">
+          <line x1="0" y1="104" x2="300" y2="104" stroke="#D6D2C6"/>
+          <rect x="4"   y="94" width="64" height="10" rx="2" fill="#D6D2C6"/>
+          <rect x="78"  y="80" width="64" height="24" rx="2" fill="#A8B87A"/>
+          <rect x="152" y="46" width="64" height="58" rx="2" fill="#4D6B00"/>
+          <rect x="226" y="12" width="64" height="92" rx="2" fill="#0D1014"/>
+          <g font-family="Space Grotesk" font-weight="700" font-size="11" text-anchor="middle">
+            <text x="36" y="88" fill="#0D1014">Rp 0</text>
+            <text x="110" y="74" fill="#0D1014">249k<tspan font-size="7" font-weight="500">/mo</tspan></text>
+            <text x="184" y="40" fill="#0D1014">7.5M</text>
+            <text x="258" y="34" fill="#C8F04A">25M</text>
+          </g>
+          <g font-size="7.6" font-weight="600" text-anchor="middle" fill="#0D1014">
+            <text x="36" y="115">Free</text><text x="110" y="115">Circle</text><text x="184" y="115">Academy</text><text x="258" y="115">Private 1-on-1</text>
+          </g>
+          <text x="184" y="80" font-size="7" fill="#F2F0E9" text-anchor="middle">core offer</text>
+          <text x="258" y="80" font-size="7" fill="#A8B0BA" text-anchor="middle">limited seats</text>
+        </svg>
+      </div>
+      <div>
+        <div class="label">05 <i>·</i> Year-one illustration</div>
+        <div style="display:flex;align-items:baseline;gap:3mm">
+          <span class="sg" style="font:700 24pt/1 'Space Grotesk';color:var(--olive);letter-spacing:-.02em">Rp 720M</span>
+          <span style="font-size:7.6pt;color:var(--muted)">gross, before costs</span>
+        </div>
+        <svg viewBox="0 0 300 54" style="margin-top:2.5mm">
+          <rect x="0" y="6" width="250" height="20" rx="3" fill="#4D6B00"/>
+          <rect x="252" y="6" width="48" height="20" rx="3" fill="#0D1014"/>
+          <text x="8" y="20" font-size="8" font-weight="600" fill="#F2F0E9">Academy · 4 cohorts × 20 × Rp 7.5M = 600M</text>
+          <text x="276" y="20" font-size="8" font-weight="600" fill="#C8F04A" text-anchor="middle">120M</text>
+          <text x="300" y="40" font-size="7.2" fill="#4A525C" text-anchor="end">Circle · 40 alumni × 249k × 12</text>
+          <text x="0" y="52" font-size="6.8" fill="#4A525C" font-style="italic">From proposed prices, not a forecast. Excludes Lab Pro, Agent and Private.</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Traction & roadmap -->
+    <div>
+      <div class="label">06 <i>·</i> Built &amp; next</div>
+      <svg viewBox="0 0 520 70">
+        <line x1="10" y1="30" x2="510" y2="30" stroke="#D6D2C6" stroke-width="2"/>
+        <line x1="10" y1="30" x2="150" y2="30" stroke="#4D6B00" stroke-width="3"/>
+        <!-- done dots -->
+        <g fill="#4D6B00">
+          <circle cx="14" cy="30" r="5"/><circle cx="58" cy="30" r="5"/><circle cx="102" cy="30" r="5"/><circle cx="146" cy="30" r="5"/>
+        </g>
+        <g font-size="7.4" fill="#0D1014" text-anchor="middle" font-weight="600">
+          <text x="14" y="16" text-anchor="start" dx="-4">Brand</text><text x="58" y="16">Curriculum</text><text x="102" y="16">Waitlist site</text><text x="146" y="16">Platform</text>
+        </g>
+        <!-- today marker -->
+        <rect x="168" y="22" width="34" height="16" rx="8" fill="#C8F04A"/>
+        <text x="185" y="33" font-size="7.4" font-weight="700" text-anchor="middle" fill="#0D1014">TODAY</text>
+        <!-- next -->
+        <g fill="#F2F0E9" stroke="#4A525C" stroke-width="1.4">
+          <circle cx="260" cy="30" r="5"/><circle cx="370" cy="30" r="5"/><circle cx="490" cy="30" r="5"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="260" y="16" font-size="7.4" font-weight="600" fill="#0D1014">Month 1–3</text>
+          <text x="370" y="16" font-size="7.4" font-weight="600" fill="#0D1014">Month 3–4</text>
+          <text x="490" y="16" font-size="7.4" font-weight="600" fill="#0D1014">Month 5–12</text>
+          <text x="260" y="50" font-size="7.2" fill="#4A525C">Build audience</text><text x="260" y="60" font-size="7.2" fill="#4A525C">from zero</text>
+          <text x="370" y="50" font-size="7.2" fill="#4A525C">Founding cohort</text><text x="370" y="60" font-size="7.2" fill="#4A525C">15–20 seats</text>
+          <text x="478" y="50" font-size="7.2" fill="#4A525C">Quarterly cohorts,</text><text x="478" y="60" font-size="7.2" fill="#4A525C">Circle, Lab, Agent beta</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Why -->
+    <div>
+      <div class="label">07 <i>·</i> Why ASYM wins</div>
+      <div class="why">
+        <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0D1014"/><circle cx="16" cy="13" r="4.5" fill="none" stroke="#C8F04A" stroke-width="2"/><path d="M8 25c2-5 14-5 16 0" fill="none" stroke="#C8F04A" stroke-width="2" stroke-linecap="round"/></svg>Practitioner-led, on-chain track record</div>
+        <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0D1014"/><path d="M10 19l4-8 3 6 2-3 3 5" fill="none" stroke="#C8F04A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-native: a tool in every module</div>
+        <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0D1014"/><path d="M9 22h14M11 22v-5M16 22v-9M21 22v-7" stroke="#C8F04A" stroke-width="2" stroke-linecap="round"/></svg>Speaks the stock investor's language</div>
+        <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0D1014"/><path d="M16 8l7 3v5c0 5-3 7-7 9c-4-2-7-4-7-9v-5z" fill="none" stroke="#C8F04A" stroke-width="2" stroke-linejoin="round"/></svg>Education, not signals. OJK-aware</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <img src="../../brand/logo/asym-lockup-horizontal-light.svg" alt="ASYM">
+    <span>Leveraging asymmetric opportunities through technology.</span>
+    <span>Educational material, not financial advice.</span>
+  </footer>
+</div>
+</body>
+</html>
