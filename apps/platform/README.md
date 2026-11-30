@@ -87,7 +87,7 @@ App ini jalan di Cloudflare Workers lewat adapter [OpenNext](https://opennext.js
    - Build command: `npx opennextjs-cloudflare build`
    - Deploy command: `npx opennextjs-cloudflare deploy`
    - Non-production branch deploy command: `npx opennextjs-cloudflare upload`
-3. **Deploy.** URL awal: `https://asym-platform.<akun-kamu>.workers.dev`.
+3. **Deploy.** URL sekarang: `https://asym-platform.zhafrantsanyy.workers.dev`.
 4. Masukkan URL itu ke Supabase (bagian 4), lalu isi `NEXT_PUBLIC_SITE_URL` di `wrangler.jsonc`.
 5. Domain sendiri (mis. `app.asym.id`): Worker → **Settings → Domains & Routes → Add → Custom domain**. Domain harus sudah memakai DNS Cloudflare.
 
@@ -121,9 +121,9 @@ Dashboard Supabase → project `asym-platform`:
   - `https://app.asym.id/auth/callback`
   - `https://app.asym.id/auth/confirm`
   - `http://localhost:3000/**` (untuk development)
-  - `https://asym-platform.<akun-kamu>.workers.dev/**` (URL Worker sebelum pakai domain sendiri)
+  - `https://asym-platform.zhafrantsanyy.workers.dev/**` (URL Worker sebelum pakai domain sendiri)
   - `http://localhost:8787/**` (preview Cloudflare lokal)
-  - `https://*-asym-platform.<akun-kamu>.workers.dev/**` (kalau URL preview branch juga perlu bisa login)
+  - `https://*-asym-platform.zhafrantsanyy.workers.dev/**` (kalau URL preview branch juga perlu bisa login)
 
 **Authentication → Emails → SMTP Settings**
 Email bawaan Supabase hanya untuk testing (kuotanya sangat kecil per jam). Sebelum launch, pasang SMTP sendiri (Resend, Postmark, Brevo, atau SES) dengan domain pengirim `asym.id` yang sudah diverifikasi (SPF/DKIM).

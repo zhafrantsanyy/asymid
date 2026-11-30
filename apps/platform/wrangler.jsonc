@@ -15,8 +15,8 @@
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://tkkcvccqwbrjekpwbpgo.supabase.co",
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_i3ELA8HGKY6v9jTyJS3OTQ_QKSm3Vvl",
-    // Set to the production URL once known, e.g. https://app.asym.id
-    "NEXT_PUBLIC_SITE_URL": "",
+    // Public URL of the app. Change to the custom domain (e.g. https://app.asym.id) once it is attached.
+    "NEXT_PUBLIC_SITE_URL": "https://asym-platform.zhafrantsanyy.workers.dev",
     // Checkout page; empty shows "Hubungi tim ASYM untuk upgrade."
     "NEXT_PUBLIC_UPGRADE_URL": ""
   }
