@@ -9,3 +9,9 @@ out/
 next-env.d.ts
 .DS_Store
 __pycache__/
+
+# Cloudflare (OpenNext / Wrangler)
+.open-next/
+.wrangler/
+.dev.vars*
+cloudflare-env.d.ts
