@@ -10,6 +10,7 @@ Monorepo untuk semua kerja ASYM: platform member, landing page, identitas brand,
 | Folder | Isi |
 |---|---|
 | [`apps/platform`](apps/platform) | Platform member (Next.js + Supabase): Academy, Lab, Circle, Agent, tugas, jadwal, sertifikat. Migrasi database ada di `apps/platform/supabase/migrations`. |
+| [`packages/agent`](packages/agent) | Mesin ASYM Agent (auto-LP non-custodial, Uniswap v3 di Base). Fase simulasi/testnet. Arsitektur: [`docs/agent/ARSITEKTUR.md`](docs/agent/ARSITEKTUR.md). |
 | [`apps/landing`](apps/landing) | Landing page statis siap deploy (Vercel / GitHub Pages), dengan form waitlist ke Supabase. |
 | [`apps/landing-src`](apps/landing-src) | Sumber dan skrip build landing page (`build.py`). Hasil build ditulis ke `apps/landing`. |
 | [`brand/logo`](brand/logo) | File SVG resmi logo Fulcrum A: simbol, lockup, wordmark, ikon aplikasi, favicon. |
