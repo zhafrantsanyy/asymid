@@ -3,7 +3,7 @@
 Dashboard member ASYM: Academy (LMS), Lab, Circle, Jadwal, Tugas, Sertifikat, dan setup ASYM Agent.
 
 - **Frontend:** Next.js 15 (App Router) + React 19, TypeScript. Tanpa UI library; semua warna, font, radius ada sebagai CSS variable di `src/app/globals.css` (`:root`), jadi gampang di-restyle saat design system final.
-- **Backend:** Supabase project `asym-platform` (ref `tkkcvccqwbrjekpwbpgo`, region Singapore). Auth, Postgres, Row Level Security.
+- **Backend:** Supabase project `asymid` (ref `movhrdkdpdxrqhhcdjen`, region Singapore). Auth, Postgres, Row Level Security.
 - **Bahasa UI:** Indonesia. Zona waktu tampilan: WIB.
 
 ---
@@ -29,7 +29,7 @@ npm run build
 
 | Nama | Isi | Wajib |
 |---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | `https://tkkcvccqwbrjekpwbpgo.supabase.co` | ya |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://movhrdkdpdxrqhhcdjen.supabase.co` | ya |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…` (aman untuk browser, dilindungi RLS) | ya |
 | `NEXT_PUBLIC_SITE_URL` | URL publik app, mis. `https://app.asym.id` | ya di production |
 | `NEXT_PUBLIC_UPGRADE_URL` | Link halaman bayar/checkout. Kosong = tombol Upgrade diganti teks "Hubungi tim ASYM". App menambahkan `?paket=circle\|academy\|private`. | tidak |
@@ -40,7 +40,7 @@ Jangan pernah menaruh **secret key / service role key** di app ini. Semua akses 
 
 ## 2. Database
 
-Semua skema ada di `supabase/migrations/` dan **sudah diterapkan** ke project `asym-platform`. Urutannya:
+Semua skema ada di `supabase/migrations/` dan **sudah diterapkan** ke project `asymid`. Urutannya:
 
 | File | Isi |
 |---|---|
@@ -113,7 +113,7 @@ Hosting lain tetap bisa: Vercel (Root Directory `apps/platform`, isi env dari ta
 
 ## 4. Setting Supabase yang harus diisi manual
 
-Dashboard Supabase → project `asym-platform`:
+Dashboard Supabase → project `asymid`:
 
 **Authentication → URL Configuration**
 - Site URL: `https://app.asym.id` (domain production kamu)
