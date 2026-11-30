@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ASYM Academy · Kurikulum LP Mastery</title>
+<style>
+@font-face { font-family: "SG"; src: url(fonts/spacegrotesk.woff2) format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "JBM"; src: url(fonts/jbmono.woff2) format("woff2"); font-weight: 100 800; }
+:root {
+  --ink: #0D1014; --ink2: #161B22; --paper: #F2F0E9; --paper2: #FBFAF5;
+  --lime: #C8F04A; --olive: #4D6B00; --mute: #4A525C; --line: #D6D2C6;
+}
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-left { content: "ASYM Academy · Kurikulum LP Mastery"; font-family: Inter, sans-serif; font-size: 8pt; color: #4A525C; }
+  @bottom-right { content: counter(page); font-family: Inter, sans-serif; font-size: 8pt; color: #4A525C; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Inter, "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.55; color: #1A1F26; }
+h1, h2, h3, h4 { font-family: "SG", Inter, sans-serif; margin: 0; line-height: 1.15; color: var(--ink); }
+h1 { font-size: 26pt; font-weight: 700; letter-spacing: -0.5px; }
+h2 { font-size: 16pt; font-weight: 700; margin: 18pt 0 8pt; }
+h3 { font-size: 12pt; font-weight: 600; margin: 12pt 0 4pt; }
+h4 { font-size: 10pt; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--olive); margin: 10pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+b, strong { font-weight: 600; color: var(--ink); }
+.eyebrow { font-family: "SG", Inter, sans-serif; font-size: 9pt; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--olive); margin-bottom: 4pt; }
+.muted { color: var(--mute); }
+.small { font-size: 8.5pt; }
+.pb { break-before: page; }
+.avoid { break-inside: avoid; }
+
+/* Cover */
+.cover { width: 210mm; height: 297mm; background: var(--ink); color: var(--paper); padding: 28mm 22mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover h1 { color: var(--paper); font-size: 54pt; line-height: 1; letter-spacing: -1.5px; }
+.cover .eyebrow { color: var(--lime); font-size: 10pt; }
+.cover .tag { font-family: "SG", Inter, sans-serif; color: var(--lime); font-size: 18pt; font-weight: 600; margin-top: 14pt; }
+.cover .sub { color: #A8B0BA; font-size: 12pt; margin-top: 10pt; max-width: 130mm; }
+.cover .meta { display: flex; gap: 10mm; color: #A8B0BA; font-size: 9.5pt; border-top: 1px solid #2A313B; padding-top: 8mm; }
+.cover .meta b { color: var(--paper); display: block; font-family: "SG", Inter, sans-serif; font-size: 13pt; }
+
+/* Blocks */
+.box { background: var(--paper2); border: 1px solid var(--line); border-radius: 8pt; padding: 10pt 12pt; margin: 8pt 0; }
+.box.lime { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.box.dark { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.box.dark b { color: var(--lime); }
+.box h3:first-child, .box h4:first-child { margin-top: 0; }
+.formula { font-family: "JBM", "DejaVu Sans Mono", monospace; font-size: 9.5pt; background: var(--ink2); color: var(--lime); border-radius: 6pt; padding: 7pt 10pt; margin: 5pt 0; white-space: pre-wrap; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; }
+
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; }
+th { text-align: left; font-family: "SG", Inter, sans-serif; font-weight: 600; background: var(--ink); color: var(--paper); padding: 5pt 7pt; }
+td { padding: 5pt 7pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #F6F4EE; }
+td.formula, tr:nth-child(even) td.formula { background: var(--ink2); color: var(--lime); border-bottom: 1px solid #2A313B; }
+
+/* Level header */
+.level-head { background: var(--ink); color: var(--paper); border-radius: 10pt; padding: 14pt 16pt; margin-bottom: 10pt; }
+.level-head .eyebrow { color: var(--lime); }
+.level-head h1 { color: var(--paper); }
+.level-head .lmeta { display: flex; gap: 14pt; margin-top: 8pt; font-size: 9pt; color: #A8B0BA; }
+.level-head .lmeta span b { color: var(--paper); }
+
+/* Week */
+.week { margin-top: 14pt; }
+.week-head { display: flex; align-items: baseline; gap: 10pt; border-bottom: 2px solid var(--ink); padding-bottom: 4pt; margin-bottom: 6pt; break-after: avoid; }
+.week-head .wk { font-family: "SG", Inter, sans-serif; font-weight: 700; font-size: 9pt; letter-spacing: 1.5px; background: var(--lime); color: var(--ink); padding: 2pt 7pt; border-radius: 4pt; }
+.week-head h2 { margin: 0; font-size: 14pt; }
+.session { margin: 6pt 0; }
+.session h3 { margin-top: 6pt; }
+.tri { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; margin-top: 6pt; break-inside: avoid; }
+.tri .box { margin: 0; font-size: 9pt; }
+.tri .box h4 { margin-top: 0; }
+
+.toc li { margin-bottom: 4pt; }
+.toc b { font-family: "SG", Inter, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+<div>
+<svg width="96" height="64" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg"><line x1="16" y1="124" x2="224" y2="44" stroke="#C8F04A" stroke-width="20" stroke-linecap="round"/><polygon points="90,96 60,152 120,152" fill="#C8F04A"/><circle cx="210" cy="22" r="14" fill="#F2F0E9"/></svg>
+</div>
+<div>
+<p class="eyebrow">ASYM Academy · Silabus lengkap</p>
+<h1>Kurikulum<br>LP Mastery</h1>
+<p class="tag">Dari dasar investasi sampai liquidity providing tingkat lanjut.</p>
+<p class="sub">Rincian setiap level dan setiap minggu: tujuan belajar, topik per sesi, rumus kunci, lab praktik, tugas, peran AI, dan checkpoint kelulusan.</p>
+</div>
+<div class="meta">
+<div><b>12 minggu</b>durasi program</div>
+<div><b>5 level</b>bertahap</div>
+<div><b>±6–7 jam</b>per minggu</div>
+<div><b>20–30</b>peserta per kohort</div>
+</div>
+</section>
+
+<!-- RINGKASAN -->
+<section class="pb">
+<p class="eyebrow">Bagian 1</p>
+<h1>Ringkasan program</h1>
+
+<h2>Untuk siapa</h2>
+<p>LP Mastery dirancang untuk investor ritel pemula sampai menengah yang sudah melek investasi saham atau trading, termasuk investor IHSG yang portofolionya tertahan, dan ingin mempelajari cara menghasilkan pendapatan dari fee transaksi sebagai liquidity provider (LP) di DeFi. Program tidak mengasumsikan pengalaman crypto sebelumnya.</p>
+
+<h2>Prasyarat</h2>
+<ul>
+<li>Laptop dan smartphone, serta koneksi internet yang stabil.</li>
+<li>Akun di exchange crypto lokal yang terdaftar dan diawasi OJK, untuk membeli stablecoin.</li>
+<li>Modal praktik kecil yang <b>siap hilang sepenuhnya</b>. Disarankan setara $100–500, terpisah dari dana investasi utama.</li>
+<li>Kemampuan dasar spreadsheet (Google Sheets atau Excel).</li>
+</ul>
+
+<h2>Struktur level</h2>
+<table>
+<tr><th style="width:22%">Level</th><th style="width:12%">Minggu</th><th style="width:36%">Fokus</th><th style="width:30%">Checkpoint kelulusan</th></tr>
+<tr><td><b>0 · Fondasi investasi</b></td><td>1–2</td><td>Risk & return, compounding, expected value, position sizing, psikologi</td><td>Kuis + rencana alokasi modal disetujui mentor</td></tr>
+<tr><td><b>1 · Crypto & DeFi</b></td><td>3–4</td><td>Blockchain, wallet, keamanan, stablecoin, DEX, gas, L2, bridge</td><td>Audit keamanan wallet + laporan biaya on-ramp</td></tr>
+<tr><td><b>2 · AMM & LP dasar</b></td><td>5–7</td><td>x·y=k, price impact, impermanent loss, fee APR, posisi pertama</td><td>Ujian hitung + posisi full range terjurnal</td></tr>
+<tr><td><b>3 · Concentrated liquidity</b></td><td>8–10</td><td>Range, tick, komposisi token, efisiensi modal, strategi, data on-chain</td><td>Posisi concentrated dengan rencana tertulis + laporan pool</td></tr>
+<tr><td><b>4 · Strategi lanjutan</b></td><td>11–12</td><td>LVR, MEV, risiko protokol, delta hedging, otomasi, final project</td><td>Presentasi final project</td></tr>
+</table>
+
+<h2>Ritme setiap minggu</h2>
+<table>
+<tr><th style="width:24%">Kegiatan</th><th style="width:14%">Durasi</th><th>Isi</th></tr>
+<tr><td><b>Live class</b></td><td>90 menit</td><td>Teori dan matematika dengan contoh angka nyata. Direkam dan bisa diputar ulang.</td></tr>
+<tr><td><b>Lab praktik</b></td><td>90 menit</td><td>Praktik dipandu: spreadsheet, wallet, dan transaksi on-chain dengan modal kecil.</td></tr>
+<tr><td><b>Review posisi</b></td><td>60 menit</td><td>Peserta membedah jurnal dan posisi satu sama lain bersama mentor.</td></tr>
+<tr><td><b>Belajar mandiri</b></td><td>2–3 jam</td><td>Mengerjakan tugas mingguan, membaca materi, dan memperbarui jurnal.</td></tr>
+<tr><td><b>Office hours</b></td><td>Fleksibel</td><td>Tanya jawab di ASYM Circle sepanjang minggu.</td></tr>
+</table>
+
+<h2>Alat yang dipakai</h2>
+<p>Spreadsheet, wallet self-custody (misalnya Rabby atau MetaMask), hardware wallet (disarankan), DefiLlama, Dune, GeckoTerminal, Revert Finance, revoke.cash, dan ASYM Lab (kalkulator IL, simulasi range, backtest, dan jurnal otomatis). Daftar alat dapat berubah mengikuti perkembangan ekosistem. Yang diajarkan adalah cara membaca metrik, bukan ketergantungan pada satu alat.</p>
+
+<div class="box dark avoid">
+<p style="margin:0"><b>Prinsip ASYM:</b> materi ini bersifat edukasi, bukan nasihat keuangan. ASYM tidak memberi sinyal, tidak menjanjikan hasil, tidak mengelola dana peserta, dan <b>tidak pernah meminta seed phrase</b>. Setiap keputusan investasi adalah tanggung jawab peserta sendiri.</p>
+</div>
+
+<h2>Isi dokumen</h2>
+<ol class="toc">
+<li><b>Ringkasan program</b></li>
+<li><b>Level 0 · Fondasi investasi</b> (Minggu 1–2)</li>
+<li><b>Level 1 · Crypto & DeFi</b> (Minggu 3–4)</li>
+<li><b>Level 2 · AMM & LP dasar</b> (Minggu 5–7)</li>
+<li><b>Level 3 · Concentrated liquidity</b> (Minggu 8–10)</li>
+<li><b>Level 4 · Strategi lanjutan & otomasi</b> (Minggu 11–12)</li>
+<li><b>Penilaian dan rubrik final project</b></li>
+<li><b>Lampiran:</b> lembar rumus, glosarium saham ke DeFi, referensi, kebijakan keamanan</li>
+</ol>
+</section>
+
+<!-- LEVEL 0 -->
+<section class="pb">
+<div class="level-head">
+<p class="eyebrow">Level 0 · Minggu 1–2</p>
+<h1>Fondasi investasi</h1>
+<div class="lmeta"><span><b>2 minggu</b> · ±13 jam</span><span><b>Output:</b> rencana alokasi modal + jurnal pertama</span></div>
+</div>
+
+<div class="grid2">
+<div class="box"><h4>Tujuan level</h4><p style="margin:0">Membangun cara berpikir probabilistik dan disiplin manajemen risiko sebelum menyentuh DeFi. Peserta belajar menilai peluang dari sisi expected value, bukan dari harapan harga naik.</p></div>
+<div class="box"><h4>Setelah level ini, peserta mampu</h4><ul style="margin:0"><li>Menghitung return, volatilitas, drawdown, dan compounding</li><li>Menghitung expected value dan mengenali peluang asimetris</li><li>Menentukan ukuran posisi dengan aturan risiko yang jelas</li><li>Mengenali bias psikologis dalam keputusannya sendiri</li></ul></div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 1</span><h2>Risk, return, dan peluang asimetris</h2></div>
+<div class="session">
+<h3>Sesi 1.1 · Return dan risiko</h3>
+<ul>
+<li>Return sederhana vs log return, dan kenapa keduanya dipakai.</li>
+<li>Volatilitas sebagai standar deviasi return, dan cara mengubah volatilitas harian menjadi tahunan.</li>
+<li>Drawdown dan asimetri pemulihan: rugi −50% butuh +100% untuk kembali ke titik awal.</li>
+</ul>
+<div class="formula">Pemulihan yang dibutuhkan = 1 / (1 − rugi) − 1
+σ periode ≈ σ tahunan × √(hari / 365)</div>
+<h3>Sesi 1.2 · Compounding</h3>
+<ul>
+<li>Nilai masa depan dan pengaruh horizon waktu.</li>
+<li>Perbedaan APR dan APY, yang sangat sering disalahpahami di DeFi.</li>
+</ul>
+<div class="formula">FV = PV × (1 + r)^n
+APY = (1 + APR / n)^n − 1      contoh: APR 20%, compound harian → APY ≈ 22,1%</div>
+<h3>Sesi 1.3 · Expected value dan asimetri</h3>
+<ul>
+<li>Expected value (EV) sebagai rata-rata hasil jika keputusan yang sama diulang berkali-kali.</li>
+<li>Win rate tinggi tidak sama dengan EV positif, dan sebaliknya.</li>
+<li>Peluang asimetris: kerugian terbatas dan terukur, potensi hasil jauh lebih besar.</li>
+</ul>
+<div class="formula">EV = p × untung − (1 − p) × rugi
+contoh: p = 30%, untung +300%, rugi −50% → EV = 0,3 × 3 − 0,7 × 0,5 = +0,55</div>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Membuat kalkulator EV di spreadsheet, lalu mensimulasikan 100 keputusan acak dengan fungsi RAND() untuk melihat bahwa EV positif tetap bisa mengalami rentetan kerugian.</div>
+<div class="box"><h4>Tugas</h4>Analisis EV untuk 3 ide investasi, boleh termasuk saham yang sedang dipegang. Setiap asumsi peluang, untung, dan rugi ditulis eksplisit.</div>
+<div class="box"><h4>Peran AI</h4>AI tutor ASYM Lab menjelaskan ulang konsep dengan analogi saham dan menantang asumsi EV peserta.</div>
+</div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 2</span><h2>Position sizing, diversifikasi, dan psikologi</h2></div>
+<div class="session">
+<h3>Sesi 2.1 · Position sizing</h3>
+<ul>
+<li>Aturan risiko tetap: risiko per posisi dibatasi 1–2% dari total modal.</li>
+<li>Menghitung ukuran posisi dari batas rugi.</li>
+<li>Kelly criterion sebagai batas atas teoretis, dan kenapa praktisi memakai pecahan kecil darinya.</li>
+</ul>
+<div class="formula">Ukuran posisi = (Modal × % risiko) / % jarak batas rugi
+contoh: modal Rp 50 jt, risiko 1%, batas rugi 20% → posisi Rp 2,5 jt</div>
+<h3>Sesi 2.2 · Diversifikasi dan korelasi</h3>
+<ul>
+<li>Korelasi antaraset, dan kenapa banyak aset crypto bergerak bersama saat pasar jatuh.</li>
+<li>Struktur alokasi tiga ember: dana darurat, investasi inti, dan porsi eksperimen asimetris.</li>
+</ul>
+<h3>Sesi 2.3 · Psikologi dan jurnal</h3>
+<ul>
+<li>Loss aversion, sunk cost, FOMO, dan confirmation bias.</li>
+<li>Studi kasus saham nyangkut: keputusan hold atau keluar dinilai dari EV ke depan, bukan dari harga beli.</li>
+<li>Jurnal investasi: tanggal, aksi, alasan, angka, emosi, dan hasil.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Menyusun rencana alokasi tiga ember dan menentukan nominal modal praktik LP. Membuat template jurnal yang dipakai sampai minggu 12.</div>
+<div class="box"><h4>Tugas</h4>Rencana alokasi modal pribadi dan entri jurnal pertama untuk satu keputusan nyata.</div>
+<div class="box"><h4>Peran AI</h4>AI membantu merapikan jurnal dan menandai pola bias dari catatan peserta.</div>
+</div>
+</div>
+
+<div class="box lime avoid" style="margin-top:12pt">
+<h4 style="color:#0D1014">Checkpoint Level 0</h4>
+<p style="margin:0">Kuis 15 soal (return, compounding, EV, sizing) dengan nilai minimal 70%, dan rencana alokasi modal yang disetujui mentor. Peserta tidak memakai modal on-chain sebelum rencana ini selesai.</p>
+</div>
+<div class="box avoid"><h4>Kesalahan umum</h4><p style="margin:0">Mengira APR tinggi berarti aman, memakai uang yang dibutuhkan dalam waktu dekat, dan menilai keputusan dari hasil satu kali, bukan dari prosesnya.</p></div>
+</section>
+
+<!-- LEVEL 1 -->
+<section class="pb">
+<div class="level-head">
+<p class="eyebrow">Level 1 · Minggu 3–4</p>
+<h1>Crypto &amp; DeFi</h1>
+<div class="lmeta"><span><b>2 minggu</b> · ±13 jam</span><span><b>Output:</b> wallet aman + laporan biaya on-ramp</span></div>
+</div>
+
+<div class="grid2">
+<div class="box"><h4>Tujuan level</h4><p style="margin:0">Menyiapkan infrastruktur yang aman sebelum peserta memegang posisi. Satu kesalahan keamanan bisa menghapus semua yang dipelajari di level berikutnya, jadi level ini wajib dan tidak bisa dilewati.</p></div>
+<div class="box"><h4>Setelah level ini, peserta mampu</h4><ul style="margin:0"><li>Mengelola wallet self-custody dengan aman</li><li>Memeriksa dan mencabut token approval</li><li>Memindahkan dana dari Rupiah ke L2 dengan biaya terukur</li><li>Menilai risiko stablecoin dan bridge</li></ul></div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 3</span><h2>Blockchain, wallet, dan keamanan</h2></div>
+<div class="session">
+<h3>Sesi 3.1 · Cara kerja blockchain</h3>
+<ul>
+<li>Transaksi, blok, konfirmasi, dan finalitas.</li>
+<li>Address, public key, dan private key. Siapa yang memegang private key, dialah pemilik aset.</li>
+<li>Membaca transaksi di block explorer.</li>
+</ul>
+<h3>Sesi 3.2 · Wallet</h3>
+<ul>
+<li>Custodial (exchange) vs self-custody.</li>
+<li>Hot wallet di browser atau HP vs hardware wallet.</li>
+<li>Seed phrase 12 atau 24 kata: cara membuat, menyimpan offline, dan memisahkan wallet utama dari wallet praktik.</li>
+</ul>
+<h3>Sesi 3.3 · Approval dan ancaman</h3>
+<ul>
+<li>Token approval dan allowance, bahaya unlimited approval, cara mencabutnya.</li>
+<li>Pola serangan: phishing, airdrop palsu, address poisoning, wallet drainer, akun "support" palsu di DM.</li>
+<li>Menandatangani pesan vs menandatangani transaksi, dan cara membaca apa yang sedang disetujui.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Membuat wallet praktik terpisah, mencoba transaksi di testnet, lalu memeriksa dan mencabut approval memakai revoke.cash.</div>
+<div class="box"><h4>Tugas</h4>Checklist keamanan 15 poin yang diisi dan ditandatangani peserta, termasuk lokasi backup seed phrase (tanpa menuliskan isinya).</div>
+<div class="box"><h4>Peran AI</h4>AI membantu mengenali pesan dan situs yang mencurigakan dari contoh nyata yang dikirim peserta.</div>
+</div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 4</span><h2>Stablecoin, DEX, gas, L2, dan bridge</h2></div>
+<div class="session">
+<h3>Sesi 4.1 · Stablecoin</h3>
+<ul>
+<li>Jenis stablecoin: didukung fiat (USDC, USDT), didukung crypto (DAI), dan algoritmik.</li>
+<li>Risiko depeg. Studi kasus: runtuhnya UST pada 2022, dan USDC yang sempat turun di bawah $0,90 pada Maret 2023.</li>
+</ul>
+<h3>Sesi 4.2 · CEX vs DEX dan gas</h3>
+<ul>
+<li>Order book di exchange vs AMM di DEX, perbedaan custody dan KYC.</li>
+<li>Jalur aman dari Rupiah: exchange lokal terdaftar, lalu withdraw ke wallet sendiri.</li>
+<li>Gas fee dan kenapa Ethereum L1 sering terlalu mahal untuk modal kecil.</li>
+</ul>
+<div class="formula">Biaya transaksi = gas terpakai × harga gas
+Biaya on-ramp total (%) = (nilai awal − nilai tiba di wallet) / nilai awal</div>
+<h3>Sesi 4.3 · L2 dan bridge</h3>
+<ul>
+<li>Rollup L2 (Arbitrum, Optimism, Base) dan chain alternatif seperti Solana: trade-off biaya, keamanan, dan likuiditas.</li>
+<li>Cara kerja bridge, risiko peretasan bridge, dan kenapa bridge resmi lebih disarankan.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Membeli stablecoin di exchange lokal, withdraw ke wallet di jaringan L2, lalu melakukan satu swap kecil di DEX. Semua biaya dicatat.</div>
+<div class="box"><h4>Tugas</h4>Laporan "dari Rupiah ke on-chain": berapa persen nilai hilang di spread, fee withdraw, dan gas, plus pelajaran yang didapat.</div>
+<div class="box"><h4>Peran AI</h4>Kalkulator biaya ASYM Lab membandingkan total biaya beberapa jalur dan jaringan.</div>
+</div>
+</div>
+
+<div class="box lime avoid" style="margin-top:12pt">
+<h4 style="color:#0D1014">Checkpoint Level 1</h4>
+<p style="margin:0">Audit keamanan wallet bersama mentor (approval bersih, wallet praktik terpisah, backup offline) dan kuis keamanan dengan nilai minimal 80%.</p>
+</div>
+<div class="box avoid"><h4>Kesalahan umum</h4><p style="margin:0">Menyimpan seed phrase di foto atau cloud, memakai satu wallet untuk semua aktivitas, dan memilih bridge dari tautan yang dikirim orang lain.</p></div>
+</section>
+
+<!-- LEVEL 2 -->
+<section class="pb">
+<div class="level-head">
+<p class="eyebrow">Level 2 · Minggu 5–7</p>
+<h1>AMM &amp; LP dasar</h1>
+<div class="lmeta"><span><b>3 minggu</b> · ±20 jam</span><span><b>Output:</b> posisi LP full range pertama + jurnal</span></div>
+</div>
+
+<div class="grid2">
+<div class="box"><h4>Tujuan level</h4><p style="margin:0">Memahami mekanisme AMM dari rumusnya, sehingga peserta tahu dari mana pendapatan LP berasal dan dari mana risikonya datang. Level ini ditutup dengan posisi LP pertama memakai modal kecil.</p></div>
+<div class="box"><h4>Setelah level ini, peserta mampu</h4><ul style="margin:0"><li>Menghitung hasil swap, price impact, dan fee</li><li>Menurunkan dan menghitung impermanent loss</li><li>Memperkirakan fee APR sebuah pool</li><li>Membuka, memantau, dan menutup posisi full range</li></ul></div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 5</span><h2>Cara kerja AMM</h2></div>
+<div class="session">
+<h3>Sesi 5.1 · Dari order book ke constant product</h3>
+<ul>
+<li>Kenapa DEX memakai AMM, bukan order book.</li>
+<li>Rumus constant product dan harga sebagai rasio cadangan.</li>
+<li>Arbitrase sebagai mekanisme yang menjaga harga pool sesuai harga pasar.</li>
+</ul>
+<div class="formula">x · y = k          P = y / x</div>
+<h3>Sesi 5.2 · Matematika swap</h3>
+<ul>
+<li>Jumlah token yang diterima trader, price impact, dan slippage.</li>
+<li>Fee tier yang umum: 0,01%, 0,05%, 0,3%, dan 1%, serta kapan masing-masing dipakai.</li>
+</ul>
+<div class="formula">Δy = y · Δx(1 − f) / (x + Δx(1 − f))
+contoh: pool 10 ETH / 30.000 USDC, swap 1 ETH, f = 0,3%
+→ diterima ≈ 2.720 USDC, sekitar 9,3% di bawah harga pool 3.000</div>
+<h3>Sesi 5.3 · Kepemilikan pool</h3>
+<ul>
+<li>LP token dan NFT posisi sebagai bukti bagian kepemilikan.</li>
+<li>Bagaimana fee masuk ke pool dan dibagi ke LP sesuai porsi likuiditas.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Simulasi pool 10 ETH / 30.000 USDC di spreadsheet. Peserta mencoba swap 0,1, 1, dan 5 ETH lalu mengamati price impact dan fee yang terkumpul.</div>
+<div class="box"><h4>Tugas</h4>Tabel price impact untuk 5 ukuran swap di dua pool dengan TVL berbeda, plus kesimpulan tentang kedalaman likuiditas.</div>
+<div class="box"><h4>Peran AI</h4>Simulator swap ASYM Lab untuk memeriksa hasil spreadsheet peserta.</div>
+</div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 6</span><h2>Matematika impermanent loss</h2></div>
+<div class="session">
+<h3>Sesi 6.1 · Nilai posisi LP</h3>
+<ul>
+<li>Nilai posisi full range sebagai fungsi harga, dibandingkan dengan nilai jika token hanya dipegang (HODL).</li>
+<li>Penurunan rumus impermanent loss langkah demi langkah.</li>
+</ul>
+<div class="formula">V_LP = 2 · √(k · P)          (dalam satuan token Y)
+IL = 2√r / (1 + r) − 1        r = harga baru / harga awal</div>
+<h3>Sesi 6.2 · Membaca tabel IL</h3>
+<table>
+<tr><th>Perubahan harga</th><th>×0,5</th><th>×1,25</th><th>×1,5</th><th>×2</th><th>×3</th><th>×5</th></tr>
+<tr><td><b>IL vs HODL</b></td><td>−5,7%</td><td>−0,6%</td><td>−2,0%</td><td>−5,7%</td><td>−13,4%</td><td>−25,5%</td></tr>
+</table>
+<ul>
+<li>IL simetris dalam rasio: naik 2 kali dan turun separuh menghasilkan IL yang sama.</li>
+<li>Pair berkorelasi tinggi (stable pair, ETH/stETH) mengalami IL kecil.</li>
+<li>Kapan IL menjadi permanen: saat posisi ditutup di harga yang berbeda dari harga masuk.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Model IL vs HODL untuk pair ETH/USDC dengan skenario harga dari −50% sampai +200%, lengkap dengan grafik.</div>
+<div class="box"><h4>Tugas</h4>Grafik IL dan penjelasan satu halaman dalam bahasa peserta sendiri, seolah menjelaskan ke teman yang baru belajar saham.</div>
+<div class="box"><h4>Peran AI</h4>Kalkulator IL ASYM Lab untuk berbagai pair dan skenario.</div>
+</div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 7</span><h2>Posisi LP pertama dan fee APR</h2></div>
+<div class="session">
+<h3>Sesi 7.1 · Memilih pool</h3>
+<ul>
+<li>Memilih pair, fee tier, dan jaringan untuk modal kecil.</li>
+<li>Memperkirakan fee APR dari data volume dan TVL.</li>
+</ul>
+<div class="formula">Fee APR ≈ Volume 24 jam × fee tier × 365 / TVL
+contoh: volume $2 jt/hari, fee 0,3%, TVL $20 jt → ≈ 11% per tahun</div>
+<h3>Sesi 7.2 · Hasil LP yang sebenarnya</h3>
+<div class="formula">Hasil vs HODL = Fee − IL
+Break-even: fee terkumpul ≥ IL pada harga saat ini</div>
+<ul>
+<li>Fee APR adalah angka historis: volume berubah, insentif token bisa berhenti.</li>
+<li>Pencatatan untuk keperluan pajak. Peserta disarankan berkonsultasi soal kewajiban pajaknya.</li>
+</ul>
+<h3>Sesi 7.3 · Eksekusi</h3>
+<ul>
+<li>Alur lengkap: approve, deposit, memeriksa posisi, klaim fee, dan menarik likuiditas.</li>
+<li>Pengaturan slippage yang wajar dan cara memeriksa transaksi sebelum menandatangani.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Membuka posisi full range dengan modal sangat kecil (misalnya $50–100) di jaringan L2, dipandu mentor.</div>
+<div class="box"><h4>Tugas</h4>Jurnal posisi selama 7 hari dan perhitungan hasil vs HODL di akhir minggu.</div>
+<div class="box"><h4>Peran AI</h4>Jurnal otomatis ASYM Lab menarik data posisi dan merangkum fee serta IL harian.</div>
+</div>
+</div>
+
+<div class="box lime avoid" style="margin-top:12pt">
+<h4 style="color:#0D1014">Checkpoint Level 2</h4>
+<p style="margin:0">Ujian hitung (swap, price impact, IL, fee APR) dengan nilai minimal 70%, dan satu posisi full range yang sudah dijurnal minimal 7 hari.</p>
+</div>
+<div class="box avoid"><h4>Kesalahan umum</h4><p style="margin:0">Hanya melihat APR tanpa menghitung IL, masuk ke pool dengan TVL sangat kecil, dan lupa bahwa gas untuk masuk dan keluar ikut mengurangi hasil.</p></div>
+</section>
+
+<!-- LEVEL 3 -->
+<section class="pb">
+<div class="level-head">
+<p class="eyebrow">Level 3 · Minggu 8–10</p>
+<h1>Concentrated liquidity</h1>
+<div class="lmeta"><span><b>3 minggu</b> · ±20 jam</span><span><b>Output:</b> posisi concentrated + backtest + laporan pool</span></div>
+</div>
+
+<div class="grid2">
+<div class="box"><h4>Tujuan level</h4><p style="margin:0">Menguasai model likuiditas terkonsentrasi seperti di Uniswap v3/v4 dan DEX sejenis: cara kerjanya, cara menghitungnya, dan cara memilih range serta pool dengan data, bukan dengan feeling.</p></div>
+<div class="box"><h4>Setelah level ini, peserta mampu</h4><ul style="margin:0"><li>Menghitung komposisi token dan likuiditas di sebuah range</li><li>Menilai efisiensi modal dan risikonya</li><li>Memilih dan menguji strategi range</li><li>Menilai pool dengan kerangka skor berbasis data</li></ul></div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 8</span><h2>Mekanika concentrated liquidity</h2></div>
+<div class="session">
+<h3>Sesi 8.1 · Range dan tick</h3>
+<ul>
+<li>Likuiditas hanya aktif di antara harga Pa dan Pb, dan konsep virtual reserves.</li>
+<li>Tick dan tick spacing: harga hanya bisa ditetapkan di titik-titik tertentu.</li>
+</ul>
+<div class="formula">Harga di tick i = 1,0001^i</div>
+<h3>Sesi 8.2 · Komposisi token</h3>
+<div class="formula">Saat Pa ≤ P ≤ Pb:
+x = L · (1/√P − 1/√Pb)
+y = L · (√P − √Pa)
+P &lt; Pa → 100% token X      P &gt; Pb → 100% token Y      di luar range: fee = 0</div>
+<ul>
+<li>Menghitung L dari modal yang ingin disetor.</li>
+<li>Kenapa posisi concentrated berperilaku seperti posisi full range dengan leverage, sehingga IL di dalam range terasa lebih tajam.</li>
+</ul>
+<h3>Sesi 8.3 · Efisiensi modal</h3>
+<div class="formula">Efisiensi vs full range ≈ 1 / (1 − (Pa/Pb)^(1/4))</div>
+<table>
+<tr><th>Range</th><th>±50%</th><th>±10%</th><th>±1%</th><th>Lebar 0,1%</th></tr>
+<tr><td><b>Efisiensi</b></td><td>≈ 5,4×</td><td>≈ 21×</td><td>≈ 202×</td><td>≈ 4.000×</td></tr>
+</table>
+<p class="small muted">Range ±10% berarti Pa = P ÷ 1,1 dan Pb = P × 1,1. Efisiensi hanya berlaku selama harga tetap di dalam range.</p>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Kalkulator komposisi token untuk range pilihan peserta, lalu hasilnya dicocokkan dengan tampilan di UI DEX.</div>
+<div class="box"><h4>Tugas</h4>Hitung komposisi token dan efisiensi untuk 3 lebar range pada pair yang sama, lalu jelaskan trade-off-nya.</div>
+<div class="box"><h4>Peran AI</h4>Kalkulator range ASYM Lab memvisualkan komposisi dan titik keluar range.</div>
+</div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 9</span><h2>Strategi range dan rebalancing</h2></div>
+<div class="session">
+<h3>Sesi 9.1 · Empat strategi dasar</h3>
+<table>
+<tr><th style="width:18%">Strategi</th><th style="width:30%">Cara kerja</th><th style="width:26%">Cocok untuk</th><th>Risiko utama</th></tr>
+<tr><td><b>Wide passive</b></td><td>Range lebar, jarang disentuh</td><td>Pair volatil, pemula</td><td>Fee per modal lebih kecil</td></tr>
+<tr><td><b>Narrow active</b></td><td>Range sempit, sering rebalance</td><td>Pool dengan volume tinggi</td><td>Biaya gas dan IL yang terkunci</td></tr>
+<tr><td><b>Stable pair</b></td><td>Range sangat sempit di sekitar 1,00</td><td>USDC/USDT, pair berkorelasi tinggi</td><td>Depeg</td></tr>
+<tr><td><b>Range order</b></td><td>Range satu sisi di atas atau di bawah harga</td><td>Akumulasi atau jual bertahap</td><td>Tidak dapat fee sebelum harga masuk range</td></tr>
+</table>
+<h3>Sesi 9.2 · Lebar range dan volatilitas</h3>
+<ul>
+<li>Menghubungkan lebar range dengan volatilitas dan periode rebalance yang direncanakan.</li>
+</ul>
+<div class="formula">σ periode ≈ σ tahunan × √(hari / 365)
+contoh: σ tahunan 80% → σ mingguan ≈ 11% → range ±11% kira-kira mencakup 1σ selama seminggu</div>
+<h3>Sesi 9.3 · Kapan rebalance</h3>
+<ul>
+<li>Aturan berbasis waktu vs aturan berbasis harga.</li>
+<li>Biaya setiap rebalance: gas, fee swap, slippage, dan IL yang menjadi permanen.</li>
+<li>Kapan lebih baik tidak melakukan apa-apa.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Backtest dua strategi range untuk pair yang sama memakai data harga historis di spreadsheet atau ASYM Lab.</div>
+<div class="box"><h4>Tugas</h4>Laporan backtest: fee, IL, jumlah rebalance, total biaya, dan hasil bersih vs HODL untuk masing-masing strategi.</div>
+<div class="box"><h4>Peran AI</h4>Mesin backtest ASYM Lab menjalankan variasi parameter dan merangkum hasilnya.</div>
+</div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 10</span><h2>Data on-chain dan memilih pool</h2></div>
+<div class="session">
+<h3>Sesi 10.1 · Metrik yang penting</h3>
+<ul>
+<li>Rasio volume/TVL dan fee APR historis 7 dan 30 hari.</li>
+<li>Volatilitas pair, kedalaman likuiditas, dan seberapa terkonsentrasi LP lain di sekitar harga.</li>
+<li>Umur pool, insentif token, dan kapan insentif itu berakhir.</li>
+</ul>
+<h3>Sesi 10.2 · Sumber data</h3>
+<ul>
+<li>DefiLlama untuk TVL dan yield, Dune untuk query on-chain, GeckoTerminal untuk harga dan volume pool, dashboard protokol, dan Revert Finance untuk analisis posisi.</li>
+</ul>
+<h3>Sesi 10.3 · Red flag dan kerangka skor</h3>
+<ul>
+<li>Red flag: TVL yang melonjak tiba-tiba, token baru tanpa audit, volume yang tampak dibuat-buat, dan APR yang hanya ditopang insentif.</li>
+</ul>
+<table>
+<tr><th style="width:40%">Kriteria</th><th style="width:15%">Bobot</th><th>Pertanyaan kunci</th></tr>
+<tr><td>Fee vs volatilitas</td><td>30%</td><td>Apakah fee historis lebih besar dari perkiraan IL dan LVR?</td></tr>
+<tr><td>Likuiditas dan volume</td><td>25%</td><td>Apakah volume konsisten, bukan lonjakan sesaat?</td></tr>
+<tr><td>Risiko protokol dan token</td><td>25%</td><td>Audit, umur protokol, kualitas token pasangan</td></tr>
+<tr><td>Biaya operasional</td><td>20%</td><td>Gas dan biaya rebalance dibanding ukuran modal</td></tr>
+</table>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Mengisi template skor untuk 5 kandidat pool memakai data dari sumber di atas.</div>
+<div class="box"><h4>Tugas</h4>Laporan analisis 3 pool, lengkap dengan alasan memilih atau menolak masing-masing, lalu membuka satu posisi concentrated dengan rencana tertulis.</div>
+<div class="box"><h4>Peran AI</h4>AI merangkum data pool dan menandai red flag untuk diverifikasi peserta.</div>
+</div>
+</div>
+
+<div class="box lime avoid" style="margin-top:12pt">
+<h4 style="color:#0D1014">Checkpoint Level 3</h4>
+<p style="margin:0">Satu posisi concentrated aktif dengan rencana tertulis (range, aturan rebalance, batas rugi), laporan backtest, dan laporan analisis pool yang dinilai mentor.</p>
+</div>
+<div class="box avoid"><h4>Kesalahan umum</h4><p style="margin:0">Memilih range terlalu sempit karena tergiur APR, rebalance terlalu sering sampai biaya menghabiskan fee, dan memilih pool hanya dari peringkat APR.</p></div>
+</section>
+
+<!-- LEVEL 4 -->
+<section class="pb">
+<div class="level-head">
+<p class="eyebrow">Level 4 · Minggu 11–12</p>
+<h1>Strategi lanjutan &amp; otomasi</h1>
+<div class="lmeta"><span><b>2 minggu</b> · ±15 jam</span><span><b>Output:</b> rencana hedging + aturan otomasi + final project</span></div>
+</div>
+
+<div class="grid2">
+<div class="box"><h4>Tujuan level</h4><p style="margin:0">Memahami biaya dan risiko tersembunyi menjadi LP, mempelajari cara mengurangi eksposur harga, lalu menerjemahkan strategi menjadi aturan yang bisa dijalankan secara otomatis dan aman.</p></div>
+<div class="box"><h4>Setelah level ini, peserta mampu</h4><ul style="margin:0"><li>Menjelaskan dan memperkirakan LVR</li><li>Mengenali risiko MEV dan risiko protokol</li><li>Merancang delta hedge untuk posisi LP</li><li>Menulis, menguji, dan menjalankan aturan otomasi</li></ul></div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 11</span><h2>Risiko lanjutan dan hedging</h2></div>
+<div class="session">
+<h3>Sesi 11.1 · LVR (loss-versus-rebalancing)</h3>
+<ul>
+<li>Arbitrase memperbarui harga pool dengan mengorbankan LP. LVR mengukur biaya ini terhadap strategi rebalancing yang ideal.</li>
+<li>Implikasi praktis: pool hanya layak jika fee lebih besar dari LVR.</li>
+</ul>
+<div class="formula">LVR ≈ σ² / 8 × nilai pool per tahun      (pool constant product)
+contoh: σ tahunan 80% → 0,64 / 8 ≈ 8% nilai pool per tahun</div>
+<h3>Sesi 11.2 · MEV dan risiko protokol</h3>
+<ul>
+<li>Sandwich attack, JIT liquidity, dan cara melindungi diri: slippage ketat dan RPC privat.</li>
+<li>Risiko smart contract, oracle, governance, dan admin key.</li>
+<li>Checklist due diligence protokol: audit, umur, TVL, bug bounty, riwayat insiden.</li>
+</ul>
+<h3>Sesi 11.3 · Delta hedging</h3>
+<div class="formula">Delta posisi full range = jumlah token volatil di pool
+contoh: posisi $10.000 ETH/USDC berisi ±$5.000 ETH → short perp ETH ±$5.000</div>
+<ul>
+<li>Yang tersisa setelah hedge: fee, biaya funding rate, dan IL akibat gamma negatif.</li>
+<li>Pita rebalance hedge, risiko likuidasi, dan kenapa delta concentrated bergeser jauh lebih cepat.</li>
+<li>Catatan: perpetual futures memiliki risiko tinggi dan ketentuan yang berbeda di tiap platform. Bagian ini diajarkan sebagai simulasi, dan eksekusi bersifat opsional.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Menghitung delta posisi sendiri dan mensimulasikan hedge di spreadsheet dengan skenario harga dan funding rate.</div>
+<div class="box"><h4>Tugas</h4>Rencana hedging tertulis dan uji stres: apa yang terjadi pada posisi jika harga −30% dan +30%.</div>
+<div class="box"><h4>Peran AI</h4>Simulator hedge ASYM Lab dan ringkasan riset protokol dari dokumentasi dan laporan audit.</div>
+</div>
+</div>
+
+<div class="week">
+<div class="week-head"><span class="wk">MINGGU 12</span><h2>Otomasi dan final project</h2></div>
+<div class="session">
+<h3>Sesi 12.1 · Dari aturan ke otomasi</h3>
+<div class="formula">JIKA harga di luar range &gt; 6 jam   MAKA tarik likuiditas, buka range baru ±10%
+JIKA fee terkumpul &gt; $50          MAKA compound ke posisi
+JIKA IL &gt; 8% ATAU harga turun &gt; 20%   MAKA tutup posisi dan kirim notifikasi</div>
+<p class="small muted">Angka di atas hanya contoh untuk latihan. Peserta menentukan parameternya sendiri dari hasil backtest.</p>
+<h3>Sesi 12.2 · ASYM Agent</h3>
+<ul>
+<li>Non-custodial: dana tetap di wallet peserta, agent hanya mendapat izin terbatas yang bisa dicabut kapan saja.</li>
+<li>Batas modal, batas rugi, tombol berhenti darurat, dan log setiap aksi.</li>
+<li>Tahapan aman: tulis aturan, backtest, jalankan dengan modal kecil, baru aktifkan otomasi.</li>
+</ul>
+<h3>Sesi 12.3 · Presentasi final project</h3>
+<ul>
+<li>10 menit presentasi dan 5 menit tanya jawab per peserta.</li>
+<li>Isi wajib: tesis pemilihan pool, desain range dan rebalancing, manajemen risiko dan hedging, aturan otomasi, serta jurnal lengkap termasuk posisi yang rugi.</li>
+</ul>
+</div>
+<div class="tri">
+<div class="box"><h4>Lab praktik</h4>Menulis 3 aturan otomasi dan mengujinya di simulasi atau dengan modal sangat kecil.</div>
+<div class="box"><h4>Tugas</h4>Final project: dokumen strategi dan presentasi portofolio LP beserta jurnalnya.</div>
+<div class="box"><h4>Peran AI</h4>ASYM Agent menjalankan aturan yang sudah diuji, dan AI membantu merangkum jurnal 12 minggu untuk presentasi.</div>
+</div>
+</div>
+
+<div class="box lime avoid" style="margin-top:12pt">
+<h4 style="color:#0D1014">Checkpoint Level 4 dan kelulusan</h4>
+<p style="margin:0">Final project dinilai dengan rubrik di bagian berikutnya. Peserta lulus jika nilai akhir minimal 70 dan semua checkpoint level sebelumnya sudah terpenuhi.</p>
+</div>
+<div class="box avoid"><h4>Kesalahan umum</h4><p style="margin:0">Menjalankan otomasi sebelum memahami setiap aturannya, memakai leverage di hedge tanpa memantau jarak likuidasi, dan mengabaikan biaya funding.</p></div>
+</section>
+
+<!-- PENILAIAN -->
+<section class="pb">
+<p class="eyebrow">Bagian 7</p>
+<h1>Penilaian dan rubrik</h1>
+
+<h2>Komponen nilai akhir</h2>
+<table>
+<tr><th style="width:26%">Komponen</th><th style="width:12%">Bobot</th><th>Isi</th></tr>
+<tr><td><b>Tugas mingguan</b></td><td>30%</td><td>12 output praktik, satu per minggu</td></tr>
+<tr><td><b>Jurnal posisi</b></td><td>20%</td><td>Catatan setiap aksi LP: alasan, angka, dan hasil, termasuk posisi yang rugi</td></tr>
+<tr><td><b>Analisis pool</b></td><td>20%</td><td>Laporan minggu 10 dan kualitas kerangka skor</td></tr>
+<tr><td><b>Final project</b></td><td>30%</td><td>Dokumen strategi dan presentasi minggu 12</td></tr>
+</table>
+
+<h2>Rubrik final project</h2>
+<table>
+<tr><th style="width:26%">Kriteria</th><th style="width:10%">Bobot</th><th style="width:32%">Sangat baik</th><th>Perlu perbaikan</th></tr>
+<tr><td><b>Tesis dan pemilihan pool</b></td><td>20%</td><td>Pilihan didukung data, alternatif yang ditolak dijelaskan</td><td>Pilihan hanya berdasarkan APR</td></tr>
+<tr><td><b>Desain range dan rebalancing</b></td><td>20%</td><td>Lebar range dikaitkan dengan volatilitas dan hasil backtest</td><td>Range dipilih tanpa alasan terukur</td></tr>
+<tr><td><b>Manajemen risiko dan hedging</b></td><td>20%</td><td>Sizing jelas, uji stres, rencana hedge, dan batas rugi</td><td>Risiko hanya disebut tanpa angka</td></tr>
+<tr><td><b>Aturan otomasi</b></td><td>15%</td><td>Aturan spesifik, teruji, dengan pengaman yang jelas</td><td>Aturan kabur atau belum diuji</td></tr>
+<tr><td><b>Jurnal dan transparansi</b></td><td>15%</td><td>Lengkap, jujur, termasuk kesalahan dan pelajarannya</td><td>Jurnal bolong atau hanya mencatat keuntungan</td></tr>
+<tr><td><b>Presentasi</b></td><td>10%</td><td>Runtut, tepat waktu, menjawab pertanyaan dengan data</td><td>Tidak fokus atau melebihi waktu</td></tr>
+</table>
+
+<div class="box dark avoid">
+<p style="margin:0"><b>Prinsip penilaian:</b> ASYM menilai proses dan disiplin, bukan profit. Posisi yang rugi tetapi dijurnal dan dianalisis dengan baik tetap bisa mendapat nilai tinggi. Peserta yang lulus mendapat sertifikat ASYM Academy dan akses alumni di ASYM Circle.</p>
+</div>
+</section>
+
+<!-- LAMPIRAN -->
+<section class="pb">
+<p class="eyebrow">Bagian 8</p>
+<h1>Lampiran</h1>
+
+<h2>A · Lembar rumus</h2>
+<table>
+<tr><th style="width:30%">Konsep</th><th>Rumus</th></tr>
+<tr><td>Pemulihan dari rugi</td><td class="formula" style="border-radius:0; margin:0">1 / (1 − rugi) − 1</td></tr>
+<tr><td>APR ke APY</td><td class="formula" style="border-radius:0; margin:0">(1 + APR / n)^n − 1</td></tr>
+<tr><td>Expected value</td><td class="formula" style="border-radius:0; margin:0">p × untung − (1 − p) × rugi</td></tr>
+<tr><td>Ukuran posisi</td><td class="formula" style="border-radius:0; margin:0">(Modal × % risiko) / % jarak batas rugi</td></tr>
+<tr><td>Volatilitas per periode</td><td class="formula" style="border-radius:0; margin:0">σ tahunan × √(hari / 365)</td></tr>
+<tr><td>Constant product</td><td class="formula" style="border-radius:0; margin:0">x · y = k,  P = y / x</td></tr>
+<tr><td>Hasil swap</td><td class="formula" style="border-radius:0; margin:0">Δy = y · Δx(1 − f) / (x + Δx(1 − f))</td></tr>
+<tr><td>Impermanent loss</td><td class="formula" style="border-radius:0; margin:0">2√r / (1 + r) − 1</td></tr>
+<tr><td>Fee APR</td><td class="formula" style="border-radius:0; margin:0">Volume 24 jam × fee tier × 365 / TVL</td></tr>
+<tr><td>Komposisi concentrated</td><td class="formula" style="border-radius:0; margin:0">x = L(1/√P − 1/√Pb),  y = L(√P − √Pa)</td></tr>
+<tr><td>Harga tick</td><td class="formula" style="border-radius:0; margin:0">1,0001^i</td></tr>
+<tr><td>Efisiensi modal</td><td class="formula" style="border-radius:0; margin:0">1 / (1 − (Pa/Pb)^(1/4))</td></tr>
+<tr><td>LVR</td><td class="formula" style="border-radius:0; margin:0">σ² / 8 × nilai pool per tahun</td></tr>
+<tr><td>Delta full range</td><td class="formula" style="border-radius:0; margin:0">jumlah token volatil di pool</td></tr>
+</table>
+
+<h2>B · Glosarium: dari saham ke DeFi</h2>
+<table>
+<tr><th style="width:28%">Istilah saham</th><th style="width:28%">Padanan di DeFi</th><th>Catatan</th></tr>
+<tr><td>Bursa (BEI)</td><td>DEX</td><td>Berjalan 24 jam lewat smart contract, tanpa perantara</td></tr>
+<tr><td>Order book</td><td>AMM</td><td>Harga dari rumus cadangan pool, bukan antrean order</td></tr>
+<tr><td>Market maker</td><td>Liquidity provider</td><td>Siapa pun bisa menjadi LP dengan modal kecil</td></tr>
+<tr><td>Spread bid-ask</td><td>Fee tier + price impact</td><td>Biaya yang dibayar trader dan sebagian menjadi pendapatan LP</td></tr>
+<tr><td>Dividen</td><td>Fee LP</td><td>Hanya analogi: fee berasal dari volume transaksi, bukan laba perusahaan</td></tr>
+<tr><td>Rekening efek / RDN</td><td>Wallet self-custody</td><td>Tidak ada pihak yang bisa memulihkan akses jika seed phrase hilang</td></tr>
+<tr><td>Saham gorengan</td><td>Token likuiditas rendah</td><td>Rawan manipulasi dan rug pull</td></tr>
+<tr><td>Cut loss</td><td>Tarik likuiditas</td><td>Mengunci IL menjadi permanen</td></tr>
+</table>
+
+<h2>C · Referensi bacaan</h2>
+<ul>
+<li>Adams, Zinsmeister, Robinson (2020). <i>Uniswap v2 Core</i>, whitepaper.</li>
+<li>Adams, Zinsmeister, Salem, Keefer, Robinson (2021). <i>Uniswap v3 Core</i>, whitepaper.</li>
+<li>Milionis, Moallemi, Roughgarden, Zhang (2022). <i>Automated Market Making and Loss-Versus-Rebalancing</i>.</li>
+<li>Dokumentasi resmi Uniswap dan dokumentasi DEX yang dipakai peserta.</li>
+<li>Dashboard dan dokumentasi DefiLlama, Dune, dan Revert Finance.</li>
+</ul>
+
+<h2>D · Kebijakan keamanan dan modal praktik</h2>
+<div class="box dark avoid">
+<ul style="margin:0">
+<li><b>Seed phrase:</b> ASYM tidak pernah meminta seed phrase, private key, atau akses wallet dalam bentuk apa pun. Pesan yang memintanya adalah penipuan.</li>
+<li><b>Modal praktik:</b> hanya dana yang siap hilang sepenuhnya, terpisah dari dana darurat dan investasi utama.</li>
+<li><b>Bukan nasihat keuangan:</b> semua contoh angka adalah ilustrasi untuk latihan menghitung, bukan perkiraan hasil.</li>
+<li><b>Tanpa sinyal:</b> ASYM tidak memberi rekomendasi beli, jual, atau pool tertentu kepada peserta.</li>
+<li><b>Kepatuhan:</b> peserta bertanggung jawab memastikan aktivitasnya sesuai dengan aturan yang berlaku, termasuk ketentuan OJK dan kewajiban pajak.</li>
+</ul>
+</div>
+<p class="small muted" style="margin-top:10pt">Dokumen ini adalah draf kurikulum versi November 2026 dan dapat diperbarui sebelum batch pertama dimulai.</p>
+</section>
+
+</body>
+</html>

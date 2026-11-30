@@ -1,0 +1,18 @@
+<section id="amm">
+<p class="eyebrow">Level 2 · AMM &amp; LP dasar · Minggu 5–7</p>
+<h2>Constant product: x · y = k</h2>
+<div style="display:grid; grid-template-columns:480px 1fr; gap:64px">
+<div class="stack">
+<svg class="rise" aria-label="Kurva x kali y sama dengan k, dengan titik A dan B di sepanjang kurva" width="480" height="368" viewBox="0 0 480 368" xmlns="http://www.w3.org/2000/svg"><g transform="scale(0.8)"><line x1="40" y1="440" x2="590" y2="440" stroke="#A8B0BA" stroke-width="3"/><line x1="40" y1="440" x2="40" y2="20" stroke="#A8B0BA" stroke-width="3"/><polyline points="94,40 105,107 121,173 148,240 175,280 202,307 256,340 310,360 364,373 472,390 580,400" fill="none" stroke="#C8F04A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><line x1="148" y1="240" x2="148" y2="440" stroke="#2A313B" stroke-width="2" stroke-dasharray="8 8"/><line x1="256" y1="340" x2="256" y2="440" stroke="#2A313B" stroke-width="2" stroke-dasharray="8 8"/><circle cx="148" cy="240" r="14" fill="#C8F04A"/><circle cx="256" cy="340" r="14" fill="#F2F0E9"/></g></svg>
+<p class="body small">Swap dari titik hijau ke putih: X masuk ke pool, Y keluar, harga X turun.</p>
+</div>
+<div class="stack" style="gap:28px">
+<p class="formula rise" style="--i:1">P = y / x</p>
+<p class="body small">Harga token X dalam satuan Y ditentukan oleh rasio cadangan di pool.</p>
+<p class="formula rise" style="--i:2; font-size:34px">Δy = y·Δx(1−f) / (x + Δx(1−f))</p>
+<p class="body small">Jumlah Y yang diterima trader. <b class="hi">f</b> adalah fee tier, misalnya 0,3%, yang menjadi pendapatan LP. Makin besar Δx dibanding x, makin besar price impact.</p>
+</div>
+</div>
+<div class="foot"><p>ASYM Academy · LP Mastery</p><p class="pg"></p></div>
+<aside>Peserta membangun simulasi ini sendiri di spreadsheet: pool dengan 10 ETH dan 30.000 USDC, lalu mencoba beberapa ukuran swap untuk melihat price impact dan fee yang terkumpul.</aside>
+</section>

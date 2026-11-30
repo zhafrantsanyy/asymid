@@ -1,0 +1,16 @@
+<section id="hedge">
+<p class="eyebrow">Level 4 · Teknis</p>
+<h2>Delta hedging dengan perps.</h2>
+<p class="formula rise">Delta posisi LP (full range) = jumlah token volatil di pool</p>
+<div class="cols" style="margin-top:40px">
+<div class="card rise" style="--i:1"><h3>Contoh</h3><p class="body small">Posisi LP senilai $10.000 di pool ETH/USDC berisi sekitar $5.000 ETH. Short perpetual ETH senilai $5.000 menetralkan eksposur harga.</p><p class="body small">Yang tersisa: pendapatan fee, biaya funding rate, dan IL akibat gamma negatif.</p></div>
+<div class="card rise" style="--i:2"><h3>Langkah</h3><ol style="font-size:24px; line-height:1.4">
+<li>Hitung delta posisi LP</li>
+<li>Buka short perp sebesar delta</li>
+<li>Sesuaikan hedge saat delta bergeser melewati batas</li>
+<li>Pantau funding rate dan jarak likuidasi</li>
+</ol></div>
+</div>
+<div class="foot"><p>ASYM Academy · LP Mastery</p><p class="pg"></p></div>
+<aside>Hedging tidak menghapus risiko, tapi mengubah bentuknya: dari risiko harga menjadi risiko funding, likuidasi, dan eksekusi. Di concentrated liquidity delta bergeser jauh lebih cepat, jadi hedge harus disesuaikan lebih sering.</aside>
+</section>

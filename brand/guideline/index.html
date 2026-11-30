@@ -1,0 +1,749 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ASYM Brand Guideline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: buku brand satu kolom 1120px, bab gelap (Ink) diselingi bab terang (Paper), garis diagonal 21° dari sudut tuas di logo Fulcrum A sebagai pengikat visual. */
+:root {
+  --ink: #0D1014;
+  --ink2: #161B22;
+  --ink3: #1E242D;
+  --paper: #F2F0E9;
+  --paper2: #FBFAF5;
+  --lime: #C8F04A;
+  --olive: #4D6B00;
+  --mute-d: #A8B0BA;
+  --mute-l: #4A525C;
+  --line-d: #2A313B;
+  --line-l: #D6D2C6;
+  --risk: #FF7A66;
+  --risk-l: #A8321E;
+  --f-display: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+  --f-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { background: var(--ink); color: var(--paper); font-family: var(--f-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+/* sections */
+.band { padding-block: 88px; border-top: 1px solid var(--line-d); }
+.band.light { background: var(--paper); color: var(--ink); border-top: 0; }
+.chap { display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; max-width: 720px; }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.light .eyebrow { color: var(--olive); }
+.chap h2 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; }
+.lead { font-size: 18px; color: var(--mute-d); max-width: 65ch; }
+.light .lead, .light .mute { color: var(--mute-l); }
+.mute { color: var(--mute-d); }
+h3 { font-size: 22px; font-weight: 600; line-height: 1.25; }
+h4 { font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+.small { font-size: 14px; line-height: 1.5; }
+.mono { font-family: var(--f-mono); font-size: 13px; }
+
+.grid { display: grid; gap: 20px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-app { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .g-app { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--ink2); border: 1px solid var(--line-d); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.light .card { background: var(--paper2); border-color: var(--line-l); }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+/* hero */
+.hero { padding-block: 72px 96px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -10%; top: 58%; width: 80%; height: 2px; background: linear-gradient(90deg, transparent, var(--line-d) 30%); transform: rotate(-21deg); transform-origin: right center; pointer-events: none; }
+.topnav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 80px; }
+.brandmini { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 700; letter-spacing: .18em; font-size: 15px; }
+.meta { font-family: var(--f-mono); font-size: 12px; color: var(--mute-d); }
+.hero-mark { width: min(220px, 56vw); height: auto; display: block; }
+.hero h1 { font-size: clamp(64px, 14vw, 168px); font-weight: 700; letter-spacing: .08em; line-height: .95; margin-top: 28px; }
+.tagline { font-family: var(--f-display); font-weight: 600; font-size: clamp(22px, 3.4vw, 34px); color: var(--lime); margin-top: 20px; }
+.hero .lead { margin-top: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 48px; position: relative; z-index: 1; }
+.toc a { text-decoration: none; font-size: 14px; padding: 8px 14px; border: 1px solid var(--line-d); border-radius: 999px; color: var(--mute-d); transition: border-color .15s, color .15s; }
+.toc a:hover { border-color: var(--lime); color: var(--paper); }
+
+/* logo */
+.logo-stage { border-radius: 16px; display: grid; place-items: center; padding: 40px 20px; min-height: 220px; position: relative; }
+.on-ink { background: var(--ink); border: 1px solid var(--line-d); }
+.on-ink2 { background: var(--ink2); border: 1px solid var(--line-d); }
+.on-paper { background: var(--paper); border: 1px solid var(--line-l); }
+.on-lime { background: var(--lime); }
+.lockup { display: flex; align-items: center; gap: 18px; }
+.lockup .wm { font-family: var(--f-display); font-weight: 700; font-size: 44px; letter-spacing: .14em; line-height: 1; }
+.lockup.stacked { flex-direction: column; gap: 14px; }
+.cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn { font-family: var(--f-body); font-size: 13px; font-weight: 600; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; opacity: .85; }
+.btn:hover { opacity: 1; }
+.anatomy { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+@media (max-width: 760px) { .anatomy { grid-template-columns: minmax(0, 1fr); } }
+.anat-list { display: flex; flex-direction: column; gap: 16px; }
+.anat-list div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+.dot { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--lime); color: var(--lime); font-family: var(--f-mono); font-size: 12px; display: grid; place-items: center; margin-top: 2px; }
+.dont .logo-stage { min-height: 150px; padding: 24px; }
+.x { position: absolute; top: 10px; right: 12px; font-family: var(--f-mono); font-size: 12px; font-weight: 600; color: var(--risk); }
+
+/* color */
+.sw { border-radius: 16px; overflow: hidden; border: 1px solid var(--line-d); display: flex; flex-direction: column; min-width: 0; background: var(--ink2); }
+.sw .chip { height: 120px; display: flex; align-items: flex-end; padding: 14px; font-family: var(--f-display); font-weight: 700; font-size: 18px; }
+.sw .info { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.sw .row { display: flex; justify-content: space-between; gap: 8px; }
+.copy { cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.ratio { display: flex; height: 56px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-d); margin-top: 8px; }
+.ratio div { display: flex; align-items: center; padding: 0 12px; font-family: var(--f-mono); font-size: 12px; white-space: nowrap; overflow: hidden; }
+.contrast { width: 100%; border-collapse: collapse; font-size: 14px; }
+.contrast th, .contrast td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line-d); }
+.contrast th { font-weight: 600; color: var(--mute-d); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; font-family: var(--f-mono); }
+.ok { background: rgba(200, 240, 74, .14); color: var(--lime); }
+.no { background: rgba(255, 122, 102, .14); color: var(--risk); }
+.tbl { overflow-x: auto; }
+
+/* type */
+.spec { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line-l); }
+.spec:first-child { border-top: 1px solid var(--line-l); }
+@media (max-width: 560px) { .spec { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+.face-big { font-size: clamp(56px, 9vw, 96px); line-height: 1; letter-spacing: -.02em; }
+
+/* voice */
+.dodont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-l); border-radius: 16px; overflow: hidden; background: var(--paper2); }
+.dodont > div { padding: 16px 20px; border-bottom: 1px solid var(--line-l); font-size: 15px; }
+.dodont > div:nth-child(odd) { border-right: 1px solid var(--line-l); }
+.dodont .hd { font-family: var(--f-display); font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.dodont .hd.y { color: var(--olive); }
+.dodont .hd.n { color: var(--risk-l); }
+.dodont > div:nth-last-child(-n+2) { border-bottom: 0; }
+@media (max-width: 560px) { .dodont { grid-template-columns: minmax(0, 1fr); } .dodont > div:nth-child(odd) { border-right: 0; } .dodont > div:nth-last-child(2) { border-bottom: 1px solid var(--line-l); } }
+.trait { border-top: 3px solid var(--olive); }
+.tone-tbl { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
+.tone-tbl th, .tone-tbl td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--line-l); }
+.tone-tbl th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute-l); font-weight: 600; }
+.tone-tbl td:first-child { font-weight: 600; white-space: nowrap; }
+.words { display: flex; flex-wrap: wrap; gap: 8px; }
+.words span { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-l); background: var(--paper2); }
+.words.bad span { text-decoration: line-through; color: var(--risk-l); border-color: rgba(168, 50, 30, .3); }
+
+/* applications */
+.post { aspect-ratio: 1 / 1; max-width: 100%; border-radius: 14px; position: relative; overflow: hidden; padding: 8%; display: flex; flex-direction: column; justify-content: space-between; }
+.post .ptitle { font-family: var(--f-display); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; font-size: clamp(22px, 2.6vw, 30px); }
+.post .pfoot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; gap: 8px; }
+.post .diag { position: absolute; left: -10%; right: -10%; top: 62%; height: 3px; background: var(--lime); transform: rotate(-21deg); opacity: .9; }
+.browser { border-radius: 14px; overflow: hidden; border: 1px solid var(--line-d); background: var(--ink); }
+.bbar { display: flex; gap: 6px; padding: 10px 14px; background: var(--ink2); border-bottom: 1px solid var(--line-d); align-items: center; }
+.bbar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-d); display: block; }
+.bbar .url { margin-left: 10px; font-family: var(--f-mono); font-size: 11px; color: var(--mute-d); }
+.site { padding: 28px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden; }
+.site nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--mute-d); }
+.site nav span { display: flex; gap: 16px; flex-wrap: wrap; }
+.cta { display: inline-block; background: var(--lime); color: var(--ink); font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 999px; }
+.cta.ghost { background: transparent; color: var(--paper); border: 1px solid var(--line-d); }
+.profile { display: flex; gap: 16px; align-items: flex-start; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--ink); border: 1px solid var(--line-d); display: grid; place-items: center; flex: none; }
+
+/* compliance */
+.disc { background: var(--ink2); border: 1px solid var(--line-d); border-left: 3px solid var(--lime); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.disc .txt { font-size: 15px; }
+.rules { display: flex; flex-direction: column; gap: 0; counter-reset: r; }
+.rules li { list-style: none; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line-d); }
+.rules li::before { counter-increment: r; content: counter(r, decimal-leading-zero); font-family: var(--f-mono); font-size: 13px; color: var(--lime); padding-top: 2px; }
+.rules { padding: 0; margin: 0; }
+
+/* checklist */
+.ck { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.ck li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-l); align-items: start; font-size: 15px; }
+.box { width: 18px; height: 18px; border: 1.5px solid var(--mute-l); border-radius: 4px; margin-top: 3px; }
+.box.done { background: var(--olive); border-color: var(--olive); position: relative; }
+.box.done::after { content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.tag { font-family: var(--f-mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-l); color: var(--mute-l); white-space: nowrap; }
+.tag.now { border-color: var(--olive); color: var(--olive); }
+
+footer { padding-block: 48px 64px; border-top: 1px solid var(--line-d); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--lime); color: var(--ink); font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 999px; z-index: 20; }
+</style>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topnav">
+      <div class="brandmini">
+        <svg width="26" height="26" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="13" stroke-linecap="round"/></svg>
+        ASYM
+      </div>
+      <span class="meta">Brand Guideline v1.0 · November 2026</span>
+    </div>
+    <svg class="hero-mark" role="img" aria-label="Logo ASYM: huruf A dengan tuas miring" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg>
+    <h1>ASYM</h1>
+    <p class="tagline">Small Input. Exponential Potential.</p>
+    <p class="lead">Memanfaatkan asymmetric opportunities melalui teknologi. Panduan ini mengatur cara ASYM terlihat, terdengar, dan berbicara di semua kanal: konten sosial, website, kelas, komunitas, dan produk.</p>
+    <nav class="toc" aria-label="Daftar isi">
+      <a href="#esensi">Esensi brand</a>
+      <a href="#logo">Logo</a>
+      <a href="#warna">Warna</a>
+      <a href="#tipografi">Tipografi</a>
+      <a href="#elemen">Elemen visual</a>
+      <a href="#produk">Arsitektur produk</a>
+      <a href="#suara">Suara &amp; tone</a>
+      <a href="#aplikasi">Contoh aplikasi</a>
+      <a href="#kepatuhan">Bahasa kepatuhan</a>
+      <a href="#checklist">Checklist branding awal</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 01 ESENSI ============ -->
+<section class="band light" id="esensi">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">01 · Esensi brand</span>
+      <h2>Risiko kecil yang terukur. Potensi hasil yang jauh lebih besar.</h2>
+      <p class="lead">ASYM berasal dari kata asymmetric. Kami mengajarkan investor ritel Indonesia cara menemukan peluang dengan profil seperti itu, lalu memakai alat yang tepat, yaitu AI dan pasar on-chain, untuk mengejarnya dengan disiplin.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><span class="eyebrow">Misi</span><p>Memanfaatkan asymmetric opportunities melalui teknologi.</p></div>
+      <div class="card"><span class="eyebrow">Untuk siapa</span><p>Investor ritel pemula sampai menengah, terutama yang nyangkut di saham IHSG dan mencari cara berpikir baru.</p></div>
+      <div class="card"><span class="eyebrow">Janji</span><p>Kamu paham risikonya sebelum masuk, dan punya sistem sendiri setelah keluar.</p></div>
+      <div class="card"><span class="eyebrow">Kepribadian</span><p>Mentor yang praktik, bukan penjual mimpi.</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><h3>Learn</h3><p class="mute small">Pahami mekanismenya: AMM, concentrated liquidity, impermanent loss, manajemen risiko.</p></div>
+      <div class="card"><h3>Leverage</h3><p class="mute small">Pakai AI dan tools untuk menghemat waktu dan memperbesar hasil dari input yang sama.</p></div>
+      <div class="card"><h3>Earn</h3><p class="mute small">Jalankan strategi sendiri dengan disiplin, ukur hasilnya dengan jujur.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 LOGO ============ -->
+<section class="band" id="logo">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">02 · Logo</span>
+      <h2>Huruf A yang jadi tuas.</h2>
+      <p class="lead">Simbol ASYM adalah huruf A. Dua kakinya jadi titik tumpu, dan palangnya diganti tuas miring yang menembus keluar ke kanan. Input kecil di kiri, potensi panjang di kanan.</p>
+    </div>
+
+    <div class="anatomy">
+      <div class="logo-stage on-ink2" style="min-height:300px">
+        <svg width="100%" style="max-width:380px" viewBox="-4 0 112 104" role="img" aria-label="Anatomi logo ASYM dengan penanda bagian">
+          <path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/>
+          <g font-family="JetBrains Mono, monospace" font-size="5" fill="#A8B0BA">
+            <circle cx="22" cy="40" r="4.5" fill="none" stroke="#C8F04A" stroke-width=".6"/><text x="20.4" y="41.8" fill="#C8F04A">1</text>
+            <circle cx="98" cy="32" r="4.5" fill="none" stroke="#C8F04A" stroke-width=".6"/><text x="96.4" y="33.8" fill="#C8F04A">2</text>
+            <circle cx="65.2" cy="53.9" r="3.2" fill="none" stroke="#C8F04A" stroke-width=".6" stroke-dasharray="1 1"/>
+            <circle cx="84.2" cy="64.9" r="4.5" fill="none" stroke="#C8F04A" stroke-width=".6"/><text x="82.6" y="66.7" fill="#C8F04A">3</text>
+            <line x1="18" y1="72" x2="58" y2="72" stroke="#A8B0BA" stroke-width=".5" stroke-dasharray="1.2 1.2"/>
+            <path d="M 50 72 A 32 32 0 0 0 47.9 60.5" fill="none" stroke="#A8B0BA" stroke-width=".5" stroke-dasharray="1.2 1.2"/>
+            <text x="51" y="68">21°</text>
+          </g>
+        </svg>
+      </div>
+      <div class="anat-list">
+        <div><span class="dot">1</span><p><b>Kaki A.</b> Dua garis tebal yang bertemu di puncak, warna Paper (Ink di latar terang). Inilah titik tumpunya.</p></div>
+        <div><span class="dot">2</span><p><b>Tuas.</b> Garis Lime berujung bulat, miring 21°, menggantikan palang huruf A. Ujung kanannya menjulur jauh melewati kaki.</p></div>
+        <div><span class="dot">3</span><p><b>Titik silang.</b> Tuas memotong kaki kanan. Sisi kiri pendek, sisi kanan panjang. Posisi inilah yang membuat simbolnya asimetris.</p></div>
+        <p class="mute small">Sudut 21° adalah sudut resmi ASYM. Gunakan sudut yang sama untuk garis diagonal di materi lain (lihat bab Elemen visual).</p>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 20px">Varian logo</h3>
+    <div class="grid g2">
+      <div class="stack">
+        <div class="logo-stage on-ink">
+          <div class="lockup">
+            <svg width="70" height="70" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg>
+            <span class="wm" style="color:#F2F0E9">ASYM</span>
+          </div>
+        </div>
+        <div class="cap"><span class="small"><b>Utama, horizontal.</b> Di atas Ink. Pilihan default.</span><button class="btn" data-svg="primary">Salin SVG</button></div>
+      </div>
+      <div class="stack">
+        <div class="logo-stage on-paper">
+          <div class="lockup">
+            <svg width="70" height="70" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#0D1014" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#4D6B00" stroke-width="10" stroke-linecap="round"/></svg>
+            <span class="wm" style="color:#0D1014">ASYM</span>
+          </div>
+        </div>
+        <div class="cap"><span class="small"><b>Di latar terang.</b> Lime diganti Olive, kaki jadi Ink.</span><button class="btn" data-svg="light">Salin SVG</button></div>
+      </div>
+      <div class="stack">
+        <div class="logo-stage on-ink2">
+          <div class="lockup stacked">
+            <svg width="88" height="88" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg>
+            <span class="wm" style="color:#F2F0E9; font-size:36px">ASYM</span>
+          </div>
+        </div>
+        <div class="cap"><span class="small"><b>Bertumpuk.</b> Untuk ruang persegi: cover, sertifikat, merchandise.</span></div>
+      </div>
+      <div class="stack">
+        <div class="logo-stage on-ink2" style="gap:24px; display:flex; justify-content:center; align-items:center; flex-wrap:wrap">
+          <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Ikon aplikasi ASYM, latar Ink"><rect width="100" height="100" rx="22" fill="#0D1014" stroke="#2A313B"/><g transform="translate(16 15) scale(.66)"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="13" stroke-linecap="round"/></g></svg>
+          <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Ikon aplikasi ASYM, latar Lime"><rect width="100" height="100" rx="22" fill="#C8F04A"/><g transform="translate(16 15) scale(.66)"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#0D1014" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#F2F0E9" stroke-width="13" stroke-linecap="round"/></g></svg>
+          <svg width="56" height="56" viewBox="0 0 100 100" role="img" aria-label="Avatar bulat ASYM"><circle cx="50" cy="50" r="50" fill="#0D1014"/><circle cx="50" cy="50" r="49.5" fill="none" stroke="#2A313B"/><g transform="translate(19 18) scale(.6)"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="13" stroke-linecap="round"/></g></svg>
+        </div>
+        <div class="cap"><span class="small"><b>Simbol saja.</b> Ikon aplikasi, favicon, foto profil media sosial.</span><button class="btn" data-svg="icon">Salin SVG ikon</button></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:40px">
+      <div class="card">
+        <h3>Ruang aman</h3>
+        <p class="mute small">Sisakan ruang kosong minimal 3× tebal kaki A (<b>X</b>) di keempat sisi logo. Tidak ada teks, foto, atau tepi layar yang boleh masuk ke area itu.</p>
+        <div class="logo-stage on-ink" style="min-height:160px">
+          <div style="border:1px dashed #4A525C; padding:18px; position:relative">
+            <div class="lockup"><svg width="53" height="53" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg><span class="wm" style="font-size:32px; color:#F2F0E9">ASYM</span></div>
+            <span class="mono" style="position:absolute; top:-1px; left:50%; transform:translate(-50%,-100%); color:#A8B0BA">X</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ukuran minimum</h3>
+        <p class="mute small">Di bawah ukuran ini garisnya terlalu tipis. Untuk 16 sampai 32 px, pakai simbol versi tebal.</p>
+        <table class="contrast">
+          <tr><th>Varian</th><th>Layar</th><th>Cetak</th></tr>
+          <tr><td>Logo horizontal</td><td class="mono">lebar 96 px</td><td class="mono">25 mm</td></tr>
+          <tr><td>Logo bertumpuk</td><td class="mono">lebar 64 px</td><td class="mono">18 mm</td></tr>
+          <tr><td>Simbol saja</td><td class="mono">16 px (versi tebal)</td><td class="mono">6 mm</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 8px">Jangan lakukan ini</h3>
+    <p class="mute small" style="margin-bottom:20px">Logo hanya boleh dipakai dari file resmi. Jangan digambar ulang atau diubah.</p>
+    <div class="grid g4 dont">
+      <div class="stack"><div class="logo-stage on-ink2"><span class="x">✕</span><svg width="120" height="56" viewBox="4 4 96 96" preserveAspectRatio="none" aria-hidden="true"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg></div><p class="small mute">Meregangkan atau memampatkan.</p></div>
+      <div class="stack"><div class="logo-stage on-ink2"><span class="x">✕</span><svg width="62" height="62" viewBox="4 4 96 96" style="transform:scaleX(-1)" aria-hidden="true"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg></div><p class="small mute">Membalik atau memutar. Tuas selalu naik ke kanan.</p></div>
+      <div class="stack"><div class="logo-stage on-ink2"><span class="x">✕</span><svg width="62" height="62" viewBox="4 4 96 96" aria-hidden="true"><defs><linearGradient id="bad" x1="0" x2="1"><stop offset="0" stop-color="#9B5CFF"/><stop offset="1" stop-color="#3BA3FF"/></linearGradient></defs><path d="M16 88 L48 14 L80 88" fill="none" stroke="#FFD84D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="url(#bad)" stroke-width="10" stroke-linecap="round"/></svg></div><p class="small mute">Mengganti warna atau memberi gradien.</p></div>
+      <div class="stack"><div class="logo-stage" style="background:repeating-linear-gradient(-21deg,#C8F04A 0 8px,#F2F0E9 8px 16px)"><span class="x" style="color:#A8321E">✕</span><svg width="62" height="62" viewBox="4 4 96 96" aria-hidden="true"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg></div><p class="small mute">Menaruh di latar ramai atau tanpa kontras.</p></div>
+    </div>
+    <p class="mute small" style="margin-top:16px">Juga jangan: memberi bayangan, efek glow atau 3D, membuat tuas datar atau memotongnya di dalam A (itu menghapus makna asimetri), atau menulis ulang wordmark dengan font lain.</p>
+  </div>
+</section>
+
+<!-- ============ 03 WARNA ============ -->
+<section class="band" id="warna" style="background:var(--ink2)">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">03 · Warna</span>
+      <h2>Gelap dan tenang. Lime hanya untuk yang paling penting.</h2>
+      <p class="lead">Latar gelap memberi kesan serius dan premium. Lime adalah energi dan pertumbuhan, jadi dipakai hemat: satu tombol, satu angka, satu garis per tampilan. Klik kode warna untuk menyalin.</p>
+    </div>
+    <h4 class="mute" style="margin-bottom:12px">WARNA INTI</h4>
+    <div class="grid g4">
+      <div class="sw"><div class="chip" style="background:#0D1014; color:#F2F0E9; border-bottom:1px solid #2A313B">Ink</div><div class="info"><div class="row mono"><button class="copy" data-hex="#0D1014">#0D1014</button><span class="mute">RGB 13 16 20</span></div><p class="small mute">Latar utama, teks di atas terang.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#F2F0E9; color:#0D1014">Paper</div><div class="info"><div class="row mono"><button class="copy" data-hex="#F2F0E9">#F2F0E9</button><span class="mute">RGB 242 240 233</span></div><p class="small mute">Teks di atas gelap, latar bab terang.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#C8F04A; color:#0D1014">Lime</div><div class="info"><div class="row mono"><button class="copy" data-hex="#C8F04A">#C8F04A</button><span class="mute">RGB 200 240 74</span></div><p class="small mute">Aksen: CTA, angka kunci, simbol. Hanya di atas gelap.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#4D6B00; color:#F2F0E9">Olive</div><div class="info"><div class="row mono"><button class="copy" data-hex="#4D6B00">#4D6B00</button><span class="mute">RGB 77 107 0</span></div><p class="small mute">Pengganti Lime di atas latar terang.</p></div></div>
+    </div>
+    <h4 class="mute" style="margin:32px 0 12px">WARNA PENDUKUNG</h4>
+    <div class="grid g4">
+      <div class="sw"><div class="chip" style="background:#161B22; color:#F2F0E9; height:72px">Ink 2</div><div class="info"><div class="row mono"><button class="copy" data-hex="#161B22">#161B22</button></div><p class="small mute">Kartu dan panel di atas Ink.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#A8B0BA; color:#0D1014; height:72px">Mist</div><div class="info"><div class="row mono"><button class="copy" data-hex="#A8B0BA">#A8B0BA</button></div><p class="small mute">Teks sekunder di atas gelap.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#4A525C; color:#F2F0E9; height:72px">Slate</div><div class="info"><div class="row mono"><button class="copy" data-hex="#4A525C">#4A525C</button></div><p class="small mute">Teks sekunder di atas terang.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#2A313B; color:#F2F0E9; height:72px">Line</div><div class="info"><div class="row mono"><button class="copy" data-hex="#2A313B">#2A313B</button></div><p class="small mute">Garis dan border di atas gelap.</p></div></div>
+    </div>
+    <h4 class="mute" style="margin:32px 0 12px">WARNA DATA (GRAFIK, PnL, PERINGATAN RISIKO)</h4>
+    <div class="grid g4">
+      <div class="sw"><div class="chip" style="background:#C8F04A; color:#0D1014; height:72px">Naik</div><div class="info"><div class="row mono"><button class="copy" data-hex="#C8F04A">#C8F04A</button></div><p class="small mute">Profit, posisi in range.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#FF7A66; color:#0D1014; height:72px">Turun / Risiko</div><div class="info"><div class="row mono"><button class="copy" data-hex="#FF7A66">#FF7A66</button></div><p class="small mute">Rugi, impermanent loss, peringatan. Di atas gelap.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#A8321E; color:#F2F0E9; height:72px">Risiko terang</div><div class="info"><div class="row mono"><button class="copy" data-hex="#A8321E">#A8321E</button></div><p class="small mute">Versi risiko di atas Paper.</p></div></div>
+      <div class="sw"><div class="chip" style="background:#6B7480; color:#F2F0E9; height:72px">Netral</div><div class="info"><div class="row mono"><button class="copy" data-hex="#6B7480">#6B7480</button></div><p class="small mute">Benchmark, HODL, garis pembanding.</p></div></div>
+    </div>
+    <p class="mute small" style="margin-top:12px">Rugi selalu ditampilkan, tidak pernah disembunyikan. Selain warna, tandai juga dengan tanda minus atau label, supaya terbaca oleh orang dengan buta warna.</p>
+
+    <div class="grid g2" style="margin-top:40px">
+      <div class="card" style="background:var(--ink)">
+        <h3>Proporsi per tampilan</h3>
+        <div class="ratio">
+          <div style="width:60%; background:#0D1014; color:#A8B0BA">Ink 60%</div>
+          <div style="width:25%; background:#F2F0E9; color:#0D1014">Paper 25%</div>
+          <div style="width:10%; background:#4A525C; color:#F2F0E9">10%</div>
+          <div style="width:5%; background:#C8F04A; color:#0D1014; padding:0 4px">5</div>
+        </div>
+        <p class="mute small">Ink mendominasi, Paper untuk teks dan bab terang, abu-abu untuk detail, Lime sekitar 5%. Lebih dari itu, Lime kehilangan kekuatannya.</p>
+      </div>
+      <div class="card tbl" style="background:var(--ink)">
+        <h3>Pasangan yang boleh</h3>
+        <table class="contrast">
+          <tr><th>Teks</th><th>Latar</th><th>Kontras</th><th></th></tr>
+          <tr><td>Paper</td><td>Ink</td><td class="mono">16,7 : 1</td><td><span class="pill ok">OK</span></td></tr>
+          <tr><td>Lime</td><td>Ink</td><td class="mono">14,5 : 1</td><td><span class="pill ok">OK</span></td></tr>
+          <tr><td>Ink</td><td>Lime</td><td class="mono">14,5 : 1</td><td><span class="pill ok">OK</span></td></tr>
+          <tr><td>Olive</td><td>Paper</td><td class="mono">5,4 : 1</td><td><span class="pill ok">OK</span></td></tr>
+          <tr><td>Mist</td><td>Ink</td><td class="mono">8,7 : 1</td><td><span class="pill ok">OK</span></td></tr>
+          <tr><td>Lime</td><td>Paper</td><td class="mono">1,1 : 1</td><td><span class="pill no">JANGAN</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 TIPOGRAFI ============ -->
+<section class="band light" id="tipografi">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">04 · Tipografi</span>
+      <h2>Geometris untuk judul. Jernih untuk dibaca.</h2>
+      <p class="lead">Tiga keluarga huruf, semuanya gratis di Google Fonts sehingga bisa dipakai di Canva, Figma, website, dan slide.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="eyebrow">Judul &amp; angka</span>
+        <p class="face-big" style="font-family:var(--f-display); font-weight:700">Aa</p>
+        <h3>Space Grotesk</h3>
+        <p class="small mute">Bold 700 untuk judul, SemiBold 600 untuk subjudul dan label. Teknis dan percaya diri.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Teks</span>
+        <p class="face-big" style="font-family:var(--f-body); font-weight:500">Aa</p>
+        <h3 style="font-family:var(--f-body)">Inter</h3>
+        <p class="small mute">Regular 400 untuk paragraf, SemiBold 600 untuk penekanan. Mudah dibaca di layar HP.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Data</span>
+        <p class="face-big" style="font-family:var(--f-mono); font-weight:600">0x</p>
+        <h3 style="font-family:var(--f-mono); font-size:19px">JetBrains Mono</h3>
+        <p class="small mute">Untuk APR, harga range, alamat wallet, kode. Angka sejajar dalam tabel.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Skala huruf</h3>
+    <div>
+      <div class="spec"><span class="mono mute">Display<br>72 / 1.0 · 700</span><p style="font-family:var(--f-display); font-weight:700; font-size:clamp(40px,7vw,72px); line-height:1; letter-spacing:-.02em">Input kecil.</p></div>
+      <div class="spec"><span class="mono mute">H1<br>48 / 1.1 · 700</span><p style="font-family:var(--f-display); font-weight:700; font-size:clamp(30px,5vw,48px); line-height:1.1; letter-spacing:-.01em">Apa itu impermanent loss?</p></div>
+      <div class="spec"><span class="mono mute">H2<br>32 / 1.2 · 600</span><p style="font-family:var(--f-display); font-weight:600; font-size:clamp(24px,4vw,32px); line-height:1.2">Memilih range di pool ETH/USDC</p></div>
+      <div class="spec"><span class="mono mute">Body<br>17 / 1.6 · 400</span><p style="font-size:17px; max-width:62ch">Saat harga keluar dari range, posisimu berhenti menghasilkan fee dan seluruh dananya berubah menjadi satu aset. Ini bukan kesalahan, ini cara kerja concentrated liquidity.</p></div>
+      <div class="spec"><span class="mono mute">Label<br>13 · 600 · +16%</span><p class="eyebrow" style="margin:0">Modul 3 · Manajemen risiko</p></div>
+      <div class="spec"><span class="mono mute">Data<br>14 · Mono</span><p class="mono" style="font-size:14px">APR 38,2% · Range 3.120–3.480 · Fee tier 0,05%</p></div>
+    </div>
+    <p class="mute small" style="margin-top:20px">Penekanan memakai ketebalan atau warna, bukan ukuran baru. Judul ditulis kapital di awal kalimat saja (sentence case), tidak SEMUA KAPITAL kecuali label kecil. Format angka mengikuti Indonesia: koma untuk desimal (38,2%), titik untuk ribuan (Rp 7.500.000).</p>
+  </div>
+</section>
+
+<!-- ============ 05 ELEMEN VISUAL ============ -->
+<section class="band" id="elemen">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">05 · Elemen visual</span>
+      <h2>Satu sudut, satu kurva, banyak data nyata.</h2>
+      <p class="lead">Elemen grafis ASYM diambil dari logo dan dari dunia LP itu sendiri. Pakai satu elemen per tampilan.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="logo-stage on-ink" style="min-height:180px; overflow:hidden">
+          <svg width="100%" viewBox="0 0 300 160" aria-label="Garis diagonal 21 derajat"><line x1="0" y1="150" x2="300" y2="35" stroke="#C8F04A" stroke-width="4" stroke-linecap="round"/><line x1="0" y1="120" x2="300" y2="5" stroke="#2A313B" stroke-width="2"/><line x1="0" y1="180" x2="300" y2="65" stroke="#2A313B" stroke-width="2"/></svg>
+        </div>
+        <h3>Diagonal 21°</h3>
+        <p class="mute small">Garis miring dengan sudut tuas. Selalu naik ke kanan. Satu garis Lime, sisanya Line. Cocok untuk cover, thumbnail, dan pemisah bab.</p>
+      </div>
+      <div class="card">
+        <div class="logo-stage on-ink" style="min-height:180px">
+          <svg width="100%" viewBox="0 0 300 160" aria-label="Kurva payoff asimetris: rugi terbatas, potensi naik besar">
+            <line x1="20" y1="110" x2="290" y2="110" stroke="#2A313B" stroke-width="1.5"/>
+            <line x1="120" y1="10" x2="120" y2="150" stroke="#2A313B" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M20 128 L120 128" stroke="#FF7A66" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M120 128 C 170 120, 220 80, 285 18" stroke="#C8F04A" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <text x="24" y="146" font-family="JetBrains Mono, monospace" font-size="10" fill="#FF7A66">rugi terbatas</text>
+            <text x="190" y="40" font-family="JetBrains Mono, monospace" font-size="10" fill="#C8F04A">potensi</text>
+          </svg>
+        </div>
+        <h3>Kurva asimetri</h3>
+        <p class="mute small">Rugi kecil yang terukur di kiri, potensi besar di kanan. Ilustrasi konsep, bukan data hasil. Selalu beri label "Ilustrasi".</p>
+      </div>
+      <div class="card">
+        <div class="logo-stage on-ink" style="min-height:180px">
+          <svg width="100%" viewBox="0 0 300 160" aria-label="Grafik range liquidity dengan harga saat ini">
+            <rect x="105" y="20" width="100" height="110" fill="#C8F04A" fill-opacity=".12" stroke="#C8F04A" stroke-opacity=".5"/>
+            <g fill="#2A313B"><rect x="30" y="110" width="12" height="20"/><rect x="48" y="100" width="12" height="30"/><rect x="66" y="92" width="12" height="38"/><rect x="84" y="80" width="12" height="50"/></g>
+            <g fill="#C8F04A"><rect x="110" y="60" width="12" height="70"/><rect x="128" y="40" width="12" height="90"/><rect x="146" y="30" width="12" height="100"/><rect x="164" y="45" width="12" height="85"/><rect x="182" y="64" width="12" height="66"/></g>
+            <g fill="#2A313B"><rect x="212" y="84" width="12" height="46"/><rect x="230" y="96" width="12" height="34"/><rect x="248" y="106" width="12" height="24"/></g>
+            <line x1="152" y1="12" x2="152" y2="138" stroke="#F2F0E9" stroke-width="1.5"/>
+            <text x="140" y="152" font-family="JetBrains Mono, monospace" font-size="10" fill="#A8B0BA">harga</text>
+          </svg>
+        </div>
+        <h3>Grafik range</h3>
+        <p class="mute small">Bentuk khas concentrated liquidity. Range aktif di Lime, di luar range abu-abu. Pakai data nyata dan cantumkan sumber serta tanggal.</p>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><h3>Ikon</h3><div style="display:flex; gap:18px; color:#C8F04A">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon buku"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon grafik"><path d="M3 20h18"/><path d="M5 16l5-6 4 3 5-8"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon perisai"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon orang"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 14.5c3 0 6 2 6 5.5"/></svg>
+      </div><p class="mute small">Garis 2 px, ujung bulat, grid 24 px. Gaya ini cocok dengan set gratis Lucide atau Tabler. Tidak memakai emoji sebagai ikon.</p></div>
+      <div class="card"><h3>Sudut &amp; bentuk</h3><div style="display:flex; gap:12px; align-items:end"><div style="width:56px;height:56px;border-radius:16px;border:1.5px solid #2A313B;background:#0D1014"></div><div style="width:56px;height:32px;border-radius:999px;background:#C8F04A"></div><div style="width:56px;height:56px;border-radius:24px;border:1.5px solid #2A313B;background:#0D1014"></div></div><p class="mute small">Radius 16 px untuk kartu di web, 24 px di slide, penuh (pill) untuk tombol dan tag. Border tipis, tanpa bayangan tebal.</p></div>
+      <div class="card"><h3>Foto &amp; gambar</h3><p class="mute small"><b style="color:#F2F0E9">Pakai:</b> layar dashboard asli, tangan di laptop, ruang kerja, wajah mentor saat mengajar, screenshot on-chain dengan alamat disensor.</p><p class="mute small"><b style="color:#FF7A66">Hindari:</b> tumpukan uang, mobil mewah, roket ke bulan, koin emas 3D, grafik hijau tanpa sumber.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 PRODUK ============ -->
+<section class="band" id="produk" style="background:var(--ink2)">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">06 · Arsitektur produk</span>
+      <h2>Satu induk, empat produk.</h2>
+      <p class="lead">Semua produk memakai simbol yang sama. Nama produk ditulis setelah wordmark dengan Space Grotesk Regular, tanpa warna baru, supaya ASYM terasa sebagai satu ekosistem.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card" style="background:var(--ink)"><div class="lockup" style="gap:12px"><svg width="35" height="35" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg><span class="wm" style="font-size:24px">ASYM</span><span style="font-family:var(--f-display); font-size:24px; color:#A8B0BA">Academy</span></div><p class="small mute">Kelas eksklusif 3 bulan. Flagship: <b style="color:#F2F0E9">LP Mastery</b>, program Liquidity Providing.</p></div>
+      <div class="card" style="background:var(--ink)"><div class="lockup" style="gap:12px"><svg width="35" height="35" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg><span class="wm" style="font-size:24px">ASYM</span><span style="font-family:var(--f-display); font-size:24px; color:#A8B0BA">Lab</span></div><p class="small mute">Tools AI: kalkulator IL, simulator range, analis pool.</p></div>
+      <div class="card" style="background:var(--ink)"><div class="lockup" style="gap:12px"><svg width="35" height="35" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg><span class="wm" style="font-size:24px">ASYM</span><span style="font-family:var(--f-display); font-size:24px; color:#A8B0BA">Circle</span></div><p class="small mute">Komunitas berbayar: diskusi posisi, sesi live, review strategi.</p></div>
+      <div class="card" style="background:var(--ink)"><div class="lockup" style="gap:12px"><svg width="35" height="35" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg><span class="wm" style="font-size:24px">ASYM</span><span style="font-family:var(--f-display); font-size:24px; color:#A8B0BA">Agent</span></div><p class="small mute">Bot LP otomatis yang non-custodial. Dana tetap di wallet pengguna.</p></div>
+    </div>
+    <p class="mute small" style="margin-top:16px">Penulisan: selalu "ASYM" kapital semua. Bukan "Asym", "asym", atau "A.S.Y.M". Nama produk tidak diterjemahkan ("ASYM Academy", bukan "Akademi ASYM").</p>
+  </div>
+</section>
+
+<!-- ============ 07 SUARA ============ -->
+<section class="band light" id="suara">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">07 · Suara &amp; tone</span>
+      <h2>Mentor yang praktik, bukan penjual mimpi.</h2>
+      <p class="lead">Suara ASYM sekaligus pagar regulasi. Selama kita bicara sebagai pendidik yang transparan, kita jauh dari kesan menawarkan investasi atau memberi nasihat keuangan.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card trait"><h3>Tegas</h3><p class="small mute">Langsung ke inti. Kalimat pendek. Berani bilang "jangan" saat strateginya buruk.</p></div>
+      <div class="card trait"><h3>Jujur</h3><p class="small mute">Tunjukkan rugi sama terbukanya dengan untung. Akui yang tidak kita tahu.</p></div>
+      <div class="card trait"><h3>Berbasis data</h3><p class="small mute">Setiap angka punya sumber dan tanggal. Simulasi diberi label simulasi.</p></div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Katakan ini, bukan itu</h3>
+    <div class="dodont">
+      <div class="hd y">ASYM bilang</div><div class="hd n">ASYM tidak pernah bilang</div>
+      <div>"Pahami risikonya dulu, baru masuk."</div><div>"Pasti cuan, tanpa risiko."</div>
+      <div>"Ini simulasi, bukan janji hasil."</div><div>"Passive income 10% per bulan."</div>
+      <div>"Bangun sistemmu sendiri."</div><div>"Ikuti sinyal saya."</div>
+      <div>"Ini posisi saya, untung dan ruginya."</div><div>"Screenshot profit saja."</div>
+      <div>"Modal yang siap hilang, mulai dari kecil."</div><div>"Gadai rumah, all in sekarang."</div>
+      <div>"Kelas dibuka lagi bulan depan."</div><div>"Sisa 3 kursi! Harga naik besok!" (kalau tidak benar)</div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Tone per situasi</h3>
+    <div class="tbl">
+      <table class="tone-tbl">
+        <tr><th>Situasi</th><th>Tone</th><th>Contoh</th></tr>
+        <tr><td>Konten edukasi</td><td>Sabar, runtut, pakai analogi saham</td><td>"Kalau di saham kamu dapat dividen, di LP kamu dapat fee dari setiap transaksi di pool."</td></tr>
+        <tr><td>Media sosial</td><td>Singkat, satu ide, hook yang jujur</td><td>"Saya rugi 12% di pool ini. Ini tiga kesalahan saya."</td></tr>
+        <tr><td>Komunitas</td><td>Hangat, setara, sapa "kamu"</td><td>"Posisi kamu out of range? Share screenshot-nya, kita bedah bareng."</td></tr>
+        <tr><td>Penjualan</td><td>Jelas soal isi dan harga, tanpa tekanan palsu</td><td>"12 minggu, 4 modul, sesi live tiap Sabtu. Ini isi lengkapnya."</td></tr>
+        <tr><td>Pasar turun</td><td>Tenang, fokus ke risiko dan pelajaran</td><td>"Pasar turun 20% minggu ini. Ini yang terjadi pada posisi LP, dan ini yang bisa dikendalikan."</td></tr>
+      </table>
+    </div>
+
+    <div class="grid g2" style="margin-top:40px">
+      <div class="stack"><h4>Kata yang kita pakai</h4><div class="words"><span>peluang asimetris</span><span>risiko terukur</span><span>sistem</span><span>simulasi</span><span>range</span><span>fee</span><span>impermanent loss</span><span>non-custodial</span><span>riset sendiri</span><span>disiplin</span></div></div>
+      <div class="stack"><h4>Kata yang kita hindari</h4><div class="words bad"><span>pasti cuan</span><span>auto profit</span><span>passive income</span><span>tanpa risiko</span><span>sinyal</span><span>to the moon</span><span>jaminan</span><span>kaya mendadak</span></div></div>
+    </div>
+    <p class="mute small" style="margin-top:20px">Bahasa: Indonesia santai-profesional, sapaan "kamu". Istilah teknis tetap dalam bahasa Inggris (liquidity pool, impermanent loss), tapi dijelaskan saat pertama muncul.</p>
+  </div>
+</section>
+
+<!-- ============ 08 APLIKASI ============ -->
+<section class="band" id="aplikasi">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">08 · Contoh aplikasi</span>
+      <h2>Begini ASYM terlihat di dunia nyata.</h2>
+      <p class="lead">Contoh di bawah adalah acuan tata letak. Isi konten diganti sesuai topik, struktur dan proporsinya tetap.</p>
+    </div>
+    <div class="grid g3">
+      <div class="stack">
+        <div class="post" style="background:#0D1014; border:1px solid #2A313B">
+          <span class="diag" aria-hidden="true"></span>
+          <span class="eyebrow" style="position:relative">LP 101 · Seri 03</span>
+          <p class="ptitle" style="position:relative">Impermanent loss, dijelaskan dalam 60 detik.</p>
+          <div class="pfoot" style="position:relative; color:#A8B0BA"><span style="display:flex; align-items:center; gap:6px; color:#F2F0E9; font-family:var(--f-display); font-weight:700; letter-spacing:.14em"><svg width="18" height="18" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="13" stroke-linecap="round"/></svg>ASYM</span><span>Edukasi, bukan nasihat keuangan</span></div>
+        </div>
+        <p class="small mute"><b style="color:#F2F0E9">Post edukasi 1:1.</b> Label seri, satu judul, diagonal 21°, logo dan disclaimer di bawah.</p>
+      </div>
+      <div class="stack">
+        <div class="post" style="background:#F2F0E9; color:#0D1014">
+          <span class="eyebrow" style="color:#4D6B00">Prinsip ASYM</span>
+          <p class="ptitle" style="font-size:clamp(26px,3vw,36px)">"Pahami risikonya dulu, baru masuk."</p>
+          <div class="pfoot" style="color:#4A525C"><span style="display:flex; align-items:center; gap:6px; color:#0D1014; font-family:var(--f-display); font-weight:700; letter-spacing:.14em"><svg width="18" height="18" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#0D1014" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#4D6B00" stroke-width="13" stroke-linecap="round"/></svg>ASYM</span><span>@asym</span></div>
+        </div>
+        <p class="small mute"><b style="color:#F2F0E9">Kartu kutipan, versi terang.</b> Untuk prinsip dan quote. Olive menggantikan Lime.</p>
+      </div>
+      <div class="stack">
+        <div class="post" style="background:#0D1014; border:1px solid #2A313B">
+          <span class="eyebrow">Jurnal posisi · Minggu 6</span>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <div style="display:flex; justify-content:space-between" class="mono"><span style="color:#A8B0BA">Fee terkumpul</span><span style="color:#C8F04A">+ $84,20</span></div>
+            <div style="display:flex; justify-content:space-between" class="mono"><span style="color:#A8B0BA">Impermanent loss</span><span style="color:#FF7A66">− $61,05</span></div>
+            <div style="height:1px; background:#2A313B; margin:4px 0"></div>
+            <div style="display:flex; justify-content:space-between" class="mono"><span>Bersih</span><span style="color:#F2F0E9; font-weight:600">+ $23,15</span></div>
+          </div>
+          <div class="pfoot" style="color:#A8B0BA"><span>Contoh tata letak, angka ilustrasi</span><span>Bukan nasihat keuangan</span></div>
+        </div>
+        <p class="small mute"><b style="color:#F2F0E9">Post transparansi.</b> Untung dan rugi berdampingan, warna data dipakai.</p>
+      </div>
+    </div>
+
+    <div class="grid g2 g-app" style="margin-top:32px">
+      <div class="stack">
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><span class="url">asym · beranda</span></div>
+          <div class="site">
+            <nav><span style="display:flex; align-items:center; gap:8px; color:#F2F0E9; font-family:var(--f-display); font-weight:700; letter-spacing:.14em"><svg width="22" height="22" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="13" stroke-linecap="round"/></svg>ASYM</span><span><span>Academy</span><span>Lab</span><span>Circle</span><span>Agent</span></span></nav>
+            <p style="font-family:var(--f-display); font-weight:700; font-size:clamp(28px,4vw,44px); line-height:1.05; max-width:14ch; margin-top:12px">Small Input. Exponential Potential.</p>
+            <p class="mute" style="max-width:46ch; font-size:15px">Belajar Liquidity Providing dari praktisi. 3 bulan, kelas kecil, risiko dibahas lebih dulu dari hasil.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap"><span class="cta">Gabung waitlist</span><span class="cta ghost">Lihat kurikulum</span></div>
+            <p class="small" style="color:#6B7480; margin-top:6px">Konten edukasi. Bukan nasihat keuangan. Aset kripto berisiko tinggi.</p>
+          </div>
+        </div>
+        <p class="small mute"><b style="color:#F2F0E9">Hero website.</b> Satu CTA Lime, satu CTA garis. Disclaimer tetap terlihat tanpa perlu scroll.</p>
+      </div>
+      <div class="stack">
+        <div class="card" style="background:#161B22">
+          <div class="profile">
+            <div class="avatar"><svg width="33" height="33" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="10" stroke-linecap="round"/></svg></div>
+            <div class="stack" style="gap:4px; min-width:0">
+              <b>ASYM</b>
+              <span class="mono mute">@asym</span>
+              <p class="small" style="margin-top:6px">Small Input. Exponential Potential.<br>Edukasi Liquidity Providing &amp; AI untuk investor ritel Indonesia.<br>Bukan nasihat keuangan.</p>
+              <span class="small" style="color:#C8F04A">Gabung waitlist ↓</span>
+            </div>
+          </div>
+        </div>
+        <p class="small mute"><b style="color:#F2F0E9">Profil media sosial.</b> Avatar simbol saja, bio tiga baris: tagline, apa yang kita lakukan, disclaimer. Handle "@asym" contoh, cek ketersediaan dulu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 KEPATUHAN ============ -->
+<section class="band" id="kepatuhan" style="background:var(--ink2)">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">09 · Bahasa kepatuhan</span>
+      <h2>Edukasi, bukan nasihat keuangan.</h2>
+      <p class="lead">Sejak Januari 2025 pengawasan aset kripto di Indonesia berpindah dari Bappebti ke OJK. ASYM memposisikan diri sebagai penyedia edukasi, sehingga setiap materi harus jelas tidak menawarkan produk investasi, tidak mengelola dana, dan tidak menjanjikan hasil. Teks di bawah adalah standar internal, bukan pengganti konsultasi hukum.</p>
+    </div>
+    <div class="grid g2">
+      <div class="disc"><span class="eyebrow">Pendek · post, thumbnail, bio</span><p class="txt">Edukasi, bukan nasihat keuangan.</p><button class="btn" style="align-self:flex-start" data-copy="Edukasi, bukan nasihat keuangan.">Salin teks</button></div>
+      <div class="disc"><span class="eyebrow">Sedang · caption, video, email</span><p class="txt">Konten ini untuk tujuan edukasi dan bukan nasihat keuangan atau ajakan berinvestasi. Aset kripto berisiko tinggi dan nilainya bisa turun sampai nol. Lakukan riset sendiri.</p><button class="btn" style="align-self:flex-start" data-copy="Konten ini untuk tujuan edukasi dan bukan nasihat keuangan atau ajakan berinvestasi. Aset kripto berisiko tinggi dan nilainya bisa turun sampai nol. Lakukan riset sendiri.">Salin teks</button></div>
+      <div class="disc"><span class="eyebrow">Panjang · website, halaman kelas</span><p class="txt">ASYM adalah platform edukasi. Seluruh materi, contoh posisi, dan simulasi disediakan untuk pembelajaran dan tidak merupakan nasihat keuangan, rekomendasi investasi, atau janji hasil. ASYM tidak mengelola dana peserta. Hasil masa lalu tidak menjamin hasil di masa depan. Aset kripto dan aktivitas DeFi, termasuk liquidity providing, memiliki risiko tinggi seperti impermanent loss, kerentanan smart contract, dan kehilangan seluruh modal. Keputusan dan risiko sepenuhnya ada pada masing-masing peserta.</p><button class="btn" style="align-self:flex-start" data-copy="ASYM adalah platform edukasi. Seluruh materi, contoh posisi, dan simulasi disediakan untuk pembelajaran dan tidak merupakan nasihat keuangan, rekomendasi investasi, atau janji hasil. ASYM tidak mengelola dana peserta. Hasil masa lalu tidak menjamin hasil di masa depan. Aset kripto dan aktivitas DeFi, termasuk liquidity providing, memiliki risiko tinggi seperti impermanent loss, kerentanan smart contract, dan kehilangan seluruh modal. Keputusan dan risiko sepenuhnya ada pada masing-masing peserta.">Salin teks</button></div>
+      <div class="disc"><span class="eyebrow">Khusus · ASYM Agent</span><p class="txt">ASYM Agent adalah perangkat lunak non-custodial. Dana tetap berada di wallet milikmu, izin yang diberikan terbatas dan bisa dicabut kapan saja. Agent menjalankan strategi yang kamu pilih dan tidak menjamin keuntungan. Kerugian tetap mungkin terjadi.</p><button class="btn" style="align-self:flex-start" data-copy="ASYM Agent adalah perangkat lunak non-custodial. Dana tetap berada di wallet milikmu, izin yang diberikan terbatas dan bisa dicabut kapan saja. Agent menjalankan strategi yang kamu pilih dan tidak menjamin keuntungan. Kerugian tetap mungkin terjadi.">Salin teks</button></div>
+    </div>
+
+    <h3 style="margin:48px 0 8px">Aturan wajib</h3>
+    <ol class="rules">
+      <li><p><b>Tidak ada janji hasil.</b> Tidak menyebut persentase keuntungan sebagai target, janji, atau "rata-rata member".</p></li>
+      <li><p><b>Rugi ikut ditampilkan.</b> Setiap konten yang menunjukkan profit juga menunjukkan biaya, IL, dan periode waktunya.</p></li>
+      <li><p><b>Simulasi diberi label.</b> Angka hipotetis selalu ditandai "Ilustrasi" atau "Simulasi" di dekat angkanya, bukan di catatan kaki.</p></li>
+      <li><p><b>Tidak ada sinyal.</b> Tidak memberi rekomendasi beli, jual, atau pool tertentu untuk diikuti. Kita mengajarkan cara memilih, bukan memilihkan.</p></li>
+      <li><p><b>Tidak memegang dana.</b> ASYM tidak menerima titipan dana, tidak menjalankan pooling dana member, dan tidak meminta seed phrase dalam kondisi apa pun.</p></li>
+      <li><p><b>Urgensi harus benar.</b> Batas kuota atau tenggat harga hanya disebut kalau memang nyata.</p></li>
+      <li><p><b>Testimoni jujur.</b> Testimoni memakai izin, tidak diedit maknanya, dan diberi catatan bahwa hasil tiap orang berbeda.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 10 CHECKLIST ============ -->
+<section class="band light" id="checklist">
+  <div class="wrap">
+    <div class="chap">
+      <span class="eyebrow">10 · Checklist branding awal</span>
+      <h2>Yang dibutuhkan untuk meluncurkan ASYM.</h2>
+      <p class="lead">Urut dari yang paling mendesak. Yang bertanda centang sudah ada di panduan ini atau di pitch deck.</p>
+    </div>
+    <div class="grid g2" style="gap:40px">
+      <div class="stack">
+        <h4>Fondasi brand</h4>
+        <ul class="ck">
+          <li><span class="box done"></span><span>Nama, tagline, misi, positioning</span><span class="tag">selesai</span></li>
+          <li><span class="box done"></span><span>Logo, varian, dan aturan pemakaian</span><span class="tag">selesai</span></li>
+          <li><span class="box done"></span><span>Palet warna dan tipografi</span><span class="tag">selesai</span></li>
+          <li><span class="box done"></span><span>Suara brand, tone, dan kata yang dihindari</span><span class="tag">selesai</span></li>
+          <li><span class="box done"></span><span>Teks disclaimer standar</span><span class="tag">selesai</span></li>
+          <li><span class="box"></span><span>Cek merek "ASYM" di pangkalan data DJKI, lalu daftarkan merek (kelas 41 edukasi, kelas 9 dan 42 software)</span><span class="tag now">minggu ini</span></li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h4>Kehadiran digital</h4>
+        <ul class="ck">
+          <li><span class="box"></span><span>Amankan handle yang sama di Instagram, TikTok, YouTube, X, Threads, Telegram</span><span class="tag now">minggu ini</span></li>
+          <li><span class="box"></span><span>Domain (misalnya .id atau .com) dan email domain</span><span class="tag now">minggu ini</span></li>
+          <li><span class="box"></span><span>File logo final: SVG, PNG transparan, favicon, avatar 1080 px</span><span class="tag now">minggu ini</span></li>
+          <li><span class="box"></span><span>Landing page waitlist dengan disclaimer</span><span class="tag">2 minggu</span></li>
+          <li><span class="box"></span><span>Bio dan link-in-bio untuk semua kanal</span><span class="tag">2 minggu</span></li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h4>Template konten</h4>
+        <ul class="ck">
+          <li><span class="box"></span><span>Template carousel dan post 1:1 / 4:5 (edukasi, kutipan, jurnal posisi)</span><span class="tag">2 minggu</span></li>
+          <li><span class="box"></span><span>Template Reels/TikTok: intro 1 detik, lower-third, end card</span><span class="tag">2 minggu</span></li>
+          <li><span class="box"></span><span>Thumbnail YouTube dan cover highlight Instagram</span><span class="tag">bulan 1</span></li>
+          <li><span class="box"></span><span>Brand Kit di Canva (warna, font, logo) agar tim tinggal pakai</span><span class="tag">bulan 1</span></li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h4>Materi kelas &amp; komunitas</h4>
+        <ul class="ck">
+          <li><span class="box done"></span><span>Pitch deck</span><span class="tag">selesai</span></li>
+          <li><span class="box"></span><span>Template slide materi kelas dan workbook</span><span class="tag">bulan 1</span></li>
+          <li><span class="box"></span><span>Sertifikat kelulusan LP Mastery</span><span class="tag">bulan 2</span></li>
+          <li><span class="box"></span><span>Aturan dan banner komunitas ASYM Circle</span><span class="tag">bulan 2</span></li>
+          <li><span class="box"></span><span>Merchandise sederhana untuk alumni (opsional)</span><span class="tag">nanti</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center">
+    <div class="brandmini"><svg width="26" height="26" aria-hidden="true" viewBox="4 4 96 96"><path d="M16 88 L48 14 L80 88" fill="none" stroke="#F2F0E9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="#C8F04A" stroke-width="13" stroke-linecap="round"/></svg>ASYM</div>
+    <span class="meta">Brand Guideline v1.0 · Small Input. Exponential Potential.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  var SVGS = {
+    primary: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"4 4 320 96\"><path d=\"M16 88 L48 14 L80 88\" fill=\"none\" stroke=\"#F2F0E9\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"18\" y1=\"72\" x2=\"92\" y2=\"43.6\" stroke=\"#C8F04A\" stroke-width=\"10\" stroke-linecap=\"round\"/><path fill=\"#F2F0E9\" d=\"M123.116 80.0 134.524 36.6H148.784L160.192 80.0H151.76L149.404 70.452H133.904L131.548 80.0ZM135.826 62.888000000000005H147.482L142.212 41.746H141.096ZM189.14600000000002 80.868Q184.124 80.868 180.28 79.07Q176.436 77.272 174.26600000000002 73.924Q172.096 70.576 172.096 65.864V64.128H180.156V65.864Q180.156 69.77 182.574 71.723Q184.992 73.676 189.14600000000002 73.676Q193.362 73.676 195.439 72.00200000000001Q197.516 70.328 197.516 67.724Q197.516 65.926 196.493 64.81Q195.47 63.694 193.517 62.981Q191.564 62.268 188.774 61.647999999999996L187.348 61.338Q182.88400000000001 60.346000000000004 179.691 58.827Q176.498 57.308 174.793 54.828Q173.088 52.348 173.088 48.379999999999995Q173.088 44.412 174.97899999999998 41.591Q176.87 38.77 180.311 37.251000000000005Q183.752 35.732 188.402 35.732Q193.052 35.732 196.679 37.313Q200.306 38.894 202.383 42.025Q204.46 45.156 204.46 49.867999999999995V51.728H196.4V49.867999999999995Q196.4 47.388 195.43900000000002 45.869Q194.478 44.35 192.68 43.637Q190.882 42.924 188.402 42.924Q184.682 42.924 182.915 44.319Q181.148 45.714 181.148 48.132000000000005Q181.148 49.744 181.985 50.86Q182.822 51.976 184.49599999999998 52.72Q186.17 53.464 188.774 54.022L190.2 54.332Q194.85 55.324 198.291 56.873999999999995Q201.732 58.424 203.654 60.965999999999994Q205.576 63.507999999999996 205.576 67.476Q205.576 71.444 203.56099999999998 74.451Q201.546 77.458 197.857 79.163Q194.168 80.868 189.14600000000002 80.868ZM231.49200000000002 80.0V65.05799999999999L216.73600000000002 36.6H225.85000000000002L235.026 55.2H236.142L245.318 36.6H254.43200000000002L239.67600000000002 65.05799999999999V80.0ZM267.7 80.0V36.6H282.89L290.392 74.42H291.508L299.01 36.6H314.2V80.0H306.264V42.614H305.148L297.708 80.0H284.192L276.752 42.614H275.636V80.0Z\"/></svg>",
+    light: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"4 4 320 96\"><path d=\"M16 88 L48 14 L80 88\" fill=\"none\" stroke=\"#0D1014\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"18\" y1=\"72\" x2=\"92\" y2=\"43.6\" stroke=\"#4D6B00\" stroke-width=\"10\" stroke-linecap=\"round\"/><path fill=\"#0D1014\" d=\"M123.116 80.0 134.524 36.6H148.784L160.192 80.0H151.76L149.404 70.452H133.904L131.548 80.0ZM135.826 62.888000000000005H147.482L142.212 41.746H141.096ZM189.14600000000002 80.868Q184.124 80.868 180.28 79.07Q176.436 77.272 174.26600000000002 73.924Q172.096 70.576 172.096 65.864V64.128H180.156V65.864Q180.156 69.77 182.574 71.723Q184.992 73.676 189.14600000000002 73.676Q193.362 73.676 195.439 72.00200000000001Q197.516 70.328 197.516 67.724Q197.516 65.926 196.493 64.81Q195.47 63.694 193.517 62.981Q191.564 62.268 188.774 61.647999999999996L187.348 61.338Q182.88400000000001 60.346000000000004 179.691 58.827Q176.498 57.308 174.793 54.828Q173.088 52.348 173.088 48.379999999999995Q173.088 44.412 174.97899999999998 41.591Q176.87 38.77 180.311 37.251000000000005Q183.752 35.732 188.402 35.732Q193.052 35.732 196.679 37.313Q200.306 38.894 202.383 42.025Q204.46 45.156 204.46 49.867999999999995V51.728H196.4V49.867999999999995Q196.4 47.388 195.43900000000002 45.869Q194.478 44.35 192.68 43.637Q190.882 42.924 188.402 42.924Q184.682 42.924 182.915 44.319Q181.148 45.714 181.148 48.132000000000005Q181.148 49.744 181.985 50.86Q182.822 51.976 184.49599999999998 52.72Q186.17 53.464 188.774 54.022L190.2 54.332Q194.85 55.324 198.291 56.873999999999995Q201.732 58.424 203.654 60.965999999999994Q205.576 63.507999999999996 205.576 67.476Q205.576 71.444 203.56099999999998 74.451Q201.546 77.458 197.857 79.163Q194.168 80.868 189.14600000000002 80.868ZM231.49200000000002 80.0V65.05799999999999L216.73600000000002 36.6H225.85000000000002L235.026 55.2H236.142L245.318 36.6H254.43200000000002L239.67600000000002 65.05799999999999V80.0ZM267.7 80.0V36.6H282.89L290.392 74.42H291.508L299.01 36.6H314.2V80.0H306.264V42.614H305.148L297.708 80.0H284.192L276.752 42.614H275.636V80.0Z\"/></svg>",
+    icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#0D1014\"/><g transform=\"translate(16 15) scale(.66)\"><path d=\"M16 88 L48 14 L80 88\" fill=\"none\" stroke=\"#F2F0E9\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"18\" y1=\"72\" x2=\"92\" y2=\"43.6\" stroke=\"#C8F04A\" stroke-width=\"13\" stroke-linecap=\"round\"/></g></svg>"
+  };
+  var toast = document.getElementById('toast'), t;
+  function show(msg) { toast.textContent = msg; toast.hidden = false; clearTimeout(t); t = setTimeout(function () { toast.hidden = true; }, 1800); }
+  function copy(text, label) {
+    try {
+      navigator.clipboard.writeText(text).then(function () { show(label + ' disalin'); }, function () { fallback(text, label); });
+    } catch (e) { fallback(text, label); }
+  }
+  function fallback(text, label) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    show(ok ? label + ' disalin' : 'Gagal menyalin, salin manual dari halaman');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-svg],[data-hex],[data-copy]');
+    if (!b) return;
+    if (b.dataset.svg) copy(SVGS[b.dataset.svg], 'SVG');
+    else if (b.dataset.hex) copy(b.dataset.hex, b.dataset.hex);
+    else copy(b.dataset.copy, 'Teks');
+  });
+})();
+</script>
+
+</body></html>

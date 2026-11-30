@@ -1,0 +1,275 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ASYM Fulcrum A</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: lembar spesifikasi logo. Hero simbol raksasa, lalu bab berurutan: konstruksi, lockup, warna, ukuran kecil, ikon, produk, aturan. Satu tampilan gelap sesuai brand. */
+:root {
+  --ink: #0D1014; --ink2: #151A21; --paper: #F2F0E9; --lime: #C8F04A; --olive: #4D6B00;
+  --mist: #A8B0BA; --slate: #6B7480; --line: #2A313B; --risk: #FF7A66;
+  --f-display: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+  --f-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--paper); font-family: var(--f-body); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.mute { color: var(--mist); }
+.mono { font-family: var(--f-mono); font-size: 12px; }
+
+.hero { padding-block: 48px 72px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 12px; color: var(--mist); margin-bottom: 40px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.hero-mark { width: 100%; max-width: 440px; height: auto; display: block; }
+.hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1; letter-spacing: -.02em; margin-top: 12px; }
+.hero .lead { font-size: 17px; color: var(--mist); margin-top: 16px; max-width: 52ch; }
+
+section { padding-block: 64px; border-top: 1px solid var(--line); }
+.chap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; max-width: 680px; }
+.chap h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -.015em; }
+.chap p { color: var(--mist); }
+
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); } }
+.tile { border-radius: 14px; display: grid; place-items: center; padding: 32px 20px; min-height: 180px; }
+.t-ink { background: var(--ink); border: 1px solid var(--line); }
+.t-ink2 { background: var(--ink2); border: 1px solid var(--line); }
+.t-paper { background: var(--paper); color: var(--ink); }
+.t-lime { background: var(--lime); color: var(--ink); }
+.item { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cap { display: flex; justify-content: space-between; gap: 10px; align-items: start; flex-wrap: wrap; font-size: 14px; }
+.cap b { font-family: var(--f-display); }
+.btn { font: 600 12px var(--f-body); background: transparent; color: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--lime); color: var(--lime); }
+
+.lock { display: flex; align-items: center; gap: 16px; }
+.lock.stack { flex-direction: column; gap: 12px; }
+.wm { font-family: var(--f-display); font-weight: 700; letter-spacing: .14em; line-height: 1; }
+
+.construct { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+@media (max-width: 760px) { .construct { grid-template-columns: minmax(0, 1fr); } }
+.specs { display: flex; flex-direction: column; }
+.specs div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.specs div:first-child { border-top: 1px solid var(--line); }
+.n { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--lime); color: var(--lime); font: 600 11px var(--f-mono); display: grid; place-items: center; margin-top: 2px; }
+
+.ladder { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; justify-content: center; }
+.ladder .s { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ladder small { font: 10px var(--f-mono); color: var(--slate); }
+.t-paper .ladder small { color: #6B7480; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); font-weight: 600; }
+td.mono { font-variant-numeric: tabular-nums; }
+.tbl { overflow-x: auto; }
+
+.dont .tile { min-height: 140px; position: relative; padding: 20px; }
+.x { position: absolute; top: 8px; right: 12px; font: 600 12px var(--f-mono); color: var(--risk); }
+
+.phone { width: 220px; max-width: 100%; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, #1b2230, #0D1014); padding: 22px 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; }
+.phone .app { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; color: var(--mist); }
+.phone .ph { width: 40px; height: 40px; border-radius: 10px; background: #2A313B; }
+.tab { display: flex; align-items: center; gap: 8px; background: #1E242D; border-radius: 10px 10px 0 0; padding: 8px 12px; font-size: 12px; width: 220px; max-width: 100%; }
+.files { display: flex; flex-wrap: wrap; gap: 8px; }
+.files code { font: 12px var(--f-mono); background: var(--ink2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+footer { border-top: 1px solid var(--line); padding-block: 32px 56px; color: var(--mist); font-size: 14px; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--lime); color: var(--ink); font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 999px; z-index: 20; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><span>ASYM · Sistem logo v1.0</span><span>Fulcrum A · 25 November 2026</span></div>
+    <div class="hero-grid">
+      <div data-mark="hero"></div>
+      <div>
+        <span class="eyebrow">Logo resmi</span>
+        <h1>Huruf A yang palangnya adalah tuas.</h1>
+        <p class="lead">Palang tengah huruf A dimiringkan 21° dan dibiarkan menembus kaki kanan. Sisi kiri pendek adalah input, sisi kanan panjang adalah potensi. Monogram dan cerita tuas ASYM kini satu bentuk.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">Konstruksi</span><h2>Tiga aturan geometri yang tidak boleh berubah.</h2></div>
+    <div class="construct">
+      <div class="tile t-ink2" style="min-height:340px" data-mark="construct"></div>
+      <div class="specs">
+        <div><span class="n">1</span><p><b>Kaki A</b> warna netral (Paper di gelap, Ink di terang), garis 11 unit, ujung dan sudut bulat. Lebar dasar 64 unit, tinggi 74 unit.</p></div>
+        <div><span class="n">2</span><p><b>Palang tuas</b> warna aksen, garis 10 unit, miring tepat 21°. Ujung kiri hanya sedikit keluar dari kaki kiri. Ujung kanan menembus jauh melewati kaki kanan.</p></div>
+        <div><span class="n">3</span><p><b>Titik potong</b> palang dengan kaki kiri ada di 78% tinggi huruf, setinggi titik tumpu pada logo lama. Jangan dinaikkan ke tengah.</p></div>
+        <p class="mute" style="font-size:14px; padding-top:14px">Semua ukuran memakai kanvas 100 × 100 unit. File SVG resmi sudah mengikuti angka ini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">Lockup</span><h2>Empat susunan untuk semua ruang.</h2><p>Wordmark memakai Space Grotesk Bold, kapital semua, jarak huruf 14%. Tinggi huruf wordmark sama dengan 60% tinggi simbol.</p></div>
+    <div class="grid g2">
+      <div class="item"><div class="tile t-ink"><div class="lock" data-lock="h" data-pal="dark"></div></div><div class="cap"><span><b>Horizontal.</b> Default untuk website, header, slide.</span><button class="btn" data-copy="lock-dark">Salin SVG</button></div></div>
+      <div class="item"><div class="tile t-paper"><div class="lock" data-lock="h" data-pal="light"></div></div><div class="cap"><span><b>Horizontal terang.</b> Dokumen, sertifikat, cetak.</span><button class="btn" data-copy="lock-light">Salin SVG</button></div></div>
+      <div class="item"><div class="tile t-ink2"><div class="lock stack" data-lock="v" data-pal="dark"></div></div><div class="cap"><span><b>Bertumpuk.</b> Cover, merchandise, ruang persegi.</span></div></div>
+      <div class="item"><div class="tile t-ink2"><div data-mark="sym" style="width:120px"></div></div><div class="cap"><span><b>Simbol saja.</b> Saat nama ASYM sudah terlihat di sekitarnya.</span><button class="btn" data-copy="sym-dark">Salin SVG</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">Warna</span><h2>Lima kombinasi resmi.</h2><p>Tuas selalu memakai warna aksen kecuali di versi satu warna. Lime hanya di latar gelap, Olive di latar terang.</p></div>
+    <div class="grid g3" id="colors"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">Ukuran kecil</span><h2>Versi tebal untuk 32 px ke bawah.</h2><p>Di ukuran kecil garis tipis hilang. Versi kecil menebalkan kaki menjadi 14 unit dan tuas 13 unit, supaya favicon dan avatar tetap tajam.</p></div>
+    <div class="grid g2">
+      <div class="item"><div class="tile t-ink"><div class="ladder" data-ladder="dark"></div></div><div class="cap"><span><b>Di latar gelap.</b> 64 dan 48 px memakai versi normal, 32 px ke bawah versi tebal.</span></div></div>
+      <div class="item"><div class="tile t-paper"><div class="ladder" data-ladder="light"></div></div><div class="cap"><span><b>Di latar terang.</b> Aturan yang sama.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">Di dunia nyata</span><h2>Ikon aplikasi, tab browser, avatar.</h2></div>
+    <div class="grid g3">
+      <div class="item"><div class="tile t-ink2"><div class="phone" id="phone"></div></div><div class="cap"><span><b>Ikon aplikasi.</b> Latar Ink, sudut iOS.</span><button class="btn" data-copy="app">Salin SVG</button></div></div>
+      <div class="item"><div class="tile t-ink2" style="align-content:center; gap:0"><div class="tab" id="tab"></div><div style="width:220px; max-width:100%; height:80px; background:#0D1014; border:1px solid #1E242D"></div></div><div class="cap"><span><b>Favicon.</b> Versi tebal di kotak Ink.</span><button class="btn" data-copy="fav">Salin SVG</button></div></div>
+      <div class="item"><div class="tile t-ink2" id="avatars" style="display:flex; gap:16px; justify-content:center; align-items:center; flex-wrap:wrap"></div><div class="cap"><span><b>Avatar sosial.</b> Lingkaran Ink, simbol di tengah optik.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">Ruang & ukuran</span><h2>Beri logo ruang untuk bernapas.</h2></div>
+    <div class="grid g2">
+      <div class="item"><div class="tile t-ink"><div style="position:relative; padding:28px; outline:1px dashed #4A525C"><div class="lock" data-lock="h" data-pal="dark" data-size="small"></div><span class="mono mute" style="position:absolute; top:4px; left:50%; transform:translateX(-50%)">X</span><span class="mono mute" style="position:absolute; left:6px; top:50%; transform:translateY(-50%)">X</span></div></div><div class="cap"><span>Ruang kosong minimal <b>X</b> = tebal kaki A dikali 3 di keempat sisi.</span></div></div>
+      <div class="item tbl"><table>
+        <tr><th>Varian</th><th>Layar</th><th>Cetak</th></tr>
+        <tr><td>Lockup horizontal</td><td class="mono">lebar 96 px</td><td class="mono">25 mm</td></tr>
+        <tr><td>Lockup bertumpuk</td><td class="mono">lebar 64 px</td><td class="mono">18 mm</td></tr>
+        <tr><td>Simbol normal</td><td class="mono">≥ 40 px</td><td class="mono">≥ 10 mm</td></tr>
+        <tr><td>Simbol tebal</td><td class="mono">16–32 px</td><td class="mono">5–9 mm</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">Arsitektur produk</span><h2>Satu simbol untuk empat produk.</h2><p>Nama produk ditulis setelah wordmark dengan Space Grotesk Regular warna Mist. Tidak ada warna atau simbol baru per produk.</p></div>
+    <div class="grid g2" id="products"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">Jangan lakukan ini</span><h2>Cara tercepat merusak arti logonya.</h2></div>
+    <div class="grid g4 dont" id="donts"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chap"><span class="eyebrow">File</span><h2>Sudah tersimpan di folder proyek.</h2><p>Semua file ada di folder <span class="mono">asym/logo/</span>. File lockup memakai teks Space Grotesk, jadi ubah ke outline (Create outlines) di Figma sebelum dikirim ke percetakan.</p></div>
+    <div class="files">
+      <code>asym-symbol-dark.svg</code><code>asym-symbol-light.svg</code><code>asym-symbol-small-dark.svg</code><code>asym-symbol-small-light.svg</code><code>asym-symbol-mono-paper.svg</code><code>asym-symbol-mono-ink.svg</code><code>asym-symbol-on-lime.svg</code><code>asym-lockup-horizontal-dark.svg</code><code>asym-lockup-horizontal-light.svg</code><code>asym-app-icon.svg</code><code>asym-favicon.svg</code>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><p>ASYM · Small Input. Exponential Potential.</p></div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const C = { ink: '#0D1014', paper: '#F2F0E9', lime: '#C8F04A', olive: '#4D6B00', mist: '#A8B0BA' };
+const PAL = { dark: { f: C.paper, a: C.lime }, light: { f: C.ink, a: C.olive } };
+const body = (p, sm) => `<path d="M16 88 L48 14 L80 88" fill="none" stroke="${p.f}" stroke-width="${sm ? 14 : 11}" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="${p.a}" stroke-width="${sm ? 13 : 10}" stroke-linecap="round"/>`;
+const mark = (p, size, sm, label = 'Simbol ASYM') => `<svg viewBox="4 4 96 96" ${size ? `width="${size}" height="${size}"` : 'style="width:100%;height:auto;display:block"'} role="img" aria-label="${label}">${body(p, sm)}</svg>`;
+const icon = (p, size, rx = 22, bg = C.ink, s = .66, tx = 16, ty = 15) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="Ikon ASYM"><rect width="100" height="100" rx="${rx}" fill="${bg}"/><g transform="translate(${tx} ${ty}) scale(${s})">${body(p, true)}</g></svg>`;
+const SRC = {
+  'sym-dark': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 96 96">${body(PAL.dark)}</svg>`,
+  'lock-dark': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 330 96">${body(PAL.dark)}<text x="122" y="80" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" letter-spacing="8.7" fill="${C.paper}">ASYM</text></svg>`,
+  'lock-light': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 330 96">${body(PAL.light)}<text x="122" y="80" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" letter-spacing="8.7" fill="${C.ink}">ASYM</text></svg>`,
+  'app': icon(PAL.dark, 100).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/ width="100" height="100" role="img" aria-label="Ikon ASYM"/, ''),
+  'fav': icon(PAL.dark, 100, 20, C.ink, .84, 8, 6).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/ width="100" height="100" role="img" aria-label="Ikon ASYM"/, '')
+};
+
+document.querySelector('[data-mark="hero"]').innerHTML = mark(PAL.dark);
+document.querySelector('[data-mark="sym"]').innerHTML = mark(PAL.dark);
+
+// construction diagram
+document.querySelector('[data-mark="construct"]').innerHTML = `<svg viewBox="-6 -2 116 106" style="width:100%;max-width:420px" role="img" aria-label="Konstruksi logo dengan grid dan sudut 21 derajat">
+  <g stroke="#2A313B" stroke-width=".4">${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 10}" y1="0" x2="${i * 10}" y2="100"/><line x1="0" y1="${i * 10}" x2="100" y2="${i * 10}"/>`).join('')}</g>
+  ${body(PAL.dark)}
+  <g font-family="JetBrains Mono, monospace" font-size="4.2" fill="#A8B0BA">
+    <line x1="22.9" y1="72" x2="56" y2="72" stroke="#A8B0BA" stroke-width=".5" stroke-dasharray="1.5 1.5"/>
+    <path d="M44 72 A21 21 0 0 0 43.3 64" fill="none" stroke="#C8F04A" stroke-width=".7"/>
+    <text x="46" y="69" fill="#C8F04A">21°</text>
+    <line x1="16" y1="97" x2="80" y2="97" stroke="#A8B0BA" stroke-width=".5"/><text x="42" y="102.5">64</text>
+    <line x1="102" y1="14" x2="102" y2="88" stroke="#A8B0BA" stroke-width=".5"/><text x="96" y="10">74</text>
+    <circle cx="22.9" cy="72" r="2.2" fill="none" stroke="#C8F04A" stroke-width=".7"/><text x="-4" y="80">78%</text>
+  </g></svg>`;
+
+document.querySelectorAll('[data-lock]').forEach(el => {
+  const p = PAL[el.dataset.pal], small = el.dataset.size === 'small', h = small ? 44 : el.dataset.lock === 'v' ? 84 : 64;
+  el.innerHTML = `${mark(p, h)}<span class="wm" style="font-size:${Math.round(h * .6)}px;color:${p.f}">ASYM</span>`;
+});
+
+const combos = [
+  ['Utama', 't-ink', PAL.dark, 'Paper + Lime di atas Ink. Pilihan default.'],
+  ['Terang', 't-paper', PAL.light, 'Ink + Olive di atas Paper.'],
+  ['Di atas Lime', 't-lime', { f: C.ink, a: C.ink }, 'Satu warna Ink. Untuk CTA besar dan merchandise.'],
+  ['Mono gelap', 't-ink', { f: C.paper, a: C.paper }, 'Satu warna Paper. Untuk foto, video, emboss.'],
+  ['Mono terang', 't-paper', { f: C.ink, a: C.ink }, 'Satu warna Ink. Untuk fax, stempel, cetak 1 warna.']
+];
+document.getElementById('colors').innerHTML = combos.map(([n, cls, p, d]) => `<div class="item"><div class="tile ${cls}"><div style="width:96px">${mark(p)}</div></div><div class="cap"><span><b>${n}.</b> ${d}</span></div></div>`).join('');
+
+document.querySelectorAll('[data-ladder]').forEach(el => {
+  const p = PAL[el.dataset.ladder];
+  el.innerHTML = [64, 48, 32, 24, 16].map(s => `<div class="s">${mark(p, s, s <= 32, 'Simbol ASYM ' + s + ' piksel')}<small>${s}${s <= 32 ? ' · tebal' : ''}</small></div>`).join('');
+});
+
+document.getElementById('phone').innerHTML = Array.from({ length: 12 }, (_, i) => i === 5 ? `<div class="app">${icon(PAL.dark, 40)}<span style="color:#F2F0E9">ASYM</span></div>` : `<div class="app"><div class="ph"></div><span>&nbsp;</span></div>`).join('');
+document.getElementById('tab').innerHTML = `${icon(PAL.dark, 16, 20, C.ink, .84, 8, 6)}<span>ASYM · LP Mastery</span><span style="margin-left:auto;color:#6B7480">×</span>`;
+document.getElementById('avatars').innerHTML = [96, 56, 32].map(s => `<svg viewBox="0 0 100 100" width="${s}" height="${s}" role="img" aria-label="Avatar ASYM ${s} piksel"><circle cx="50" cy="50" r="50" fill="${C.ink}"/><circle cx="50" cy="50" r="49.5" fill="none" stroke="#2A313B"/><g transform="translate(19 18) scale(.6)">${body(PAL.dark, s < 48)}</g></svg>`).join('');
+
+document.getElementById('products').innerHTML = ['Academy', 'Lab', 'Circle', 'Agent'].map(n => `<div class="tile t-ink2" style="min-height:120px"><div class="lock" style="gap:12px">${mark(PAL.dark, 40)}<span class="wm" style="font-size:24px">ASYM</span><span style="font-family:var(--f-display);font-size:24px;color:${C.mist}">${n}</span></div></div>`).join('');
+
+const donts = [
+  ['Palang dibuat datar. Tanpa 21°, tidak ada tuas.', `<svg viewBox="4 4 96 96" width="72" height="72"><path d="M16 88 L48 14 L80 88" fill="none" stroke="${C.paper}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="62" x2="92" y2="62" stroke="${C.lime}" stroke-width="10" stroke-linecap="round"/></svg>`],
+  ['Palang dipotong di dalam A. Sisi panjangnya hilang.', `<svg viewBox="4 4 96 96" width="72" height="72"><path d="M16 88 L48 14 L80 88" fill="none" stroke="${C.paper}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="24" y1="70" x2="64" y2="54.6" stroke="${C.lime}" stroke-width="10" stroke-linecap="round"/></svg>`],
+  ['Dibalik. Tuas selalu naik ke kanan.', `<svg viewBox="4 4 96 96" width="72" height="72" style="transform:scaleX(-1)">${body(PAL.dark)}</svg>`],
+  ['Warna ditukar atau diberi gradien.', `<svg viewBox="4 4 96 96" width="72" height="72"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#9B5CFF"/><stop offset="1" stop-color="#3BA3FF"/></linearGradient></defs><path d="M16 88 L48 14 L80 88" fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="72" x2="92" y2="43.6" stroke="${C.paper}" stroke-width="10" stroke-linecap="round"/></svg>`]
+];
+document.getElementById('donts').innerHTML = donts.map(([t, s]) => `<div class="item"><div class="tile t-ink2"><span class="x">✕</span>${s}</div><p class="mute" style="font-size:14px">${t}</p></div>`).join('');
+
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 1800); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const src = SRC[b.dataset.copy];
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = src; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('SVG disalin'); } catch (x) { toast('Gagal menyalin'); } ta.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(src).then(() => toast('SVG disalin')).catch(fb); else fb();
+});
+</script>
+
+</body></html>

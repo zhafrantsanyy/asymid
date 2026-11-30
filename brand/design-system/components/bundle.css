@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+/* ASYM components: plain CSS classes on top of tokens.css */
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.asym-stage { padding: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.asym-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.asym-btn { font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1; height: 44px; padding: 0 22px; border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; transition: background .15s, border-color .15s; }
+.asym-btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.asym-btn--primary { background: var(--accent); color: var(--on-accent); }
+.asym-btn--primary:hover { filter: brightness(1.06); }
+.asym-btn--secondary { background: transparent; color: var(--fg); border-color: var(--line-strong); }
+.asym-btn--secondary:hover { background: var(--surface-2); }
+.asym-btn--ghost { background: transparent; color: var(--fg-muted); padding: 0 12px; }
+.asym-btn--ghost:hover { color: var(--fg); }
+.asym-btn--sm { height: 34px; font-size: 13px; padding: 0 14px; }
+.asym-btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+.asym-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 22px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--fg-muted); white-space: nowrap; }
+.asym-badge--accent { background: var(--accent-soft); color: var(--accent); }
+.asym-badge--risk { background: var(--risk-soft); color: var(--risk); }
+.asym-badge--sim { background: transparent; border: 1px dashed var(--line-strong); color: var(--fg-muted); line-height: 20px; }
+
+.asym-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.asym-card__eyebrow { font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.asym-card__title { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.25; margin: 0; }
+.asym-card__text { color: var(--fg-muted); font-size: 15px; margin: 0; }
+
+.asym-stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+.asym-stat__label { font-size: 13px; color: var(--fg-muted); }
+.asym-stat__value { font-family: var(--font-mono); font-size: 40px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--fg); }
+.asym-stat__value--accent { color: var(--accent); }
+.asym-stat__value--risk { color: var(--risk); }
+.asym-stat__source { font-size: 12px; color: var(--fg-muted); }
+
+.asym-field { display: flex; flex-direction: column; gap: 6px; min-width: 240px; }
+.asym-field__label { font-size: 14px; font-weight: 600; }
+.asym-field__input { font-family: var(--font-mono); font-size: 15px; height: 44px; padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); }
+.asym-field__input:focus { outline: none; box-shadow: var(--shadow-focus); }
+.asym-field__help { font-size: 13px; color: var(--fg-muted); }
+.asym-field--error .asym-field__input { border-color: var(--risk); }
+.asym-field--error .asym-field__help { color: var(--risk); }
+
+.asym-range { display: flex; flex-direction: column; gap: 8px; min-width: 300px; }
+.asym-range__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.asym-range__track { position: relative; height: 10px; border-radius: var(--radius-pill); background: var(--surface-2); }
+.asym-range__band { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-pill); background: var(--accent-soft); border: 1px solid var(--accent); }
+.asym-range--out .asym-range__band { background: var(--surface-2); border-color: var(--line-strong); }
+.asym-range__price { position: absolute; top: -5px; width: 2px; height: 20px; background: var(--fg); border-radius: 1px; }
+.asym-range--out .asym-range__price { background: var(--risk); }
+.asym-range__scale { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+
+.asym-pos { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr); gap: var(--space-4); align-items: center; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); font-size: 14px; }
+.asym-pos--head { font-size: 12px; color: var(--fg-muted); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.asym-pos__pair { font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+.asym-pos__pair small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 12px; color: var(--fg-muted); }
+.asym-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.asym-num--up { color: var(--accent); }
+.asym-num--down { color: var(--risk); }
+
+.asym-notice { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line); font-size: 14px; color: var(--fg-muted); max-width: 640px; }
+.asym-notice b { color: var(--fg); }
+.asym-notice svg { color: var(--fg-muted); margin-top: 2px; }
+.asym-notice--risk { background: var(--risk-soft); border-color: transparent; }
+.asym-notice--risk svg { color: var(--risk); }
+
+.asym-logo { display: inline-flex; align-items: center; gap: 14px; }
+.asym-logo__wm { font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; line-height: 1; color: var(--fg); }
+.asym-logo__product { font-family: var(--font-display); font-weight: 400; color: var(--fg-muted); line-height: 1; }
+.asym-logo .leg { stroke: var(--fg); }
+.asym-logo .lever { stroke: var(--accent); }

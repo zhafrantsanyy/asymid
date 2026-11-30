@@ -1,0 +1,12 @@
+<section id="l4risk" class="light">
+<p class="eyebrow">Level 4 · Strategi lanjutan · Minggu 11–12</p>
+<h2>Risiko yang jarang dibahas.</h2>
+<div class="cols" style="gap:32px">
+<div class="card rise" style="padding:32px 40px; gap:16px"><h3>LVR (loss-versus-rebalancing)</h3><p class="formula" style="font-size:30px; padding:16px 24px">LVR ≈ σ² / 8 × nilai pool per tahun</p><p class="body small">Volatilitas 80% per tahun berarti sekitar 8% nilai pool hilang ke arbitrase. Fee harus lebih besar dari ini.</p></div>
+<div class="card rise" style="--i:1; padding:32px 40px; gap:16px"><h3>MEV dan JIT liquidity</h3><p class="body small">Sandwich attack terhadap swap, dan LP “just-in-time” yang masuk sesaat untuk mengambil fee dari transaksi besar.</p></div>
+<div class="card rise" style="--i:2; padding:32px 40px; gap:16px"><h3>Smart contract dan oracle</h3><p class="body small">Bug kontrak dan manipulasi harga. Cek audit, umur protokol, TVL, dan program bug bounty.</p></div>
+<div class="card rise" style="--i:3; padding:32px 40px; gap:16px"><h3>Depeg dan bridge</h3><p class="body small">Stablecoin dan aset hasil bridge bisa kehilangan patokan harganya dalam hitungan jam.</p></div>
+</div>
+<div class="foot"><p>ASYM Academy · LP Mastery</p><p class="pg"></p></div>
+<aside>LVR adalah ukuran biaya tersembunyi menjadi LP di pool x·y=k: arbitrase selalu memperbarui harga pool dengan mengorbankan LP. Rumus σ² per 8 berlaku untuk pool constant product dengan volatilitas tahunan σ.</aside>
+</section>
