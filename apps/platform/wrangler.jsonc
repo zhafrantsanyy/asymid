@@ -13,10 +13,10 @@
   // Public config only (the Supabase publishable key is safe to expose; data is protected by RLS).
   // Never put a Supabase secret / service_role key here: use `wrangler secret put` for secrets.
   "vars": {
-    "NEXT_PUBLIC_SUPABASE_URL": "https://tkkcvccqwbrjekpwbpgo.supabase.co",
-    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_i3ELA8HGKY6v9jTyJS3OTQ_QKSm3Vvl",
-    // Set to the production URL once known, e.g. https://app.asym.id
-    "NEXT_PUBLIC_SITE_URL": "",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://movhrdkdpdxrqhhcdjen.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_qKuSfK1D7dMVZ8vr8iPNaw_wfAPQaC5",
+    // Public URL of the app. Change to the custom domain (e.g. https://app.asym.id) once it is attached.
+    "NEXT_PUBLIC_SITE_URL": "https://asym-platform.zhafrantsanyy.workers.dev",
     // Checkout page; empty shows "Hubungi tim ASYM untuk upgrade."
     "NEXT_PUBLIC_UPGRADE_URL": ""
   }
