@@ -6,8 +6,7 @@ Folder `apps/landing/` adalah situs statis siap deploy. Tidak perlu build step d
 
 | File | Fungsi |
 |---|---|
-| `index.html` | Halaman utama (logo Fulcrum A, animasi scroll, form waitlist) |
-| `assets/vendor/` | GSAP 3.12.5, ScrollTrigger, Lenis 1.1.13 (disimpan lokal, tidak bergantung CDN) |
+| `index.html` | Halaman utama: tema kertas (light), grafik beranotasi, dua kalkulator kecil, kurikulum, form waitlist. Tanpa library JavaScript eksternal. |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Ikon browser dan home screen |
 | `og.png` | Gambar preview saat link dibagikan (1200×630) |
 | `site.webmanifest`, `robots.txt`, `sitemap.xml` | Metadata situs |
@@ -48,6 +47,13 @@ SITE_URL=https://domainmu.com python3 build.py
 
 ## Mengubah halaman
 
-`build/source.html` adalah isi halaman dari Artifact landing page. `build.py` mengubahnya jadi versi produksi: memasang lockup logo resmi dari `asym/logo/`, memindahkan library ke `assets/vendor/`, menyambungkan form ke Supabase, dan menambah meta SEO/OG. Ubah `source.html` (atau ambil versi terbaru dari Artifact), lalu jalankan `python3 build.py` lagi.
+Semua isi dan gaya ada di `apps/landing-src/page.html`. Token seperti `{{LOCKUP_LIGHT}}`, `{{SUPA_URL}}`, dan `{{OG_IMAGE}}` diisi oleh `build.py`, yang menulis hasilnya ke `apps/landing/`:
 
-`build/og-source.html` adalah sumber `og.png` (dirender dengan Playwright, ukuran 1200×630).
+```bash
+cd apps/landing-src
+python3 build.py   # SITE_URL default: https://asym-landing.zhafrantsanyy.workers.dev
+```
+
+Arah desain (Desember 2026): latar kertas, skala huruf sedang (judul maksimal 52 px), bahasa yang bicara langsung ke investor saham, dan detail nyata dari silabus. Lime hanya dipakai di bagian gelap; di atas kertas aksennya Olive. Catatan tangan memakai font Caveat dan hanya untuk anotasi kecil.
+
+`og-source.html` adalah sumber `og.png` (1200×630, dirender dengan Playwright).

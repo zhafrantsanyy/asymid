@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASYM · Belajar Liquidity Providing untuk investor saham</title>
+<meta name="description" content="LP Mastery: kelas 12 minggu untuk investor saham yang ingin belajar liquidity providing di DeFi, dengan modal kecil dan risiko yang dipahami. Gabung waitlist kohort pertama.">
+<meta name="theme-color" content="#F2F0E9">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+{{CANONICAL}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASYM">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Saham nyangkut? Ada cara lain untuk membuat modal bekerja.">
+<meta property="og:description" content="LP Mastery: kelas 12 minggu untuk investor saham yang ingin belajar liquidity providing di DeFi. Gabung waitlist kohort pertama.">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{{OG_URL}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saham nyangkut? Ada cara lain untuk membuat modal bekerja.">
+<meta name="twitter:description" content="LP Mastery: kelas 12 minggu untuk investor saham yang ingin belajar liquidity providing di DeFi.">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<link rel="preconnect" href="{{SUPA_URL}}" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* ASYM landing, light "paper" theme. Tokens follow brand/design-system (Light column).
+   Lime is only used on ink surfaces; on paper the accent is Olive. */
+:root{
+  --bg:#F2F0E9; --surface:#FBFAF5; --sunk:#E9E6DC;
+  --fg:#0D1014; --muted:#4A525C; --line:rgba(13,16,20,.14); --line-2:rgba(13,16,20,.08);
+  --accent:#4D6B00; --risk:#A8321E;
+  --ink:#0D1014; --ink-2:#161B22; --ink-line:#2A313B; --paper:#F2F0E9; --mist:#A8B0BA; --lime:#C8F04A;
+  --f-d:'Space Grotesk',system-ui,sans-serif; --f-b:'Inter',system-ui,sans-serif; --f-m:'JetBrains Mono',ui-monospace,monospace; --f-h:'Caveat','Segoe Print',cursive;
+  --pad:clamp(16px,4vw,40px); --max:1120px; --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--f-b);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3{font-family:var(--f-d);margin:0;color:var(--fg);text-wrap:balance}
+h1{font-weight:700;font-size:clamp(2.125rem,1.45rem + 2.3vw,3.25rem);line-height:1.06;letter-spacing:-.03em}
+h2{font-weight:600;font-size:clamp(1.625rem,1.3rem + 1.1vw,2.25rem);line-height:1.12;letter-spacing:-.022em}
+h3{font-weight:600;font-size:1.1875rem;line-height:1.3;letter-spacing:-.01em}
+em{font-style:italic}
+.num{font-family:var(--f-m);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.narrow{max-width:760px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* small pieces */
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 .875rem/1.2 var(--f-b);color:var(--accent);margin:0 0 14px}
+.kicker::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;transform:rotate(-21deg)}
+.hand{font-family:var(--f-h);font-weight:600;color:var(--accent);line-height:1.1}
+.mark{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 40 4, 85 12, 125 7 S 180 4, 197 8' fill='none' stroke='%234D6B00' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") left 100%/100% .26em no-repeat;padding-bottom:.1em}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 22px;font:600 .9375rem/1 var(--f-b);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#262d36}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-lime:hover{background:#d4f566}
+.btn-sm{padding:10px 16px;font-size:.875rem}
+.link{font-weight:600;color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.link:hover{text-decoration-color:var(--accent)}
+.badge{display:inline-block;vertical-align:middle;font:500 .75rem/1 var(--f-m);padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+section{padding:clamp(64px,9vw,112px) 0}
+.sec-head{max-width:640px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2+p{margin-top:14px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(242,240,233,.9);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:block;margin-right:auto}
+.brand svg{height:26px;width:auto}
+.nav-links{display:flex;gap:26px;font-size:.9375rem;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--fg)}
+@media (max-width:760px){.nav-links{display:none}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(56px,8vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.lead{font-size:clamp(1.0625rem,1rem + .25vw,1.125rem);color:var(--muted);max-width:34em;margin:22px 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.facts{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.9375rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+.facts b{color:var(--fg);font-weight:600}
+.note-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,2vw,22px) clamp(10px,1.6vw,18px) 14px;
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px;transform:rotate(-.6deg)}
+.note-card figcaption{font-size:.8125rem;color:var(--muted);padding:6px 8px 0}
+.chart .band{fill:rgba(77,107,0,.09)}
+.chart .edge{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 5;fill:none}
+.chart .lbl{font:500 12px var(--f-m);fill:var(--muted)}
+.chart .price{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.chart .out{fill:none;stroke:var(--risk);stroke-width:2.4;stroke-linecap:round}
+.chart .fee{fill:var(--accent)}
+.chart .note{font:600 21px var(--f-h);fill:var(--accent)}
+.chart .note.ink{fill:var(--risk)}
+.chart .arrow{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chart .arrow.ink{stroke:var(--risk)}
+.motion .chart .price,.motion .chart .out{stroke-dasharray:1;stroke-dashoffset:1}
+.motion .chart.go .price{animation:draw 2.2s cubic-bezier(.45,.05,.3,1) .2s forwards}
+.motion .chart.go .out{animation:draw .7s ease-out 2.35s forwards}
+.motion .chart .fee,.motion .chart .anno{opacity:0}
+.motion .chart.go .fee{animation:pop .35s ease-out forwards;animation-delay:calc(.35s + var(--i) * .22s)}
+.motion .chart.go .anno{animation:fade .6s ease-out forwards;animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes fade{to{opacity:1}}
+.chart .fee{transform-box:fill-box;transform-origin:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.note-card{transform:none;max-width:560px}}
+
+/* letter */
+.letter{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.letter-grid{display:grid;grid-template-columns:220px minmax(0,640px);gap:clamp(20px,5vw,72px)}
+.letter-body p{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.7}
+.letter-body p:first-child::first-letter{font-family:var(--f-d);font-weight:600}
+.sign{font-family:var(--f-h);font-weight:600;font-size:1.9rem !important;color:var(--accent);margin-top:8px;line-height:1}
+@media (max-width:760px){.letter-grid{grid-template-columns:1fr}}
+
+/* how */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
+.steps li{border-top:1px solid var(--fg);padding-top:18px}
+.steps .n{font:600 1.75rem/1 var(--f-h);color:var(--accent);display:block;margin-bottom:10px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--muted);margin:0}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(40px,6vw,72px)}
+@media (max-width:820px){.tools{grid-template-columns:1fr}}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.6vw,28px)}
+.tool h3{margin-bottom:6px}
+.tool .muted{font-size:.9375rem;margin-bottom:20px}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:.9375rem;font-weight:500;margin-bottom:8px}
+.row output{font-size:1rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--fg) 0 var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--fg)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--surface);border:2px solid var(--fg);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--fg)}
+.result{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:18px;padding-top:16px;font-size:.9375rem}
+.result output{font:500 clamp(1.5rem,1.2rem + 1vw,2rem)/1 var(--f-m);letter-spacing:-.02em}
+.risk{color:var(--risk)}
+.formula{font:400 .8125rem/1.5 var(--f-m);color:var(--muted);margin:14px 0 0}
+.bars{display:grid;gap:8px;margin-top:16px}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:12px;font-size:.8125rem;color:var(--muted)}
+.bar i{display:block;height:10px;border-radius:3px;background:var(--risk);width:var(--w,50%);transition:width .25s}
+.bar.need i{background:var(--fg)}
+
+/* curriculum */
+.syl{width:100%;border-collapse:collapse;font-size:.9375rem}
+.syl th{font:600 .8125rem/1.2 var(--f-b);color:var(--muted);text-align:left;padding:0 16px 12px 0;border-bottom:1px solid var(--fg)}
+.syl td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.syl td:first-child{width:28%}
+.syl td:first-child b{display:block;font-family:var(--f-d);font-weight:600;font-size:1.0625rem}
+.syl td:first-child span{font:500 .8125rem var(--f-m);color:var(--accent)}
+.syl td:nth-child(2){color:var(--muted);width:30%}
+.syl td:last-child{color:var(--muted)}
+@media (max-width:760px){
+  .syl thead{display:none}
+  .syl,.syl tbody,.syl tr,.syl td{display:block;width:auto !important}
+  .syl tr{border-bottom:1px solid var(--line);padding:16px 0}
+  .syl td{border:0;padding:2px 0}
+  .syl td[data-k]::before{content:attr(data-k) ": ";font-weight:600;color:var(--fg)}
+}
+.week{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,5vw,72px);margin-top:clamp(48px,7vw,88px)}
+.week h3{font-size:1.375rem}
+.week .hand{font-size:1.6rem;margin-top:14px;transform:rotate(-2deg);transform-origin:left}
+.rhythm{list-style:none;padding:0;margin:0}
+.rhythm li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rhythm li:first-child{padding-top:0}
+.rhythm .t{grid-row:span 2;font:500 .875rem/1.6 var(--f-m);color:var(--accent)}
+.rhythm b{font-weight:600}
+.rhythm span:last-child{color:var(--muted);font-size:.9375rem}
+@media (max-width:760px){.week{grid-template-columns:1fr}}
+
+/* prep + promise */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,96px)}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.split h2{margin-bottom:22px}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.nope{list-style:none;padding:0;margin:0 0 22px}
+.nope li{font:500 1.125rem/1.4 var(--f-d);padding:8px 0;color:var(--muted)}
+.nope s{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 50 2, 120 9, 198 4' stroke='%23A8321E' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") left 58%/100% .5em no-repeat}
+
+/* ecosystem */
+.eco{background:var(--sunk)}
+.eco-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.eco-grid article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.eco-grid h3{margin-bottom:8px}
+.eco-grid p{color:var(--muted);margin:0;font-size:.9375rem}
+@media (max-width:820px){.eco-grid{grid-template-columns:1fr}}
+
+/* waitlist (ink) */
+.join{background:var(--ink);color:var(--paper)}
+.join h2{color:var(--paper)}
+.join .kicker{color:var(--lime)}
+.join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,88px);align-items:start}
+.join-copy p{color:var(--mist);font-size:1.0625rem;max-width:30em;margin-top:18px}
+.join-copy .hand{color:var(--lime);font-size:1.7rem;margin-top:26px;transform:rotate(-2deg);transform-origin:left}
+@media (max-width:860px){.join-grid{grid-template-columns:1fr}}
+.form-card{background:var(--surface);color:var(--fg);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:.875rem;font-weight:600;margin-bottom:6px}
+.fld input,.fld select{width:100%;font:400 1rem/1.4 var(--f-b);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;appearance:none;-webkit-appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230D1014' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 3px rgba(13,16,20,.08)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.875rem;color:var(--muted);margin:4px 0 18px;cursor:pointer}
+.consent input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.err{color:var(--risk);font-size:.875rem;font-weight:500;margin:-6px 0 14px}
+.form-card .btn{width:100%;justify-content:center}
+.form-card .btn[disabled]{opacity:.6;cursor:progress}
+.small{font-size:.8125rem;color:var(--muted);margin:12px 0 0;text-align:center}
+.done h3{font-size:1.375rem;margin:14px 0 8px}
+.done p{color:var(--muted)}
+.tick{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:500 .875rem var(--f-b);cursor:pointer;color:var(--fg)}
+
+/* faq */
+.faq h2{margin-bottom:24px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font:600 1.0625rem/1.4 var(--f-d)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+details p{color:var(--muted);margin:0 0 20px;max-width:40em}
+
+/* footer */
+.foot{padding:48px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.foot-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 64px}
+.foot svg{height:24px;width:auto;margin-bottom:14px}
+.foot p{font-size:.875rem;color:var(--muted);margin:0}
+.foot .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.foot-in{grid-template-columns:1fr}}
+
+/* gentle reveal (only when JS + motion allowed) */
+.motion .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.motion .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="ASYM, kembali ke atas">{{LOCKUP_LIGHT}}</a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#kurikulum">Kurikulum</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-ink btn-sm" href="#waitlist">Gabung waitlist</a>
+  </div>
+</header>
+
+<main id="isi">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">ASYM Academy · LP Mastery</p>
+      <h1>Saham nyangkut? Ada cara lain untuk membuat modal <span class="mark">bekerja</span>.</h1>
+      <p class="lead">Kelas 12 minggu untuk investor saham yang ingin belajar <em>liquidity providing</em> di DeFi: menyediakan likuiditas, mendapat bagian dari fee transaksi, dan memahami risikonya sebelum memakai uang sungguhan.</p>
+      <div class="cta-row">
+        <a class="btn btn-ink" href="#waitlist">Gabung waitlist kohort pertama</a>
+        <a class="link" href="#cara-kerja">Lihat cara kerjanya</a>
+      </div>
+      <ul class="facts">
+        <li><b>20–30</b> peserta per kohort</li>
+        <li><b>±6–7 jam</b> per minggu</li>
+        <li><b>Modal praktik</b> kecil, mulai $100</li>
+      </ul>
+    </div>
+
+    <figure class="note-card">
+      <svg class="chart" id="chart" viewBox="0 0 520 300" role="img" aria-labelledby="chart-t">
+        <title id="chart-t">Contoh posisi LP: harga bergerak di dalam range 3.200 sampai 3.800 dan menghasilkan fee, lalu keluar range sehingga fee berhenti.</title>
+        <rect class="band" x="24" y="112" width="472" height="100"/>
+        <line class="edge" x1="24" y1="112" x2="496" y2="112"/>
+        <line class="edge" x1="24" y1="212" x2="496" y2="212"/>
+        <text class="lbl" x="28" y="105">3.800</text>
+        <text class="lbl" x="28" y="230">3.200</text>
+        <path class="price" pathLength="1" d="M24,165.7 C26.7,166.7 34.7,170.1 40,171.7 C45.3,173.3 50.7,174.8 56,175.2 C61.3,175.5 66.7,175.5 72,173.8 C77.3,172.2 82.7,165.2 88,165.3 C93.3,165.4 98.7,171.4 104,174.2 C109.3,177.0 114.7,181.1 120,182.2 C125.3,183.3 130.7,181.2 136,180.7 C141.3,180.2 146.7,181.0 152,179.3 C157.3,177.6 162.7,174.3 168,170.5 C173.3,166.7 178.7,159.1 184,156.5 C189.3,153.9 194.7,154.4 200,154.9 C205.3,155.4 210.7,160.6 216,159.6 C221.3,158.6 226.7,149.0 232,149.1 C237.3,149.2 242.7,159.5 248,160.4 C253.3,161.3 258.7,156.3 264,154.4 C269.3,152.5 274.7,151.7 280,149.2 C285.3,146.7 290.7,138.0 296,139.5 C301.3,141.0 306.7,153.5 312,158.0 C317.3,162.5 322.7,163.2 328,166.5 C333.3,169.8 338.7,175.3 344,177.5 C349.3,179.7 354.7,181.8 360,179.7 C365.3,177.6 370.7,168.3 376,165.2 C381.3,162.1 386.7,161.6 392,161.1 C397.3,160.6 402.7,166.2 408,162.4 C413.3,158.6 418.7,144.1 424,138.0 C429.3,131.9 435.3,130.3 440,126.0 C444.7,121.7 450.0,114.3 452,112.0"/>
+        <path class="out" pathLength="1" d="M452,112.0 C454.3,109.8 461.3,102.7 466,99.0 C470.7,95.3 475.0,93.5 480,90.0 C485.0,86.5 493.3,80.0 496,78.0"/>
+        <g>
+          <circle class="fee" style="--i:0" cx="40" cy="171.7" r="3.6"/>
+          <circle class="fee" style="--i:1" cx="88" cy="165.3" r="3.6"/>
+          <circle class="fee" style="--i:2" cx="136" cy="180.7" r="3.6"/>
+          <circle class="fee" style="--i:3" cx="184" cy="156.5" r="3.6"/>
+          <circle class="fee" style="--i:4" cx="232" cy="149.1" r="3.6"/>
+          <circle class="fee" style="--i:5" cx="280" cy="149.2" r="3.6"/>
+          <circle class="fee" style="--i:6" cx="328" cy="166.5" r="3.6"/>
+          <circle class="fee" style="--i:7" cx="376" cy="165.2" r="3.6"/>
+        </g>
+        <g class="anno" style="--d:.6s">
+          <text class="note" x="58" y="58">ini range pilihanmu</text>
+          <path class="arrow" d="M150 66 C 158 82, 160 94, 156 106"/>
+          <path class="arrow" d="M149 99 L156 107 L163 99"/>
+        </g>
+        <g class="anno" style="--d:1.6s">
+          <text class="note" x="150" y="270">harga di dalam range = fee masuk</text>
+          <path class="arrow" d="M214 250 C 206 226, 196 196, 188 166"/>
+          <path class="arrow" d="M182 173 L188 165 L195 172"/>
+        </g>
+        <g class="anno" style="--d:2.9s">
+          <text class="note ink" x="300" y="40">keluar range, fee berhenti.</text>
+          <text class="note ink" x="318" y="64">saatnya evaluasi.</text>
+          <path class="arrow ink" d="M452 72 C 462 78, 470 84, 474 92"/>
+          <path class="arrow ink" d="M466 88 L475 93 L475 83"/>
+        </g>
+      </svg>
+      <figcaption>Contoh posisi LP ETH/USDC. Ilustrasi konsep, bukan hasil nyata.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter" id="kenapa">
+  <div class="wrap letter-grid">
+    <div><p class="kicker">Kenapa ASYM ada</p></div>
+    <div class="letter-body reveal">
+      <p>Kalau kamu investor saham, mungkin kamu kenal rasanya. Beli di harga yang terasa wajar, harganya turun, lalu tidak kembali. Uangnya diam, dan yang bisa dilakukan cuma menunggu.</p>
+      <p>Kami membuat ASYM karena percaya modal bisa bekerja dengan cara lain. Salah satunya lewat <em>liquidity providing</em>: kamu menyediakan dana untuk orang yang bertukar token, lalu mendapat bagian dari fee setiap transaksi.</p>
+      <p>Cara ini punya risikonya sendiri, dan internet penuh janji cuan yang menyesatkan. Karena itu kelas ini kami buat pelan dan jujur: mulai dari dasar, pakai modal kecil, dan setiap angka kamu hitung sendiri.</p>
+      <p class="sign">Tim ASYM</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="cara-kerja">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Cara kerjanya</p>
+      <h2>Liquidity providing dalam tiga langkah</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal">
+        <span class="n" aria-hidden="true">1.</span>
+        <h3>Taruh dua token ke sebuah pool</h3>
+        <p>Misalnya ETH dan USDC. Di versi <em>concentrated</em>, kamu juga memilih rentang harga, misalnya 3.200 sampai 3.800.</p>
+      </li>
+      <li class="reveal">
+        <span class="n" aria-hidden="true">2.</span>
+        <h3>Orang bertransaksi, kamu dapat fee</h3>
+        <p>Setiap kali ada yang menukar token lewat pool itu, ada fee kecil, misalnya 0,05%. Fee dibagi ke penyedia likuiditas sesuai porsinya.</p>
+      </li>
+      <li class="reveal">
+        <span class="n" aria-hidden="true">3.</span>
+        <h3>Pahami risikonya dulu</h3>
+        <p>Saat harga bergerak, komposisi tokenmu ikut berubah. Selisihnya disebut <em>impermanent loss</em>. Kalau harga keluar dari range, fee berhenti.</p>
+      </li>
+    </ol>
+
+    <div class="tools">
+      <div class="tool reveal" id="il">
+        <h3>Coba hitung: impermanent loss</h3>
+        <p class="muted">Geser perubahan harga ETH terhadap USDC, lalu lihat berapa nilai posisimu tertinggal dibanding hanya menyimpan token.</p>
+        <label class="row" for="il-r"><span>Harga ETH berubah</span><output id="il-pct" class="num" for="il-r">+50%</output></label>
+        <input type="range" id="il-r" min="-90" max="300" step="5" value="50">
+        <div class="result"><span>Impermanent loss</span><output id="il-out" class="risk">−2,02%</output></div>
+        <p class="formula">IL = 2√k / (1 + k) − 1, untuk posisi full range. Di concentrated liquidity, efeknya lebih besar.</p>
+      </div>
+      <div class="tool reveal" id="rec">
+        <h3>Kenapa batas rugi ditentukan di awal</h3>
+        <p class="muted">Rugi sekian persen butuh naik berapa persen untuk kembali ke modal awal?</p>
+        <label class="row" for="rec-r"><span>Rugi</span><output id="rec-loss" class="num risk" for="rec-r">−50%</output></label>
+        <input type="range" id="rec-r" min="5" max="90" step="5" value="50">
+        <div class="bars" aria-hidden="true">
+          <div class="bar"><span>Turun</span><i id="bar-loss"></i></div>
+          <div class="bar need"><span>Butuh naik</span><i id="bar-need"></i></div>
+        </div>
+        <div class="result"><span>Butuh naik</span><output id="rec-need">+100%</output></div>
+        <p class="formula">pemulihan = 1 / (1 − rugi) − 1</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curr" id="kurikulum" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Kurikulum</p>
+      <h2>Isi 12 minggunya</h2>
+      <p class="muted">Dibuat untuk investor yang paham saham tapi belum pernah menyentuh DeFi. Setiap level ditutup dengan checkpoint sebelum lanjut ke level berikutnya.</p>
+    </div>
+    <table class="syl reveal">
+      <thead><tr><th>Level</th><th>Yang dipelajari</th><th>Checkpoint</th></tr></thead>
+      <tbody>
+        <tr><td><span>Level 0 · minggu 1–2</span><b>Fondasi investasi</b></td><td data-k="Materi">Risk dan return, compounding, expected value, position sizing, psikologi.</td><td data-k="Checkpoint">Kuis dan rencana alokasi modal yang disetujui mentor.</td></tr>
+        <tr><td><span>Level 1 · minggu 3–4</span><b>Crypto &amp; DeFi</b></td><td data-k="Materi">Blockchain, wallet, keamanan, stablecoin, DEX, gas, L2, bridge.</td><td data-k="Checkpoint">Audit keamanan wallet dan laporan biaya on-ramp.</td></tr>
+        <tr><td><span>Level 2 · minggu 5–7</span><b>AMM &amp; LP dasar</b></td><td data-k="Materi">x·y=k, price impact, impermanent loss, fee APR, posisi pertama.</td><td data-k="Checkpoint">Ujian hitung dan posisi full range yang terjurnal.</td></tr>
+        <tr><td><span>Level 3 · minggu 8–10</span><b>Concentrated liquidity</b></td><td data-k="Materi">Range, tick, komposisi token, efisiensi modal, strategi, data on-chain.</td><td data-k="Checkpoint">Posisi concentrated dengan rencana tertulis dan laporan pool.</td></tr>
+        <tr><td><span>Level 4 · minggu 11–12</span><b>Strategi lanjutan</b></td><td data-k="Materi">LVR, MEV, risiko protokol, delta hedging, otomasi, final project.</td><td data-k="Checkpoint">Presentasi final project.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="week">
+      <div class="reveal">
+        <h3>Satu minggu biasanya seperti ini</h3>
+        <p class="hand">totalnya ±6–7 jam per minggu</p>
+      </div>
+      <ul class="rhythm reveal">
+        <li><span class="t">90 menit</span><b>Live class</b><span>Teori dan hitungan dengan contoh angka nyata. Direkam, jadi bisa diputar ulang.</span></li>
+        <li><span class="t">90 menit</span><b>Lab praktik</b><span>Spreadsheet, wallet, dan transaksi on-chain dengan modal kecil, dipandu langkah demi langkah.</span></li>
+        <li><span class="t">60 menit</span><b>Review posisi</b><span>Membedah jurnal dan posisi satu sama lain bersama mentor.</span></li>
+        <li><span class="t">2–3 jam</span><b>Belajar mandiri</b><span>Tugas mingguan, bacaan, dan memperbarui jurnal.</span></li>
+        <li><span class="t">Kapan saja</span><b>Office hours</b><span>Tanya jawab di ASYM Circle sepanjang minggu.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PREP + PROMISE -->
+<section class="prep" style="padding-top:0">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Sebelum mulai</p>
+      <h2>Yang perlu kamu siapkan</h2>
+      <ul class="checks">
+        <li>Laptop, smartphone, dan koneksi internet yang stabil.</li>
+        <li>Akun di exchange crypto lokal yang terdaftar dan diawasi OJK, untuk membeli stablecoin.</li>
+        <li>Modal praktik kecil yang <b>siap hilang sepenuhnya</b>. Disarankan setara $100–500, terpisah dari dana investasi utama.</li>
+        <li>Bisa memakai spreadsheet dasar, Google Sheets atau Excel.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Janji kami</p>
+      <h2>Kalimat yang tidak akan kamu dengar dari kami</h2>
+      <ul class="nope">
+        <li><s>Pasti cuan, tanpa risiko.</s></li>
+        <li><s>Passive income 10% per bulan.</s></li>
+        <li><s>Ikuti sinyal saya.</s></li>
+        <li><s>Kirim seed phrase-mu ke admin.</s></li>
+      </ul>
+      <p class="muted">ASYM tidak memberi sinyal, tidak menjanjikan hasil, tidak memegang dana peserta, dan tidak pernah meminta <em>seed phrase</em>. Keputusan investasi tetap di tanganmu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section class="eco">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Setelah kelas</p>
+      <h2>Belajarnya tidak berhenti di minggu ke-12</h2>
+    </div>
+    <div class="eco-grid">
+      <article class="reveal"><h3>ASYM Lab</h3><p>Alat hitung untuk LP: kalkulator impermanent loss, simulasi range, backtest, dan jurnal otomatis.</p></article>
+      <article class="reveal"><h3>ASYM Circle</h3><p>Komunitas praktisi. Anggotanya berbagi posisi lengkap dengan untung dan ruginya. Bukan grup sinyal.</p></article>
+      <article class="reveal"><h3>ASYM Agent <span class="badge">segera</span></h3><p>Bot yang membantu memantau dan me-rebalance posisi. Non-custodial: dana tetap di wallet kamu, izinnya terbatas dan bisa dicabut kapan saja.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="join" id="waitlist">
+  <div class="wrap join-grid">
+    <div class="join-copy">
+      <p class="kicker">Kohort pertama</p>
+      <h2>Kursinya terbatas, 20–30 orang.</h2>
+      <p>Masuk waitlist untuk dapat kabar jadwal dan harga founding lebih dulu. Mendaftar di sini tidak mewajibkan kamu membayar apa pun.</p>
+      <p class="hand">kabarnya kami kirim lewat email</p>
+    </div>
+    <div class="form-card">
+      <form id="wl" novalidate>
+        <div class="fld"><label for="f-name">Nama</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></div>
+        <div class="fld">
+          <label for="f-level">Pengalamanmu sekarang</label>
+          <select id="f-level" name="level" required>
+            <option value="" selected disabled>Pilih salah satu</option>
+            <option value="saham">Investor saham, belum pernah crypto</option>
+            <option value="crypto">Pernah beli crypto</option>
+            <option value="defi">Sudah pernah pakai DeFi</option>
+            <option value="lp">Sudah pernah jadi LP</option>
+          </select>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-company">Perusahaan</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="consent" for="f-consent"><input id="f-consent" type="checkbox"><span>Saya paham ASYM adalah edukasi, bukan nasihat keuangan.</span></label>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn btn-ink" type="submit" id="submitBtn"><span id="submitTxt">Masuk waitlist</span></button>
+        <p class="small">Datamu hanya dipakai untuk kabar soal kelas ini.</p>
+      </form>
+      <div class="done" id="done" hidden>
+        <div class="tick"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 14.5l4.5 4.5L21 9" fill="none" stroke="#C8F04A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 id="doneTitle">Kamu sudah masuk waitlist.</h3>
+        <p>Kabar berikutnya kami kirim ke <b id="doneEmail"></b>.</p>
+        <button class="ghost" type="button" id="editBtn">Daftarkan email lain</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap narrow">
+    <p class="kicker">FAQ</p>
+    <h2>Pertanyaan yang sering muncul</h2>
+    <details><summary>Belum pernah pakai crypto, bisa ikut?</summary><p>Bisa. Kelas ini tidak mengasumsikan pengalaman crypto. Level 1 (minggu 3–4) membahas wallet, keamanan, stablecoin, dan cara kerja pasar on-chain dari awal.</p></details>
+    <details><summary>Apakah ASYM memberi sinyal atau memegang dana?</summary><p>Tidak keduanya. Dana tetap di wallet kamu sendiri. Di kelas kamu belajar membangun sistem dan mengambil keputusan sendiri.</p></details>
+    <details><summary>Berapa modal untuk praktik?</summary><p>Disarankan setara $100–500 yang siap hilang sepenuhnya, terpisah dari dana investasi utama. Fokusnya memahami mekanisme dan risiko, bukan mengejar hasil.</p></details>
+    <details><summary>Berapa jam per minggu, dan kalau tidak bisa ikut live?</summary><p>Sekitar 6–7 jam per minggu. Live class direkam dan bisa diputar ulang, dan pertanyaan bisa diajukan di ASYM Circle kapan saja.</p></details>
+    <details><summary>Berapa biayanya?</summary><p>Harga founding untuk kohort pertama diumumkan lebih dulu ke waitlist.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      {{LOCKUP_LIGHT_FOOT}}
+      <p>Small Input. Exponential Potential.<br>Memanfaatkan peluang asimetris lewat teknologi.</p>
+    </div>
+    <p><b style="color:var(--fg)">Bukan nasihat keuangan.</b> ASYM adalah platform edukasi. Aset kripto dan DeFi berisiko tinggi, termasuk kehilangan seluruh modal. Simulasi dan ilustrasi di halaman ini tidak menjamin hasil.</p>
+    <p class="copy"><span>© 2026 ASYM</span><span>Jakarta</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) root.classList.add('motion');
+
+  /* nav border after scrolling */
+  var nav=document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY>8); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* hero chart draws once */
+  var chart=document.getElementById('chart');
+  if(reduce){ chart.classList.add('go'); }
+  else { requestAnimationFrame(function(){ setTimeout(function(){ chart.classList.add('go'); },150); }); }
+
+  /* gentle reveal */
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* number helpers: Indonesian decimals, true minus sign */
+  function pct(v,dec){ var s=Math.abs(v).toFixed(dec).replace('.',','); return (v<0?'−':(v>0?'+':''))+s+'%'; }
+  function fill(r){ var p=(r.value-r.min)/(r.max-r.min)*100; r.style.setProperty('--p',p+'%'); }
+
+  /* impermanent loss */
+  var ilR=document.getElementById('il-r'), ilPct=document.getElementById('il-pct'), ilOut=document.getElementById('il-out');
+  function il(){ var r=+ilR.value, k=1+r/100, v=(2*Math.sqrt(k)/(1+k)-1)*100; ilPct.textContent=pct(r,0); ilOut.textContent=pct(v,2); fill(ilR); }
+  ilR.addEventListener('input',il); il();
+
+  /* recovery after a loss */
+  var rR=document.getElementById('rec-r'), rLoss=document.getElementById('rec-loss'), rNeed=document.getElementById('rec-need'), bL=document.getElementById('bar-loss'), bN=document.getElementById('bar-need');
+  function rec(){ var l=+rR.value/100, need=(1/(1-l)-1)*100; rLoss.textContent=pct(-l*100,0); rNeed.textContent=pct(need,0);
+    bL.style.setProperty('--w',(l*100/need*100)+'%'); bN.style.setProperty('--w','100%'); fill(rR); }
+  rR.addEventListener('input',rec); rec();
+
+  /* waitlist (Supabase, insert-only) */
+  var API='{{SUPA_URL}}/rest/v1/waitlist', KEY='{{SUPA_KEY}}';
+  var form=document.getElementById('wl'), done=document.getElementById('done'), err=document.getElementById('err'),
+      btn=document.getElementById('submitBtn'), btnTxt=document.getElementById('submitTxt');
+  function showErr(m){ err.textContent=m; err.hidden=false; }
+  function showDone(email,title){
+    document.getElementById('doneEmail').textContent=email;
+    document.getElementById('doneTitle').textContent=title||'Kamu sudah masuk waitlist.';
+    form.hidden=true; done.hidden=false;
+  }
+  try{ var saved=localStorage.getItem('asym_waitlist_email'); if(saved) showDone(saved); }catch(e){}
+  document.getElementById('editBtn').addEventListener('click',function(){
+    try{localStorage.removeItem('asym_waitlist_email');}catch(e){}
+    done.hidden=true; form.hidden=false; form.elements.email.focus();
+  });
+  form.addEventListener('submit',async function(e){
+    e.preventDefault(); err.hidden=true;
+    var name=form.elements.name.value.trim(), email=form.elements.email.value.trim().toLowerCase(), level=form.elements.level.value;
+    if(form.elements.company && form.elements.company.value){ showDone(email); return; }
+    if(!name) return showErr('Isi namamu dulu.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Email belum valid. Contoh: kamu@email.com');
+    if(!level) return showErr('Pilih pengalamanmu sekarang.');
+    if(!document.getElementById('f-consent').checked) return showErr('Centang persetujuan dulu untuk melanjutkan.');
+    btn.disabled=true; btnTxt.textContent='Menyimpan…';
+    var ref=''; try{ ref=(document.referrer||'').slice(0,300); }catch(x){}
+    var src=(new URLSearchParams(location.search).get('utm_source')||'landing-web').slice(0,40);
+    try{
+      var res=await fetch(API,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({name:name,email:email,level:level,consent:true,source:src,referrer:ref||null})});
+      if(res.status===201||res.status===204){ try{localStorage.setItem('asym_waitlist_email',email);}catch(x){} showDone(email); }
+      else if(res.status===409){ try{localStorage.setItem('asym_waitlist_email',email);}catch(x){} showDone(email,'Email ini sudah ada di waitlist.'); }
+      else { showErr('Pendaftaran belum tersimpan (kode '+res.status+'). Coba lagi sebentar lagi.'); }
+    }catch(x){ showErr('Tidak bisa terhubung. Periksa koneksimu, lalu coba lagi.'); }
+    finally{ btn.disabled=false; btnTxt.textContent='Masuk waitlist'; }
+  });
+})();
+</script>
+</body>
+</html>
