@@ -1,0 +1,12 @@
+{
+  // Static landing page served by Workers Static Assets. No Worker script.
+  // Must match the Worker name in the Cloudflare dashboard (Workers & Pages).
+  "name": "asym-landing",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": true }
+}

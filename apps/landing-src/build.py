@@ -6,8 +6,8 @@ LIBS=os.environ.get('LIBS_DIR','')  # folder with npm-packed gsap-3.12.5/ and le
 ROOT=os.path.abspath(os.path.join(HERE,'..','..'))
 OUT=os.environ.get('OUT_DIR',os.path.join(ROOT,'apps','landing'))
 LOGO=os.path.join(ROOT,'brand','logo')
-SUPA_URL='https://tkkcvccqwbrjekpwbpgo.supabase.co'
-SUPA_KEY='sb_publishable_i3ELA8HGKY6v9jTyJS3OTQ_QKSm3Vvl'
+SUPA_URL='https://movhrdkdpdxrqhhcdjen.supabase.co'
+SUPA_KEY='sb_publishable_qKuSfK1D7dMVZ8vr8iPNaw_wfAPQaC5'
 
 def clean_svg(path):
     s=open(path).read()
@@ -149,7 +149,7 @@ head=f"""<!doctype html>
 <meta name="twitter:title" content="{TITLE}">
 <meta name="twitter:description" content="{DESC}">
 <meta name="twitter:image" content="{og}">
-<link rel="preconnect" href="https://tkkcvccqwbrjekpwbpgo.supabase.co" crossorigin>
+<link rel="preconnect" href="https://movhrdkdpdxrqhhcdjen.supabase.co" crossorigin>
 """
 # move Google Fonts links into head
 fonts=re.search(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\s*<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^>]*>\s*',body)
@@ -170,20 +170,31 @@ if LIBS:
 open(f'{OUT}/favicon.svg','w').write(clean_svg(f'{LOGO}/asym-favicon.svg'))
 open(f'{OUT}/robots.txt','w').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {SITE}/sitemap.xml\n' if SITE else ''))
 open(f'{OUT}/site.webmanifest','w').write('{"name":"ASYM","short_name":"ASYM","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#0D1014","background_color":"#0D1014","display":"standalone","start_url":"./"}\n')
-open(f'{OUT}/.nojekyll','w').write('')
-open(f'{OUT}/vercel.json','w').write('''{
-  "cleanUrls": true,
-  "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
-    ]},
-    { "source": "/assets/(.*)", "headers": [
-      { "key": "Cache-Control", "value": "public, max-age=604800" }
-    ]}
-  ]
+# --- Cloudflare Workers Static Assets (deployed via Workers Builds, root = apps/landing) ---
+for stale in ('.nojekyll','vercel.json'):
+    if os.path.exists(f'{OUT}/{stale}'): os.remove(f'{OUT}/{stale}')
+open(f'{OUT}/wrangler.jsonc','w').write('''{
+  // Static landing page served by Workers Static Assets. No Worker script.
+  // Must match the Worker name in the Cloudflare dashboard (Workers & Pages).
+  "name": "asym-landing",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": true }
 }
+''')
+# Keep deploy config out of the public assets.
+open(f'{OUT}/.assetsignore','w').write('wrangler.jsonc\n.assetsignore\n')
+open(f'{OUT}/_headers','w').write('''/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/assets/*
+  Cache-Control: public, max-age=604800
 ''')
 if SITE:
     open(f'{OUT}/sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}/</loc></url></urlset>\n')
