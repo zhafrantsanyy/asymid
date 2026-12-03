@@ -6,7 +6,7 @@ Folder `apps/landing/` adalah situs statis siap deploy. Tidak perlu build step d
 
 | File | Fungsi |
 |---|---|
-| `index.html` | Halaman utama: tema kertas (light), grafik beranotasi, dua kalkulator kecil, kurikulum, form waitlist. Tanpa library JavaScript eksternal. |
+| `index.html` | Halaman utama: tema kertas (light), grafik beranotasi dengan contoh alert bot, kamus trader + kalkulator IL, alur pendampingan 14 hari, ASYM Bot, perbandingan, form waitlist. Tanpa library JavaScript eksternal. |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Ikon browser dan home screen |
 | `og.png` | Gambar preview saat link dibagikan (1200×630) |
 | `site.webmanifest`, `robots.txt`, `sitemap.xml` | Metadata situs |
@@ -54,6 +54,6 @@ cd apps/landing-src
 python3 build.py   # SITE_URL default: https://asym-landing.zhafrantsanyy.workers.dev
 ```
 
-Arah desain (Desember 2026): latar kertas, skala huruf sedang (judul maksimal 52 px), bahasa yang bicara langsung ke investor saham, dan detail nyata dari silabus. Lime hanya dipakai di bagian gelap; di atas kertas aksennya Olive. Catatan tangan memakai font Caveat dan hanya untuk anotasi kecil.
+Arah desain (Desember 2026): latar kertas, skala huruf sedang (judul maksimal 52 px), dan bahasa trader saham. Isi mengikuti positioning 3 Desember 2026 (dokumen "ASYM Offer v1"): pendampingan sampai posisi LP pertama jalan dalam 14 hari, lalu dijaga ASYM Bot di Solana/Meteora DLMM. Hindari kata "bandar", "advokasi", "profit pasti", dan "pasif income"; harga belum ditampilkan sampai dikonfirmasi. Lime hanya dipakai di bagian gelap; di atas kertas aksennya Olive. Catatan tangan memakai font Caveat dan hanya untuk anotasi kecil.
 
 `og-source.html` adalah sumber `og.png` (1200×630, dirender dengan Playwright).
