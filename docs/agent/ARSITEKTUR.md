@@ -1,112 +1,130 @@
-# ASYM Agent: arsitektur pondasi
+# ASYM Agent: arsitektur v1 (Solana / Meteora DLMM)
 
-Agent mengelola posisi concentrated liquidity milik member: memantau harga, memindahkan range saat harga keluar (rebalance), dan memasukkan kembali fee ke posisi (compound). Dokumen ini menjelaskan pilihan dasarnya dengan bahasa sederhana.
+ASYM Agent adalah bot LP sederhana untuk orang yang terbiasa dengan saham, bukan untuk pemburu alpha.
+Member memilih satu dari tiga gaya, menaruh modal di brankas miliknya sendiri, lalu Agent menjaga posisinya:
+memindahkan range saat harga lari, memasukkan fee kembali ke posisi, dan menarik semua kalau rugi melewati batas.
 
-> **Status fase ini:** simulasi + persiapan testnet. Tidak ada dana sungguhan. Mainnet ditolak di tiga tempat: kode executor, database (`chain_id` hanya testnet), dan daftar konfigurasi chain.
+Status: **simulasi dan devnet saja.** Mainnet ditolak di kode TypeScript, di program Rust (lewat whitelist pool),
+dan di database (`network` hanya boleh `solana-devnet`).
 
----
+## Prinsip yang tidak bisa ditawar
 
-## 1. Tiga prinsip yang tidak bisa ditawar
+1. **Non-custodial.** Dana dan posisi LP ada di brankas milik member. ASYM tidak pernah memegang kunci yang bisa
+   memindahkan dana keluar.
+2. **Izin sempit.** Agent hanya bisa memanggil instruksi Meteora DLMM tertentu, di pool yang member setujui.
+   Tidak ada instruksi transfer sama sekali.
+3. **Bisa dicabut kapan saja.** Member mencabut keeper dengan satu transaksi, dan izin punya tanggal kedaluwarsa.
+4. **Langganan, bukan bagi hasil.** Skema database sengaja tidak punya kolom untuk menghitung fee dari profit.
 
-| Prinsip | Artinya | Dijaga di mana |
-|---|---|---|
-| **Non-custodial** | Dana dan posisi LP selalu ada di wallet member. ASYM tidak pernah memegang dana. | Smart wallet member + session key berizin terbatas |
-| **Izin terbatas & bisa dicabut** | Agent hanya bisa tambah/tarik/rebalance likuiditas di pool whitelist. Tidak bisa transfer ke alamat lain. Member bisa mencabut kapan saja. | Policy on-chain di smart wallet + pemeriksa off-chain (`policy.ts`) |
-| **Langganan, bukan performance fee** | Biaya flat per bulan/tahun. Tidak pernah memotong profit. | Tabel `agent_plans` / `agent_subscriptions` tanpa kolom terkait profit |
-
----
-
-## 2. Pilihan chain & DEX untuk MVP
-
-**Base + Uniswap v3**, mulai di **Base Sepolia** (testnet).
-
-Kenapa:
-- **Gas murah.** Rebalance dan compound itu sering. Di Ethereum mainnet biaya gas bisa menghabiskan fee untuk modal kecil; di Base biayanya beberapa sen.
-- **Uniswap v3 adalah standar concentrated liquidity.** Materi kelas LP Mastery juga memakai model ini, jadi member belajar dan memakai hal yang sama.
-- **Ekosistem smart wallet matang di Base** (ERC-4337, bundler, paymaster), yang dibutuhkan untuk session key.
-- Pool awal yang sudah ada di platform (Arbitrum, Base) tetap bisa ditambah nanti; kode dibuat per "deployment" sehingga Arbitrum tinggal menambah alamat.
-
-Pool MVP: **ETH/USDC 0,05%**. Satu pool dulu supaya mudah diawasi.
-
----
-
-## 3. Gambaran besar
+## Gambaran besar
 
 ```
- Member (browser, /agent)                      Runner ASYM (server, terjadwal tiap 5 menit)
- ───────────────────────                       ────────────────────────────────────────────
- 1. Buat smart wallet (miliknya)               a. Ambil daftar Agent aktif dari Supabase
- 2. Setor dana ke smart wallet sendiri         b. Baca harga & posisi dari chain
- 3. Pasang session key ASYM dengan policy      c. strategy.decide()  -> hold / rebalance / compound / stop
-    (whitelist fungsi, berlaku 7/30/90 hari)   d. actions.plan*()    -> calldata Uniswap v3
- 4. Bisa cabut session key kapan saja          e. policy.validateCalls() -> tolak kalau di luar izin
-                                               f. executor.execute() -> UserOperation via session key
-                                               g. Simpan agent_events + agent_snapshots
+ Member (Phantom/Solflare)
+   │  init_vault, deposit, withdraw_token, revoke_keeper
+   ▼
+ ┌──────────────────────────────┐     keeper_dlmm(data)      ┌───────────────────────┐
+ │ asym-vault (program Anchor)  │ ◀───────────────────────── │ ASYM Agent (keeper)   │
+ │ PDA ["vault", member]        │                            │ packages/agent        │
+ │  - pemilik token account     │  CPI, ditandatangani PDA   │ monitor → decide →    │
+ │  - pemilik posisi DLMM       │ ─────────────────────────▶ │ plan → cek izin →     │
+ └──────────────────────────────┘     Meteora DLMM            │ kirim → catat         │
+                                                              └──────────┬────────────┘
+                                                                         │ event & snapshot
+                                                                         ▼
+                                                           Supabase (agent_events, agent_snapshots)
+                                                                         │
+                                                       app ASYM + notifikasi WA/Telegram (Rupiah)
 ```
 
-Session key hanya bisa "menyuruh" smart wallet member memanggil fungsi tertentu. Semua hasil (token, NFT posisi, fee) wajib kembali ke smart wallet itu sendiri.
+## Brankas: `programs/asym-vault`
 
----
+Kenapa program sendiri? Di Solana, posisi DLMM punya satu `owner`. Kalau owner-nya wallet member, Agent butuh
+tanda tangan member di setiap transaksi (bukan otomatis). Kalau owner-nya kunci Agent, itu custodial.
+Jalan tengahnya: owner = PDA brankas milik member, dan program brankas yang menentukan apa yang boleh dilakukan.
 
-## 4. Isi izin (session permission)
-
-**Boleh:**
-
-| Kontrak | Fungsi | Aturan tambahan |
+| Instruksi | Siapa | Fungsi |
 |---|---|---|
-| Uniswap v3 NonfungiblePositionManager | `mint` | hanya pool whitelist, `recipient` = wallet member |
-| | `increaseLiquidity` | hanya posisi milik wallet member (lihat catatan) |
-| | `decreaseLiquidity`, `burn` | kontrak Uniswap sendiri memastikan hanya posisi milik wallet member |
-| | `collect` | `recipient` = wallet member |
-| Uniswap SwapRouter02 | `exactInputSingle` | hanya pool whitelist, `recipient` = wallet member, `amountOutMinimum` > 0 |
-| Token pool (WETH, USDC) | `approve` | spender hanya position manager atau router |
+| `init_vault(keeper, expires_at, pairs)` | member | Buat brankas, tunjuk keeper, tentukan pool yang boleh (maks 4) |
+| `set_keeper`, `set_pairs` | member | Ganti keeper / masa berlaku / whitelist pool |
+| `revoke_keeper` | member | Matikan keeper seketika |
+| `withdraw_token(amount)` | member | Tarik token dari brankas, **hanya** ke token account milik member |
+| `keeper_dlmm(data)` | keeper | Minta brankas memanggil satu instruksi DLMM yang di-whitelist |
 
-**Tidak pernah boleh:** `transfer`, `transferFrom`, transfer NFT posisi, `setApprovalForAll`, `multicall`, kontrak di luar daftar, mengirim ETH.
+Aturan yang diperiksa `keeper_dlmm` sebelum CPI (semua yang tidak diizinkan, ditolak):
 
-**Catatan penting `increaseLiquidity`:** di Uniswap v3 siapa pun boleh menambah likuiditas ke posisi mana pun. Tanpa aturan khusus, session key bisa saja "menyetor" dana member ke posisi milik orang lain. Karena itu policy on-chain-nya butuh pemeriksaan `positionManager.ownerOf(tokenId) == wallet member`. Pemeriksa off-chain sudah menerapkan ini dan ada tesnya.
+- penanda tangan = keeper, izin belum dicabut, belum kedaluwarsa;
+- program tujuan = Meteora DLMM `LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo`;
+- instruksi ada di daftar: `initialize_position2`, `add_liquidity_by_strategy2`, `remove_liquidity_by_range2`,
+  `claim_fee2`, `close_position2`, `swap2`, `rebalance_liquidity` (dicocokkan lewat 8 byte discriminator);
+- otoritas/owner di instruksi = brankas; **posisi yang disentuh dimiliki brankas** (mencegah trik "posisi
+  milik penyerang dengan brankas sebagai operator");
+- pool (`lb_pair`) ada di whitelist brankas;
+- token yang keluar-masuk hanya dari/ke token account milik brankas;
+- rent dibayar keeper (bukan dana member), dan dikembalikan ke brankas atau member;
+- swap wajib punya `min_amount_out > 0` dan tanpa host fee ke pihak lain.
 
-Semua aturan di atas dites di `packages/agent/test/policy.test.ts`, termasuk percobaan "jahat" (transfer ke penyerang, approve ke kontrak asing, collect ke alamat lain, dll.) yang semuanya ditolak.
+`packages/agent/src/vault/policy.ts` adalah cermin off-chain dari aturan yang sama. Agent memeriksa rencananya
+sendiri sebelum mengirim, dan tes membuktikan rencana "jahat" ditolak. Penjaga sesungguhnya tetap program on-chain.
 
----
+## Mesin Agent: `packages/agent`
 
-## 5. Loop inti
+| Folder | Isi |
+|---|---|
+| `core/` | Tipe data, 3 preset, keputusan strategi, format Rupiah, teks notifikasi |
+| `dlmm/` | Konfigurasi pool & token, matematika bin DLMM, model posisi (nilai, komposisi, IL, vs HODL) |
+| `vault/` | Aturan izin keeper (cermin program) dan penyusun rencana transaksi |
+| `engine.ts` | Loop: pantau → putuskan → susun rencana → cek izin → kirim → catat |
+| `executor.ts` | `PaperExecutor` (simulasi) dan `DevnetExecutor` (dikunci devnet, belum diaktifkan) |
+| `sim/` | Harga sintetis + model fee, dan simulasi end-to-end |
 
-Setiap 5 menit, per Agent:
+### Tiga preset
 
-1. **Cek izin & langganan.** Kalau izin habis/dicabut atau langganan tidak aktif: Agent berhenti mengelola (`pause`). Posisi tetap di wallet member, tidak disentuh.
-2. **Stop-loss.** Kalau nilai turun melewati `auto_stop_loss_pct` dari modal awal: tarik semua likuiditas ke wallet member.
-3. **Rebalance.** Kalau harga keluar range (atau mendekati tepi, sesuai pilihan member):
-   - tunggu 30 menit dulu supaya tidak bolak-balik,
-   - hormati jatah `max_rebalances_per_week`,
-   - tarik likuiditas + fee, swap seperlunya, buka range baru di sekitar harga sekarang.
-   - Mode `notify_only` hanya mengirim notifikasi.
-4. **Compound.** Kalau fee terkumpul cukup besar dibanding biaya gas (≥ $5 atau 10x gas): ambil fee dan masukkan lagi ke posisi.
+| Preset | Bentuk likuiditas | Range | Rebalance maks | Batas rugi |
+|---|---|---|---|---|
+| Santai | Spot (rata) | ±15% | 1×/minggu | 10% |
+| Seimbang | Curve (menumpuk di tengah) | ±8% | 3×/minggu | 8% |
+| Aktif | Bid-Ask (menumpuk di tepi) | ±4% | 7×/minggu | 6% |
 
-Semua angka setelan sama dengan kolom di tabel `agent_configs` dan form di halaman `/agent`.
+### Keputusan setiap tick
 
----
+Urutan prioritas: izin tidak valid / langganan habis → **jeda**; rugi vs modal melewati batas → **tarik semua**;
+harga keluar range lebih dari 30 menit → **rebalance** (kalau jatah minggu ini masih ada, kalau tidak → kirim alert);
+fee yang belum diambil cukup besar dibanding biaya transaksi → **compound**; selain itu **diam**.
 
-## 6. Langganan
+### Contoh simulasi (30 hari, modal Rp 10 juta, kurs asumsi Rp 16.500)
 
-- `agent_plans`: Agent Lite (1 posisi, maks $5.000) dan Agent Pro (5 posisi, maks $50.000). Harga dibiarkan kosong sampai ditetapkan.
-- `agent_subscriptions`: status `active` / `past_due` / `canceled`, periode, referensi payment gateway. Member hanya bisa membaca miliknya; penulisan lewat webhook pembayaran atau admin.
-- Akses Agent aktif kalau tier Academy/Private masih berlaku (Agent termasuk di paket) **atau** punya langganan Agent aktif. `agent_go_live` sekarang memeriksa ini.
-- Saat langganan berakhir, Agent berhenti mengelola, tapi tidak menarik atau memindahkan apa pun.
+Hasil `npm run sim` dengan harga sintetis dan model fee kasar. Ini untuk menguji logika, **bukan** perkiraan hasil.
 
----
+| Pasar | Santai | Seimbang | Aktif |
+|---|---|---|---|
+| Datar | +4,1% | +5,4% | −6,2% (kena batas rugi) |
+| Naik kuat | +9,4% | +14,6% | +0,4% |
+| Turun kuat | −0,6% | +3,9% | −6,0% (kena batas rugi) |
 
-## 7. Yang sudah ada vs berikutnya
+Pelajarannya untuk produk: preset Aktif sering rebalance dan biayanya menumpuk. Untuk pemula, default ke Santai/Seimbang.
 
-**Sudah ada (PR ini):**
-- `packages/agent`: matematika Uniswap v3, strategi, policy izin, penyusun calldata, engine loop, simulator, CLI, 19 tes.
-- Migrasi `20261130120000_agent_foundation.sql`: kolom smart wallet & session key, chain dikunci testnet, tabel langganan, go-live butuh langganan.
+## Data & app
 
-**Berikutnya (urutan disarankan):**
-1. Pilih penyedia smart wallet + modul session key (kandidat: Safe atau Kernel dengan modul ERC-7579 Smart Sessions). Pasang policy di atas sebagai aturan on-chain, termasuk policy kustom `ownerOf`.
-2. Runner terjadwal (Cloudflare Worker cron, satu infrastruktur dengan platform) yang membaca Agent dari Supabase dan menulis `agent_events` / `agent_snapshots`.
-3. `TestnetExecutor`: kirim UserOperation ke Base Sepolia lewat bundler.
-4. Halaman `/agent`: ganti tanda tangan pesan biasa dengan pemasangan session key sungguhan + tombol cabut yang memanggil wallet.
-5. Kalibrasi model fee simulasi dengan data pool asli sebelum angka simulasi ditunjukkan ke member.
-6. Audit keamanan sebelum mainnet. Mainnet butuh perubahan sadar di tiga tempat yang disebut di atas.
+- Migrasi `apps/platform/supabase/migrations/20261130120000_agent_foundation.sql`: wallet Solana (base58),
+  preset `santai/seimbang/aktif`, kolom `network` (hanya `solana-devnet`), `vault_address`, `keeper_address`,
+  pool Meteora DLMM SOL/USDC, tabel langganan `agent_plans` + `agent_subscriptions`, go-live butuh langganan aktif.
+- Halaman `/agent` di platform: hubungkan Phantom/Solflare, pilih preset, tanda tangan pesan izin.
+- Notifikasi: `core/alerts.ts` menyusun teks WA/Telegram berbahasa Indonesia dengan angka Rupiah.
 
-**Risiko yang tersisa dan perlu dijelaskan ke member:** impermanent loss tetap ada, swap saat rebalance bisa terkena slippage (dibatasi `slippage_bps`), dan kontrak Uniswap/smart wallet punya risiko smart contract.
+## Risiko yang tersisa (jujur)
+
+- Keeper tidak bisa mencuri, tapi **bisa membuat rugi**: rebalance terlalu sering, atau swap di harga buruk
+  (dibatasi `min_amount_out` dan slippage). Batas rugi dan jatah rebalance mingguan ada untuk membatasi ini.
+- Program `asym-vault` **belum diaudit** dan belum di-deploy. Program ID di kode masih placeholder.
+  Wajib audit sebelum menyentuh mainnet.
+- Model fee simulasi masih kasar dan perlu dikalibrasi dengan data pool sungguhan.
+- Risiko Meteora DLMM sendiri (bug program, pool yang dimanipulasi) tetap ada.
+
+## Langkah berikutnya
+
+1. Build SBF (`anchor build`) dan deploy `asym-vault` ke devnet; ganti program ID placeholder.
+2. `DevnetExecutor` dengan SDK `@meteora-ag/dlmm` untuk menyusun instruksi sungguhan dan membaca posisi dari chain.
+3. Halaman `/agent`: buat brankas & deposit dari wallet member, tombol cabut keeper.
+4. Kirim notifikasi lewat bot Telegram / WhatsApp Business, sumber kurs USD/IDR harian.
+5. Kalibrasi model fee dengan data pool devnet/mainnet (read-only).
+6. Audit keamanan program sebelum mainnet.

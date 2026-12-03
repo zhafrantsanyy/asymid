@@ -1,28 +1,42 @@
 -- ASYM Agent: pondasi non-custodial + langganan (bukan performance fee)
 --
--- 1. agent_configs dapat kolom smart wallet, session key, dan chain. Chain dikunci ke testnet
---    di level database: fase ini tidak ada dana sungguhan.
+-- 1. Agent v1 berjalan di Solana / Meteora DLMM. agent_configs dapat kolom jaringan, brankas (vault) dan
+--    keeper. Jaringan dikunci ke devnet di level database: fase ini tidak ada dana sungguhan.
 -- 2. agent_plans + agent_subscriptions: biaya Agent = langganan flat per bulan/tahun.
 --    Sengaja TIDAK ada kolom yang terkait profit/PnL member, jadi performance fee tidak bisa dibuat di skema ini.
 -- 3. agent_go_live mewajibkan akses Agent aktif (tier Academy/Private yang masih berlaku, atau langganan Agent aktif).
 
--- ========== 1. Non-custodial fields ==========
+-- ========== 1. Non-custodial fields (Solana) ==========
+-- Alamat wallet sekarang alamat Solana (base58), bukan 0x.
+alter table public.agent_configs drop constraint if exists agent_configs_wallet_address_check;
+update public.agent_configs set wallet_address = null where wallet_address !~ '^[1-9A-HJ-NP-Za-km-z]{32,44}$';
+alter table public.agent_configs add constraint agent_configs_wallet_address_check
+  check (wallet_address ~ '^[1-9A-HJ-NP-Za-km-z]{32,44}$');
+
+-- Preset: Santai / Seimbang / Aktif (konservatif -> santai).
+alter table public.agent_configs drop constraint if exists agent_configs_preset_check;
+update public.agent_configs set preset = 'santai' where preset = 'konservatif';
+alter table public.agent_configs add constraint agent_configs_preset_check
+  check (preset in ('santai','seimbang','aktif'));
+
 alter table public.agent_configs
-  add column chain_id int not null default 84532
-    check (chain_id in (84532, 421614)),  -- Base Sepolia, Arbitrum Sepolia. Mainnet belum diizinkan.
-  add column smart_account_address text check (smart_account_address ~ '^0x[0-9a-fA-F]{40}$'),
-  add column session_key_address text check (session_key_address ~ '^0x[0-9a-fA-F]{40}$');
+  add column network text not null default 'solana-devnet'
+    check (network in ('solana-devnet')),  -- Mainnet belum diizinkan.
+  add column vault_address text check (vault_address ~ '^[1-9A-HJ-NP-Za-km-z]{32,44}$'),
+  add column keeper_address text check (keeper_address ~ '^[1-9A-HJ-NP-Za-km-z]{32,44}$');
 
-comment on column public.agent_configs.smart_account_address is
-  'Smart wallet milik member. Dana & posisi LP selalu di sini; ASYM tidak pernah memegangnya.';
-comment on column public.agent_configs.session_key_address is
-  'Session key Agent yang diberi izin terbatas (whitelist fungsi Uniswap v3, tanpa transfer). Bisa dicabut member kapan saja.';
+comment on column public.agent_configs.vault_address is
+  'Brankas milik member (PDA program asym-vault). Dana & posisi LP ada di sini; hanya member yang bisa menarik keluar.';
+comment on column public.agent_configs.keeper_address is
+  'Kunci keeper Agent. Hanya boleh memanggil instruksi Meteora DLMM yang di-whitelist, tanpa transfer. Bisa dicabut member kapan saja.';
 
-grant update (smart_account_address) on public.agent_configs to authenticated;
+grant update (vault_address) on public.agent_configs to authenticated;
 
+-- Pool Meteora DLMM SOL/USDC (bin step 10 = 0,1%). Pool EVM lama dinonaktifkan.
+update public.agent_pools set is_active = false where dex <> 'Meteora DLMM';
 insert into public.agent_pools (pair, fee_bps, chain, dex, volatility, position)
-select 'ETH/USDC', 5, 'Base Sepolia', 'Uniswap v3', 'sedang', 10
-where not exists (select 1 from public.agent_pools where chain = 'Base Sepolia' and pair = 'ETH/USDC');
+select 'SOL/USDC', 10, 'Solana Devnet', 'Meteora DLMM', 'sedang', 10
+where not exists (select 1 from public.agent_pools where chain = 'Solana Devnet' and pair = 'SOL/USDC');
 
 -- ========== 2. Subscription billing ==========
 create table public.agent_plans (
@@ -94,5 +108,5 @@ begin
   if r.permission_expires_at <= now() or r.permission_revoked_at is not null then raise exception 'Izin sudah habis atau dicabut'; end if;
   update public.agent_configs set status = 'live', live_started_at = now() where id = p_agent;
   insert into public.agent_events (agent_id, user_id, kind, message)
-  values (p_agent, r.user_id, 'live_started', 'Agent live di testnet (' || r.chain_id || '). Belum ada dana sungguhan.');
+  values (p_agent, r.user_id, 'live_started', 'Agent live di ' || r.network || '. Belum ada dana sungguhan.');
 end $$;

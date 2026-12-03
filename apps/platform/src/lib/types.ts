@@ -23,7 +23,7 @@ export interface AgentConfig {
   label: string | null;
   wallet_address: string | null;
   pool_id: string | null;
-  preset: 'konservatif' | 'seimbang' | 'aktif' | null;
+  preset: 'santai' | 'seimbang' | 'aktif' | null;
   capital_cap_usd: number | null;
   range_width_pct: number;
   rebalance_trigger: 'out_of_range' | 'near_edge' | 'notify_only';

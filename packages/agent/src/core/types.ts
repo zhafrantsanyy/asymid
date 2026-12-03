@@ -3,14 +3,20 @@
  * (lihat apps/platform/supabase/migrations). Kolom memakai snake_case supaya baris DB bisa langsung dipakai.
  */
 export type AgentStatus = 'draft' | 'simulating' | 'live' | 'stopped';
-export type Preset = 'konservatif' | 'seimbang' | 'aktif';
+export type Preset = 'santai' | 'seimbang' | 'aktif';
 export type RebalanceTrigger = 'out_of_range' | 'near_edge' | 'notify_only';
+export type Network = 'solana-devnet' | 'solana-mainnet';
 
 export interface AgentConfig {
   id: string;
   user_id: string;
-  wallet_address: `0x${string}`;
+  network: Network;
+  /** wallet Solana milik member (pemilik brankas). */
+  wallet_address: string;
+  /** brankas (PDA program asym-vault) milik member. Dana & posisi ada di sini. */
+  vault_address: string | null;
   preset: Preset;
+  /** modal dalam USD (nilai token di brankas yang boleh dikelola). */
   capital_cap_usd: number;
   /** setengah lebar range dalam persen: 10 berarti harga -10% s/d +10%. */
   range_width_pct: number;

@@ -11,7 +11,7 @@ type Patch = Partial<Record<(typeof EDITABLE)[number], string | number | null>>;
 
 function friendly(msg: string) {
   if (msg.includes('row-level security')) return 'Agent hanya untuk Academy/Private yang sudah lulus Ujian L3.';
-  if (msg.includes('wallet_address')) return 'Alamat wallet tidak valid. Formatnya 0x diikuti 40 karakter.';
+  if (msg.includes('wallet_address')) return 'Alamat wallet tidak valid. Pakai alamat wallet Solana (32–44 karakter, tanpa 0x).';
   if (msg.includes('check constraint')) return 'Ada nilai di luar batas yang diizinkan.';
   return msg;
 }

@@ -6,22 +6,40 @@ import type { AgentConfig, AgentPool } from '@/lib/types';
 import { Icon } from '@/components/ui';
 import { acceptDisclosures, deleteAgent, goLive, killAgent, markRevoked, recordPermission, saveDraft, startSimulation, type Result } from './actions';
 
-interface Eip1193 { request(args: { method: string; params?: unknown[] }): Promise<unknown> }
-declare global { interface Window { ethereum?: Eip1193 } }
+/** Wallet Solana di browser (Phantom, Solflare, Backpack memakai bentuk yang sama). */
+interface SolanaWallet {
+  connect(): Promise<{ publicKey: { toString(): string } }>;
+  signMessage(message: Uint8Array, display?: 'utf8'): Promise<{ signature: Uint8Array }>;
+}
+declare global { interface Window { solana?: SolanaWallet; phantom?: { solana?: SolanaWallet }; solflare?: SolanaWallet } }
+const solanaWallet = () => (typeof window === 'undefined' ? undefined : window.phantom?.solana ?? window.solflare ?? window.solana);
+const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const base58 = (bytes: Uint8Array) => {
+  const digits = [0];
+  for (const b of bytes) {
+    let carry = b;
+    for (let i = 0; i < digits.length; i++) { carry += digits[i] << 8; digits[i] = carry % 58; carry = (carry / 58) | 0; }
+    while (carry) { digits.push(carry % 58); carry = (carry / 58) | 0; }
+  }
+  let out = '';
+  for (const b of bytes) { if (b !== 0) break; out += '1'; }
+  for (let i = digits.length - 1; i >= 0; i--) out += B58[digits[i]];
+  return out;
+};
 
 const STEPS = ['Wallet', 'Strategi', 'Batas risiko', 'Izin', 'Persetujuan', 'Mulai'];
 const PRESETS = [
-  { id: 'konservatif', name: 'Konservatif', desc: 'Range lebar ±20%. Jarang rebalance, fee lebih kecil.', width: 20, reb: 1 },
-  { id: 'seimbang', name: 'Seimbang', desc: 'Range ±10%. Rebalance saat keluar range.', width: 10, reb: 2 },
-  { id: 'aktif', name: 'Aktif', desc: 'Range ±5%. Fee lebih tinggi, IL dan biaya rebalance lebih besar.', width: 5, reb: 4 },
+  { id: 'santai', name: 'Santai', desc: 'Range lebar ±15%, likuiditas rata. Jarang dipindah, cocok untuk yang jarang cek.', width: 15, reb: 1 },
+  { id: 'seimbang', name: 'Seimbang', desc: 'Range ±8%, likuiditas menumpuk di tengah. Dipindah saat harga keluar range.', width: 8, reb: 3 },
+  { id: 'aktif', name: 'Aktif', desc: 'Range ±4%. Fee lebih tinggi, tapi rugi saat harga lari dan biaya pindah lebih besar.', width: 4, reb: 7 },
 ] as const;
 const ACKS = [
   'Saya paham LP bisa rugi, termasuk impermanent loss, dan hasil masa lalu tidak menjamin hasil ke depan.',
   'Saya paham Agent menjalankan aturan yang saya buat. Ini bukan nasihat keuangan dan bukan janji hasil.',
-  'Saya paham risiko smart contract, gas, dan jaringan tetap ada walau Agent berjalan normal.',
+  'Saya paham risiko smart contract, biaya jaringan, dan gangguan jaringan tetap ada walau Agent berjalan normal.',
   'Saya tahu cara memakai kill switch dan mencabut izin.',
 ];
-const ADDR = /^0x[0-9a-fA-F]{40}$/;
+const ADDR = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 const feeLabel = (bps: number) => `${num(bps / 100, 2)}%`;
 
@@ -66,27 +84,28 @@ export function AgentWizard({ config, pools, maxCapital, tierName }: { config: A
 
   const connect = async () => {
     setError(undefined);
-    if (!window.ethereum) return setError('Wallet browser tidak terdeteksi. Tempel alamat wallet kamu di bawah, atau buka halaman ini di browser yang punya wallet.');
+    const w = solanaWallet();
+    if (!w) return setError('Wallet Solana tidak terdeteksi. Pasang Phantom atau Solflare, atau tempel alamat wallet kamu di bawah.');
     try {
-      const accounts = (await window.ethereum.request({ method: 'eth_requestAccounts' })) as string[];
-      if (accounts[0]) setWallet(accounts[0]);
+      const { publicKey } = await w.connect();
+      setWallet(publicKey.toString());
     } catch { setError('Koneksi wallet dibatalkan.'); }
   };
 
   const signPermission = async () => {
     setError(undefined);
     if (!id || !pool) return;
-    if (!window.ethereum) return setError('Butuh wallet di browser untuk menandatangani izin. Buka halaman ini di browser yang punya wallet.');
+    const w = solanaWallet();
+    if (!w) return setError('Butuh wallet Solana (Phantom/Solflare) untuk menandatangani izin.');
     const message = [
       'ASYM Agent: izin terbatas', `Wallet: ${wallet}`, `Pool: ${pool.pair} ${feeLabel(pool.fee_bps)} (${pool.chain})`,
       `Modal maksimal: $${cap}`, `Berlaku: ${days} hari`,
-      `Boleh: tambah/tarik likuiditas di pool ini, klaim fee ke wallet ini, swap rebalance dengan slippage maks ${num(slip / 100, 2)}%.`,
-      'Tidak boleh: transfer ke alamat lain, approve kontrak lain, mengubah pemilik.', `Agent: ${id}`,
+      `Boleh: buka/tambah/tarik/pindah likuiditas Meteora DLMM di pool ini dari brankas milikku, klaim fee ke brankas, swap rebalance dengan slippage maks ${num(slip / 100, 2)}%.`,
+      'Tidak boleh: transfer ke alamat lain, menarik dana dari brankas, memakai pool atau program lain.', `Agent: ${id}`,
     ].join('\n');
     try {
-      const hex = '0x' + Array.from(new TextEncoder().encode(message)).map((b) => b.toString(16).padStart(2, '0')).join('');
-      const sig = (await window.ethereum.request({ method: 'personal_sign', params: [hex, wallet] })) as string;
-      run(() => recordPermission(id, `sig:${sig}`, days), () => setStep(4));
+      const { signature } = await w.signMessage(new TextEncoder().encode(message), 'utf8');
+      run(() => recordPermission(id, `sig:${base58(signature)}`, days), () => setStep(4));
     } catch { setError('Tanda tangan dibatalkan.'); }
   };
 
@@ -97,8 +116,8 @@ export function AgentWizard({ config, pools, maxCapital, tierName }: { config: A
       <>
         <h3>Hubungkan wallet kamu</h3>
         <p className="mute">Agent bekerja dari wallet milikmu sendiri. ASYM tidak pernah meminta seed phrase atau private key.</p>
-        <div className="row"><button type="button" className="btn" onClick={connect}>Hubungkan wallet browser</button></div>
-        <label className="f" htmlFor="ag-wallet">Atau tempel alamat wallet (EVM)<input id="ag-wallet" type="text" value={wallet} onChange={(e) => setWallet(e.target.value.trim())} placeholder="0x..." spellCheck={false} /></label>
+        <div className="row"><button type="button" className="btn" onClick={connect}>Hubungkan Phantom / Solflare</button></div>
+        <label className="f" htmlFor="ag-wallet">Atau tempel alamat wallet Solana<input id="ag-wallet" type="text" value={wallet} onChange={(e) => setWallet(e.target.value.trim())} placeholder="mis. 7Xf3…" spellCheck={false} /></label>
         {wallet && ADDR.test(wallet) && <div className="note">Wallet: <span className="mono">{short(wallet)}</span></div>}
         <div className="note risk">Siapa pun yang meminta seed phrase kamu, termasuk yang mengaku dari ASYM, adalah penipu.</div>
       </>
@@ -149,7 +168,7 @@ export function AgentWizard({ config, pools, maxCapital, tierName }: { config: A
             <select id="ag-slip" value={slip} onChange={(e) => setSlip(+e.target.value)}><option value={30}>0,3%</option><option value={50}>0,5%</option><option value={100}>1%</option></select>
           </label>
         </div>
-        <div className="note">Agent berhenti dan menarik likuiditas ke wallet jika rugi vs HODL melewati {stop}%.</div>
+        <div className="note">Agent berhenti dan menarik likuiditas ke brankas jika rugi vs HODL melewati {stop}%.</div>
       </>
     );
     next = <button className="btn pri" disabled={cap < 50 || pending}
@@ -161,7 +180,7 @@ export function AgentWizard({ config, pools, maxCapital, tierName }: { config: A
         <p className="mute">Kamu menandatangani izin yang hanya mencakup kolom kiri. Tanda tangan ini tidak memindahkan dana dan bisa dicabut kapan saja.</p>
         <div className="perm">
           <div className="card sunk"><span className="eyebrow lime">Agent boleh</span><ul>
-            {['Menambah dan menarik likuiditas di pool terpilih', 'Mengklaim fee ke wallet kamu', `Swap untuk rebalance, slippage maks ${num(slip / 100, 2)}%`, `Memakai modal sampai $${num(cap)}`].map((x) => <li key={x}><span className="pos"><Icon name="check" size={16} /></span>{x}</li>)}
+            {['Menambah dan menarik likuiditas di pool terpilih', 'Mengambil fee dan memasukkannya kembali ke posisi', `Swap untuk rebalance, slippage maks ${num(slip / 100, 2)}%`, `Memakai modal sampai $${num(cap)}`].map((x) => <li key={x}><span className="pos"><Icon name="check" size={16} /></span>{x}</li>)}
           </ul></div>
           <div className="card sunk"><span className="eyebrow neg">Agent tidak bisa</span><ul>
             {['Mengirim token ke alamat lain', 'Memberi approval ke kontrak lain', 'Masuk ke pool yang tidak kamu pilih', 'Mengubah pemilik wallet atau izin'].map((x) => <li key={x}><span className="neg">✕</span>{x}</li>)}
@@ -258,14 +277,14 @@ export function AgentConsole({ config: c, pool, events, snapshot: s, canCreateNe
       </div>
       {error && <p className="err" role="alert">{error}</p>}
       {c.status === 'simulating' && simEnds && !canGoLive && <div className="note">Simulasi selesai {dateTime(simEnds.toISOString())}. Setelah itu tombol &quot;Jadikan live&quot; aktif.</div>}
-      {stopped && <div className="note risk">Agent berhenti{c.stopped_at ? ` ${relative(c.stopped_at)}` : ''}. Likuiditas ditarik ke wallet kamu. {c.permission_revoked_at ? 'Izin sudah dicabut.' : 'Cabut juga izinnya di wallet agar Agent tidak bisa bertransaksi lagi.'}</div>}
+      {stopped && <div className="note risk">Agent berhenti{c.stopped_at ? ` ${relative(c.stopped_at)}` : ''}. Likuiditas ditarik ke brankas kamu. {c.permission_revoked_at ? 'Izin sudah dicabut.' : 'Cabut juga izin keeper di brankas agar Agent tidak bisa bertransaksi lagi.'}</div>}
 
       {s ? (
         <div className="grid g4">
           <div className="card"><span className="eyebrow">Nilai posisi</span><div className="stat">${num(s.position_value_usd ?? 0)}</div><span className="small mute">modal maks ${num(c.capital_cap_usd ?? 0)}</span></div>
           <div className="card"><span className="eyebrow">Fee terkumpul</span><div className="stat pos">+${num(s.fees_usd ?? 0, 2)}</div></div>
           <div className="card"><span className="eyebrow">Impermanent loss</span><div className="stat neg">−${num(Math.abs(s.il_usd ?? 0), 2)}</div><span className="small mute">vs HODL</span></div>
-          <div className="card"><span className="eyebrow">Net vs HODL</span><div className={`stat ${(s.net_vs_hodl_pct ?? 0) >= 0 ? 'pos' : 'neg'}`}>{(s.net_vs_hodl_pct ?? 0) >= 0 ? '+' : ''}{num(s.net_vs_hodl_pct ?? 0, 2)}%</div><span className="small mute">{s.is_simulated ? 'simulasi' : 'setelah gas'} · {relative(s.captured_at)}</span></div>
+          <div className="card"><span className="eyebrow">Net vs HODL</span><div className={`stat ${(s.net_vs_hodl_pct ?? 0) >= 0 ? 'pos' : 'neg'}`}>{(s.net_vs_hodl_pct ?? 0) >= 0 ? '+' : ''}{num(s.net_vs_hodl_pct ?? 0, 2)}%</div><span className="small mute">{s.is_simulated ? 'simulasi' : 'setelah biaya'} · {relative(s.captured_at)}</span></div>
         </div>
       ) : (
         <p className="empty">Belum ada data posisi. Angka muncul setelah Agent engine mengirim laporan pertamanya.</p>

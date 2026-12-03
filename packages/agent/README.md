@@ -1,34 +1,29 @@
 # @asym/agent
 
-Mesin ASYM Agent: auto-LP non-custodial untuk Uniswap v3 di Base. **Fase ini simulasi/testnet saja.**
+Mesin ASYM Agent: bot LP sederhana di **Solana / Meteora DLMM** yang menjaga posisi member
+(pindah range, compound fee, tarik semua saat batas rugi). Non-custodial lewat brankas
+[`programs/asym-vault`](../../programs/asym-vault). Arsitektur lengkap: [`docs/agent/ARSITEKTUR.md`](../../docs/agent/ARSITEKTUR.md).
 
-Arsitektur dan alasan pilihan: [`docs/agent/ARSITEKTUR.md`](../../docs/agent/ARSITEKTUR.md).
+**Simulasi dan devnet saja. Tidak ada dana sungguhan.** Mainnet ditolak di kode.
 
-## Jalankan
+## Menjalankan
 
-Butuh Node.js 22.18+ (menjalankan TypeScript langsung, tanpa build).
+Butuh Node 22+ (TypeScript dijalankan langsung, tanpa build). Tidak ada dependency runtime.
 
 ```bash
-cd packages/agent
 npm install
-npm test                 # 19 tes: matematika, strategi, izin, simulasi
+npm test            # 20 tes: matematika DLMM, strategi, Rupiah, notifikasi, simulasi, izin brankas
 npm run typecheck
-npm run sim              # simulasi 30 hari, 3 preset x 3 skenario pasar
-npm run sim -- --days 90 --capital 2000 --seed 7
+npm run sim         # 30 hari, 3 preset × 3 skenario pasar, angka dalam Rupiah
+npm run sim -- --days 90 --modal 15000000 --kurs 16500 --price 150 --seed 7
 ```
 
 ## Isi
 
-| File | Fungsi |
-|---|---|
-| `src/config.ts` | Chain (hanya testnet), alamat Uniswap v3 Base Sepolia, pool whitelist, default engine |
-| `src/v3math.ts` | Matematika concentrated liquidity (tick, likuiditas, jumlah token) |
-| `src/position.ts` | Keadaan posisi + metrik (nilai, fee, IL, vs HODL) |
-| `src/strategy.ts` | Keputusan per tick: hold / rebalance / compound / stop / alert / pause |
-| `src/policy.ts` | Izin session key + pemeriksa yang menolak semua di luar whitelist |
-| `src/actions.ts` | Susun calldata Uniswap v3 (mint, tarik, swap, compound) |
-| `src/engine.ts` | Loop: putuskan → susun → periksa izin → kirim → catat |
-| `src/executor.ts` | `PaperExecutor` (simulasi) dan `TestnetExecutor` (belum aktif, menolak mainnet) |
-| `src/sim/` | Generator harga & simulator |
+- `src/core/` preset Santai/Seimbang/Aktif, keputusan strategi, format Rupiah, teks notifikasi WA/Telegram
+- `src/dlmm/` pool & token, matematika bin, model posisi (nilai, IL, vs simpan saja)
+- `src/vault/` aturan izin keeper (cermin program on-chain) dan penyusun rencana transaksi
+- `src/engine.ts` loop Agent; `src/executor.ts` paper/devnet; `src/sim/` simulasi
 
-Model fee di simulator masih perkiraan kasar. Jangan tunjukkan angka simulasi ke member sebagai janji hasil.
+Setiap rencana transaksi dicek terhadap izin brankas sebelum dikirim. Kalau satu instruksi saja ditolak,
+tidak ada yang dikirim dan member mendapat alert.
