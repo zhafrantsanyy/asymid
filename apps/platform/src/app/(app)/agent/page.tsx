@@ -13,7 +13,7 @@ const DISCLAIMER = 'ASYM Agent adalah alat otomasi yang menjalankan aturan buata
 export default async function AgentPage() {
   const { supabase, dash } = await getSession();
   const limits = AGENT_LIMITS[dash.tier];
-  const head = (title: string) => <PageHead eyebrow="ASYM Agent" title={title} sub="Bot LP otomatis. Dana tetap di wallet kamu." />;
+  const head = (title: string) => <PageHead eyebrow="ASYM Agent" title={title} sub="Bot LP otomatis. Dana tetap di brankas milikmu sendiri." />;
 
   if (rank(dash.tier) < 2) {
     return (
@@ -22,7 +22,7 @@ export default async function AgentPage() {
         <div className="grid g3">
           <div className="card"><span className="lime"><Icon name="shield" size={22} /></span><h3>Non-custodial</h3><p className="small mute">ASYM tidak pernah memegang dana. Agent hanya punya izin terbatas yang bisa kamu cabut.</p></div>
           <div className="card"><span className="lime"><Icon name="agent" size={22} /></span><h3>Monitor & rebalance</h3><p className="small mute">Pantau posisi 24 jam, rebalance sesuai aturanmu, klaim fee, kirim laporan.</p></div>
-          <div className="card"><span className="lime"><Icon name="lock" size={22} /></span><h3>Kill switch</h3><p className="small mute">Satu tombol untuk menghentikan Agent dan menarik semua likuiditas ke wallet.</p></div>
+          <div className="card"><span className="lime"><Icon name="lock" size={22} /></span><h3>Kill switch</h3><p className="small mute">Satu tombol untuk menghentikan Agent dan menarik semua likuiditas ke brankas milikmu.</p></div>
         </div>
         <Upsell title="Agent khusus Academy & Private" body="Agent terbuka setelah kamu lulus Ujian L3 (concentrated liquidity). Kami tidak memberi otomasi kepada orang yang belum paham risikonya." need="Academy" />
       </>

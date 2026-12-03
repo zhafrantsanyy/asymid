@@ -1,0 +1,22 @@
+{
+  "name": "@asym/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ASYM Agent: bot LP sederhana di Solana / Meteora DLMM, non-custodial lewat brankas asym-vault. Mode simulasi & devnet saja.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "sim": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

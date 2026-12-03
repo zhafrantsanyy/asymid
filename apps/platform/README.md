@@ -51,6 +51,7 @@ Semua skema ada di `supabase/migrations/` dan **sudah diterapkan** ke project `a
 | `…140400_seed_lp_mastery` | Kurikulum LP Mastery (5 level, 27 materi, 4 kuis), Batch 01, jadwal, channel Circle, pool Agent |
 | `…140500_fix_dashboard_gate_progress` | Progres syarat Agent dihitung sampai level L3 |
 | `…140600_profile_relations` | Relasi ke `profiles` supaya nama penulis bisa ditampilkan |
+| `…20261130120000_agent_foundation` | Agent v1 di Solana: wallet Solana, preset Santai/Seimbang/Aktif, kolom brankas & keeper, jaringan dikunci devnet, pool Meteora DLMM SOL/USDC, langganan Agent (`agent_plans`, `agent_subscriptions`), go-live butuh langganan aktif. **Belum diterapkan** ke project Supabase. |
 
 Untuk project Supabase baru (mis. staging): jalankan file-file ini berurutan di SQL Editor, atau `supabase db push` dengan Supabase CLI.
 

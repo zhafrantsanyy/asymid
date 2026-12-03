@@ -10,6 +10,8 @@ Monorepo untuk semua kerja ASYM: platform member, landing page, identitas brand,
 | Folder | Isi |
 |---|---|
 | [`apps/platform`](apps/platform) | Platform member (Next.js + Supabase): Academy, Lab, Circle, Agent, tugas, jadwal, sertifikat. Migrasi database ada di `apps/platform/supabase/migrations`. |
+| [`packages/agent`](packages/agent) | Mesin ASYM Agent (bot LP sederhana di Solana / Meteora DLMM, non-custodial). Fase simulasi/devnet. Arsitektur: [`docs/agent/ARSITEKTUR.md`](docs/agent/ARSITEKTUR.md). |
+| [`programs/asym-vault`](programs/asym-vault) | Program Solana (Anchor): brankas per member. Keeper Agent hanya bisa memanggil instruksi Meteora DLMM yang di-whitelist, tanpa transfer. |
 | [`apps/landing`](apps/landing) | Landing page statis, di-deploy ke Cloudflare (Workers Static Assets, Worker `asym-landing`), dengan form waitlist ke Supabase. |
 | [`apps/landing-src`](apps/landing-src) | Sumber dan skrip build landing page (`build.py`). Hasil build ditulis ke `apps/landing`. |
 | [`brand/logo`](brand/logo) | File SVG resmi logo Fulcrum A: simbol, lockup, wordmark, ikon aplikasi, favicon. |
